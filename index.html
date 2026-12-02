@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/mth.css?v=202611031900">
 <script src="assets/vendor/supabase-2.118.0.js"></script>
-<script src="assets/mth.js?v=202611041900"></script>
+<script src="assets/mth.js?v=202612021000"></script>
 <script src="assets/quiz-core.js?v=202610301200"></script>
 <script src="assets/quiz.js?v=202611031900"></script>
 <link rel="canonical" href="https://marktalkshealth.com/">
@@ -266,6 +266,7 @@
 #mh .trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:13px;color:#6e6259}
 #mh .trust span::before{content:"✓";color:#7a8f6e;font-weight:700;margin-right:6px}
 @media(min-width:860px){#mh .buy{grid-template-columns:repeat(3,1fr)}#mh .bo{flex-direction:column;align-items:stretch;padding:14px}#mh .bo .im{width:100%;height:150px}}
+@media(max-width:600px){.hp-book{grid-template-columns:92px 1fr!important;gap:16px!important;padding:18px!important}.hp-book img{width:92px!important}.hp-book h2{font-size:26px}}
 </style>
 
 <section class="hero"><div class="w">
@@ -374,6 +375,13 @@
 <section id="mh-protocols"><div class="w">
   <div class="rowh rv"><div><h2>Choose <em>your</em> course</h2></div><a class="more" href="protocols.html">All protocols →</a></div>
   <div class="rail rv" id="mhCards"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <a class="hp-book rv" href="/cookbooks/anti-cancer-diet" style="display:grid;grid-template-columns:140px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;text-decoration:none;color:inherit">
+    <img src="/media/cookbooks/anti-cancer/cover.webp" alt="The Anti-Cancer Diet cookbook" width="140" height="176" loading="lazy" style="width:140px;height:auto;border-radius:3px 7px 7px 3px;box-shadow:0 18px 36px -16px rgba(43,39,36,.5)">
+    <div><div class="k">New · The Diet Cookbooks</div><h2 style="margin:6px 0 8px">The Anti-Cancer Diet</h2><p class="lead" style="margin:0 0 16px">44 high-protein recipes built on the foods cancer research keeps pointing to. A photo for every recipe and a study behind every chapter.</p><span class="btn">See inside · <s style="opacity:.7">$29</s> $19</span> <span style="margin-left:14px;font-size:15px;text-decoration:underline" onclick="event.preventDefault();location.href='/cookbooks/'">All cookbooks</span></div>
+  </a>
 </div></section>
 
 <section style="padding-top:0"><div class="w">

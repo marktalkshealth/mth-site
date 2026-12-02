@@ -291,7 +291,7 @@
     if(document.querySelector(".mx-h")||H.classList.contains("mx-bare")) return;
     var cur=M.product(), P=CONFIG.products[cur], inn=!!M.user, any=M.ownsAny(), ownCur=M.owns(cur);
     var initial=inn?M.esc((M.user.email||"?").charAt(0).toUpperCase()):"";
-    var links=[[any?"course.html":"protocols.html","Courses"],["app.html","Apps"],["community.html","Hub"],["/blog/","Blog"]];
+    var links=[[any?"course.html":"protocols.html","Courses"],["/cookbooks/","Cookbooks"],["app.html","Apps"],["community.html","Hub"],["/blog/","Blog"]];
     var cta=ownCur?'<a class="b sm" href="'+P.app+'">Open app</a>':any?'<a class="b sm" href="app.html">Open app</a>':'<a class="b sm wide" href="'+P.sales+'#checkout">Start · '+(P.was?'<s class="mx-was">'+P.was+'</s> ':'')+P.price+'</a>';
     var h=document.createElement("header"); h.className="mx-h";
     h.innerHTML='<div class="in"><a class="mx-word" href="index.html">Mark Talks <em>Health</em></a>'+
@@ -305,6 +305,7 @@
     var sl=[];
     CONFIG.order.forEach(function(k){ var q=CONFIG.products[k]; if(M.owns(k)){ sl.push([q.course,q.name,"Your course"]); sl.push([q.app,"Open the app",q.short+" · your daily plan"]); } });
     if(!any) sl.push(["protocols.html","Courses","See the healing programs"]);
+    sl.push(["/cookbooks/","Cookbooks","High-protein healing cookbooks"]);
     sl.push(["/blog/","Blog","Research, explained"]);
     sl.push(inn?["account.html","My account",M.esc(M.user.email)]:[M.loginUrl(),"Sign in","Access your courses"]);
     sh.innerHTML='<div class="top"><a class="mx-word" href="index.html">Mark Talks <em>Health</em></a><button class="mx-burger" type="button" aria-label="Close menu" style="display:grid">'+ICON.close+'</button></div>'+
@@ -341,7 +342,7 @@
       document.body.appendChild(f); return;
     }
     f.innerHTML=(M.user?'':'<div class="in news">'+M.newsBox("footer-"+pg,true)+'</div>')+'<div class="in"><div class="brand">Mark Talks Health</div>'+
-      '<nav aria-label="Footer"><a href="/blog/">Blog</a><a href="gut.html">Gut Health</a><a href="diabetes.html">Diabetes</a><a href="glp1.html">GLP-1</a><a href="picks.html">My Picks</a><a href="partners.html">Work with me</a>'+(M.user?'<a href="account.html">My account</a>':'<a href="'+M.loginUrl()+'">Sign in</a>')+'<a href="mailto:marktalkshealth@gmail.com">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav>'+
+      '<nav aria-label="Footer"><a href="/blog/">Blog</a><a href="/cookbooks/">Cookbooks</a><a href="gut.html">Gut Health</a><a href="diabetes.html">Diabetes</a><a href="glp1.html">GLP-1</a><a href="picks.html">My Picks</a><a href="partners.html">Work with me</a>'+(M.user?'<a href="account.html">My account</a>':'<a href="'+M.loginUrl()+'">Sign in</a>')+'<a href="mailto:marktalkshealth@gmail.com">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav>'+
       '<div class="fine">Educational, not medical advice. Results vary; talk to your healthcare provider before fasting or cleansing. &copy; '+new Date().getFullYear()+' Mark Talks Health</div></div>';
     document.body.appendChild(f);
   }
