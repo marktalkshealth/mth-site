@@ -79,7 +79,7 @@ G = {
    ]),
  "cancer": dict(brand="Mark's Cancer", title="4 in 10 Cancers Are Linked to Things We Can Change",
    sub="The one-page guide to what the research shows about food, movement, weight and cancer risk.",
-   pdf="/guides/cancer.pdf", img="/guides/cancer.jpg", wait="total", course="The Total Body Healing System",
+   pdf="/guides/cancer.pdf", img="/guides/cancer.jpg", book="cancer", wait="total", course="The Total Body Healing System",
    area="cancer risk",
    q=[
     ("How much do you exercise in a week?", ["150+ minutes", "60 to 150 minutes", "Under 60 minutes", "Almost none"],
@@ -166,6 +166,10 @@ input[type=email]:focus{outline:none;border-color:var(--terra)}
 .tips{counter-reset:t;list-style:none;padding:0;margin:14px 0 18px}
 .tips li{counter-increment:t;position:relative;padding:0 0 0 40px;margin:0 0 14px;font-size:15.5px}
 .tips li:before{content:counter(t);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.bk{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.bk img{width:96px;border-radius:3px 6px 6px 3px;box-shadow:0 12px 24px -12px rgba(43,39,36,.5)}
+.bk h2{font-size:24px;margin:2px 0 6px}
+.bk p{font-size:14.5px;color:var(--muted);margin:0 0 12px}
 .cta{background:var(--bg2);border-radius:16px;padding:18px;text-align:center;margin-top:6px}
 .cta h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;margin:2px 0 6px}
 .cta p{font-size:14.5px;color:var(--muted);margin:0 0 12px}
@@ -211,7 +215,7 @@ footer a{color:var(--faint)}
       <button class="btn ghost" type="button" id="qStart">Start the quiz</button>
     </div>
   </div>
-</div>
+__BOOK__</div>
 <footer>For education only, not medical advice. I'm a health educator, not a doctor. Talk to your healthcare provider before changing your diet, exercise or medication.<br>&copy; <span id="y"></span> Mark Talks Health &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></footer>
 <script>
 (function(){
@@ -280,12 +284,22 @@ footer a{color:var(--faint)}
 </html>
 """
 
+BOOKS = {"cancer": dict(url="/cookbooks/anti-cancer-diet?utm_source=guide&utm_medium=cancer-guide", cover="/media/cookbooks/anti-cancer/cover.webp",
+  title="The Anti-Cancer Diet cookbook", text="44 high-protein recipes built on the foods in this guide, a photo for every recipe and a 7-day meal plan.", price="$19")}
+
+def book_card(k):
+    if not k: return ""
+    b = BOOKS[k]
+    return (f'  <div class="card"><div class="bk"><img src="{b["cover"]}" alt="" width="96" height="121"><div><div class="kick">Put it on your plate</div>'
+            f'<h2>{html.escape(b["title"])}</h2><p>{html.escape(b["text"])}</p>'
+            f'<a class="btn" href="{b["url"]}">See inside &middot; {b["price"]}</a></div></div></div>\n')
+
 for slug, g in G.items():
     qs = [dict(q=q, o=o, tip=t) for q, o, t in g["q"]]
     h = TPL
     rep = {"__AREAJ__": json.dumps(g["area"]), "__TITLE__": html.escape(g["title"]), "__SUB__": html.escape(g["sub"]), "__SLUG__": slug, "__IMG__": g["img"],
            "__BRAND__": html.escape(g["brand"]), "__PDF__": g["pdf"], "__AREA__": html.escape(g["area"]), "__WAIT__": g["wait"],
-           "__COURSE__": json.dumps(g["course"]), "__Q__": json.dumps(qs, ensure_ascii=False)}
+           "__COURSE__": json.dumps(g["course"]), "__Q__": json.dumps(qs, ensure_ascii=False), "__BOOK__": book_card(g.get("book"))}
     for k, v in rep.items():
         h = h.replace(k, v)
     open(f"guide/{slug}.html", "w").write(h)

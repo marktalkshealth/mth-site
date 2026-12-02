@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" class="mx-bare">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Diet Cookbooks · Mark Talks Health</title>
+<meta name="description" content="High-protein healing cookbooks from Mark Talks Health, one for every health goal. A photo for every recipe and a study behind every chapter.">
+<meta property="og:title" content="The Diet Cookbooks · Mark Talks Health">
+<meta property="og:description" content="High-protein healing cookbooks, one for every health goal. A photo for every recipe and a study behind every chapter.">
+<meta property="og:image" content="https://marktalkshealth.com/media/cookbooks/anti-cancer/og.jpg">
+<meta property="og:url" content="https://marktalkshealth.com/cookbooks/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="canonical" href="https://marktalkshealth.com/cookbooks/">
+<link rel="icon" href="/assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cookbooks/cookbooks.css?v=202612021">
+<script src="/assets/vendor/supabase-2.118.0.js"></script>
+<script src="/assets/mth.js?v=202611041900"></script>
+<script src="/cookbooks/cookbooks.js?v=202612021"></script>
+<style>
+.sh-hero{background:var(--warm);padding:70px 0 60px;text-align:center}
+.sh-hero h1{font-size:clamp(42px,6vw,70px);margin:14px 0 16px}
+.sh-hero p{max-width:620px;margin:0 auto;font-size:19px;color:var(--ink2)}
+.sh-mine{max-width:880px;margin:0 auto 10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.sh-mine h2{font-size:30px;margin:0 0 6px}
+.sh-mine .row{display:flex;align-items:center;gap:18px;padding:16px 0;border-top:1px solid var(--line);margin-top:14px}
+.sh-mine .row img{width:64px;border-radius:2px 5px 5px 2px;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+.sh-mine .row div{flex:1}
+.sh-mine .row b{display:block;font-size:17px}
+.sh-mine .row span{font-size:14px;color:var(--muted)}
+.sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.sh-card{display:flex;flex-direction:column}
+.sh-card .bk{position:relative;aspect-ratio:1640/2066;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:0 26px 50px -24px rgba(28,28,26,.55);background:var(--warm2);margin-bottom:22px;transition:transform .3s}
+.sh-card a.bk:hover{transform:translateY(-6px)}
+.sh-card .bk img{width:100%;height:100%;object-fit:cover}
+.sh-card .soon{display:flex;flex-direction:column;justify-content:space-between;padding:30px 26px;background:linear-gradient(160deg,#fff 0%,var(--warm) 100%);border:1px solid var(--line)}
+.sh-card .soon .t{font-family:"DM Serif Display",Georgia,serif;font-size:34px;line-height:1.05;color:var(--ink)}
+.sh-card .soon .k{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.sh-card .soon .a{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.sh-card h3{font-size:26px;margin:0 0 6px}
+.sh-card p{margin:0 0 16px;color:var(--muted);font-size:15.5px;flex:1}
+.sh-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--greenS);color:var(--green);margin-bottom:12px;align-self:flex-start}
+.sh-tag.grey{background:var(--warm2);color:var(--muted)}
+.sh-wl{display:flex;gap:8px}
+.sh-wl input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:12px 16px;font:inherit;font-size:15px}
+.sh-wl button{padding:12px 18px;font-size:14.5px}
+.sh-ok{font-size:14.5px;color:var(--green);font-weight:600}
+@media (max-width:900px){ .sh-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:600px){ .sh-grid{grid-template-columns:1fr} .sh-card .bk{width:72%;margin-left:auto;margin-right:auto} }
+</style>
+</head>
+<body>
+
+<header class="cb-top"><div class="wrap">
+  <a class="cb-word" href="/">Mark Talks <b>Health</b></a>
+  <nav class="cb-nav"><a class="hide-s" href="/">Home</a><a href="#shelf">The books</a><a id="acct" href="/login.html?next=%2Fcookbooks%2F%23mine">Sign in</a></nav>
+</div></header>
+
+<section class="sh-hero"><div class="wrap">
+  <div class="kick">Mark Talks Health</div>
+  <h1>The Diet Cookbooks</h1>
+  <p>High-protein healing cookbooks, one for every health goal. A photo for every recipe, and a real study behind every chapter.</p>
+</div></section>
+
+<section class="cb-sec" id="mine" hidden style="padding-bottom:0"><div class="wrap">
+  <div class="sh-mine"><div class="kick">Your library</div><h2>My cookbooks</h2><div id="mineList"></div></div>
+</div></section>
+
+<section class="cb-sec" id="shelf"><div class="wrap">
+  <div class="sh-grid">
+    <div class="sh-card">
+      <a class="bk" href="/cookbooks/anti-cancer-diet"><img src="/media/cookbooks/anti-cancer/cover.webp" alt="The Anti-Cancer Diet cover"></a>
+      <span class="sh-tag">Available now</span>
+      <h3>The Anti-Cancer Diet</h3>
+      <p>44 high-protein recipes built on the foods cancer research keeps pointing to, plus a 7-day meal plan.</p>
+      <a class="btn" href="/cookbooks/anti-cancer-diet">See inside · <s>$29</s> $19</a>
+    </div>
+    <div class="sh-card" data-wait="book-glp1">
+      <div class="bk soon"><div class="k">The Diet Cookbooks</div><div class="t">The GLP-1 High-Protein Diet</div><div class="a">Mark Walker</div></div>
+      <span class="sh-tag grey">Coming soon</span>
+      <h3>The GLP-1 High-Protein Diet</h3>
+      <p>Small, protein-packed meals that protect your muscle while your appetite is low.</p>
+    </div>
+    <div class="sh-card" data-wait="book-gut">
+      <div class="bk soon"><div class="k">The Diet Cookbooks</div><div class="t">The Gut Healing Diet</div><div class="a">Mark Walker</div></div>
+      <span class="sh-tag grey">Coming soon</span>
+      <h3>The Gut Healing Diet</h3>
+      <p>Fiber, ferments and high-protein meals to calm your gut and feed the good bacteria.</p>
+    </div>
+    <div class="sh-card" data-wait="book-heart">
+      <div class="bk soon"><div class="k">The Diet Cookbooks</div><div class="t">The Heart Healing Diet</div><div class="a">Mark Walker</div></div>
+      <span class="sh-tag grey">Coming soon</span>
+      <h3>The Heart Healing Diet</h3>
+      <p>Mediterranean-style, high-protein meals built on the research for your heart and arteries.</p>
+    </div>
+    <div class="sh-card" data-wait="book-sugar">
+      <div class="bk soon"><div class="k">The Diet Cookbooks</div><div class="t">The Blood Sugar Diet</div><div class="a">Mark Walker</div></div>
+      <span class="sh-tag grey">Coming soon</span>
+      <h3>The Blood Sugar Diet</h3>
+      <p>High-protein, low-spike meals for steadier energy and better blood sugar.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="cb-foot"><div class="wrap">
+  <p>For education only, not medical advice. I'm a health educator, not a doctor. Talk to your healthcare provider before changing your diet, exercise or medication.</p>
+  <p>&copy; <span id="y">2026</span> Mark Talks Health &middot; <a href="/">Home</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/refunds.html">Refunds</a></p>
+</div></footer>
+
+<script>
+(function(){
+  var esc=function(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  /* "coming soon" books: email waitlist, same list as the course waitlists */
+  [].forEach.call(document.querySelectorAll("[data-wait]"),function(card){
+    var f=document.createElement("form"); f.className="sh-wl"; f.noValidate=true;
+    f.innerHTML='<input type="email" placeholder="Email me when it\'s out" autocomplete="email" required><button class="btn" type="submit">Notify me</button>';
+    card.appendChild(f);
+    f.addEventListener("submit",async function(e){
+      e.preventDefault(); var em=f.querySelector("input").value.trim().toLowerCase(), b=f.querySelector("button");
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ f.querySelector("input").focus(); return; }
+      b.disabled=true; b.textContent="Adding…";
+      try{ await MTH.ready; var r=await MTH.sb.rpc("mth_waitlist",{ p_email:em, p_product:card.getAttribute("data-wait"), p_anon:MTH.anon }); if(r&&r.error) throw r.error;
+        f.outerHTML='<div class="sh-ok">&#10003; You\'re on the list. I\'ll email you the day it\'s out.</div>';
+      }catch(err){ console.warn(err); b.disabled=false; b.textContent="Notify me"; alert("That didn't go through. Please try again."); }
+    });
+  });
+  /* signed-in members: their cookbooks with a download button */
+  (async function(){
+    await MTH.ready;
+    if(MTH.user){ var a=document.getElementById("acct"); a.textContent="My account"; a.href="/account.html"; }
+    var B=window.MTH_BOOKS, mine=Object.keys(B).filter(function(k){ return MTH.user&&MTH.owns(k); });
+    if(!mine.length){ if(location.hash==="#mine"&&!MTH.user) location.href="/login.html?next=%2Fcookbooks%2F%23mine"; return; }
+    var sec=document.getElementById("mine"); sec.hidden=false;
+    document.getElementById("mineList").innerHTML=mine.map(function(k){ var b=B[k];
+      return '<div class="row"><img src="'+b.cover+'" alt=""><div><b>'+esc(b.name)+'</b><span>Full-color PDF · yours to keep</span></div><button class="btn" data-dl="'+k+'">Download</button></div>'; }).join("");
+    sec.addEventListener("click",async function(e){
+      var b=e.target.closest("[data-dl]"); if(!b) return;
+      b.disabled=true; var t=b.textContent; b.textContent="Preparing…";
+      var u=await window.MTH_BOOK_URL(b.getAttribute("data-dl"));
+      b.disabled=false; b.textContent=t;
+      if(u) location.href=u; else alert("The download didn't start. Please refresh the page and try again.");
+    });
+    if(location.hash==="#mine") sec.scrollIntoView({ block:"start" });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="mx-bare">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your cookbook · Mark Talks Health</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="/assets/app-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cookbooks/cookbooks.css?v=202612021">
+<script src="/assets/vendor/supabase-2.118.0.js"></script>
+<script src="/assets/mth.js?v=202611041900"></script>
+<script src="/cookbooks/cookbooks.js?v=202612021"></script>
+</head>
+<body style="background:var(--warm)">
+<header class="cb-top"><div class="wrap"><a class="cb-word" href="/">Mark Talks <b>Health</b></a><nav class="cb-nav"><a href="/cookbooks/">Cookbooks</a></nav></div></header>
+<main class="cb-note" id="box"><div class="cb-wait">Confirming your payment…</div></main>
+<script>
+(async function(){
+  var box=document.getElementById("box"), sid=MTH.qs("session_id")||"", K=window.MTH_BOOKS[MTH.qs("p")]?MTH.qs("p"):"book-cancer", B=window.MTH_BOOKS[K], email="";
+  var esc=MTH.esc;
+  await MTH.ready;
+  function done(){
+    box.innerHTML='<img src="'+B.cover+'" alt="" style="width:150px;margin:0 auto 26px;border-radius:3px 7px 7px 3px;box-shadow:0 24px 44px -20px rgba(0,0,0,.5)">'+
+      '<div class="kick">Payment confirmed</div><h1>'+esc(B.name)+' is yours</h1>'+
+      '<p>Thank you! Your cookbook is ready to download. It\'s also saved to your account'+(email?' ('+esc(email)+')':'')+', so you can grab it again any time from the Cookbooks page.</p>'+
+      '<div class="acts"><button class="btn" id="dl">Download my cookbook</button><a class="btn ghost" href="/cookbooks/#mine">Go to my cookbooks</a></div>'+
+      '<p style="font-size:14px;margin-top:26px">Tip: on a phone, the PDF opens in your browser. Tap share, then "Save to Files" or "Download" to keep it.</p>';
+    document.getElementById("dl").onclick=async function(){
+      var b=this; b.disabled=true; b.textContent="Preparing your PDF…";
+      var u=await window.MTH_BOOK_URL(K); b.disabled=false; b.textContent="Download my cookbook";
+      if(u) location.href=u; else alert("The download didn't start. Please refresh this page and try again.");
+    };
+  }
+  function signin(){
+    box.innerHTML='<div class="seal">&#10003;</div><div class="kick">Payment confirmed</div><h1>Your cookbook is ready</h1>'+
+      '<p>Sign in with '+esc(email||'the email you used at checkout')+' (or Continue with Google if it\'s a Gmail) to download it.</p>'+
+      '<div class="acts"><a class="btn" href="/login.html?next=%2Fcookbooks%2F%23mine">Sign in to download</a></div>';
+  }
+  function fail(msg){
+    box.innerHTML='<div class="kick">Almost there</div><h1>We couldn’t confirm your payment yet</h1><p>'+esc(msg)+'</p>'+
+      '<div class="acts"><button class="btn" id="retry">Try again</button><a class="btn ghost" href="mailto:marktalkshealth@gmail.com?subject='+encodeURIComponent(B.name+' purchase')+'">Email Mark</a></div>';
+    document.getElementById("retry").onclick=function(){ location.reload(); };
+  }
+  if(MTH.user&&MTH.owns(K)) return done();
+  if(!sid) return fail("This page didn't receive a checkout reference. If you were charged, email me and I'll send your cookbook right away.");
+  for(var i=0;i<4;i++){
+    var j=await MTH.fn("mth-confirm",{ session_id:sid });
+    if(j.ok){
+      email=j.email||"";
+      if(j.token_hash&&!MTH.user){ var v=await MTH.sb.auth.verifyOtp({ token_hash:j.token_hash, type:"magiclink" }); if(v.error) return signin(); }
+      await MTH.refresh();
+      return MTH.user&&MTH.owns(K)?done():signin();
+    }
+    if(j.error==="not_paid"&&i<3){ await new Promise(function(r){ setTimeout(r,2500); }); continue; }
+    await MTH.refresh(); if(MTH.user&&MTH.owns(K)) return done();
+    return fail({ not_yours:"This checkout belongs to a different account. Sign in with the email you used at checkout.",
+                  sign_in_required:"Please sign in with the email you used at checkout, then reload this page.",
+                  not_paid:"Stripe hasn't marked the payment as complete yet. Give it a minute and try again." }[j.error]||"Something went wrong ("+(j.error||"unknown")+"). If you were charged, email me and I'll send your cookbook right away.");
+  }
+})();
+</script>
+</body>
+</html>

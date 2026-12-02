@@ -69,7 +69,7 @@
 (function(){
   var $=function(id){ return document.getElementById(id); };
   var next=MTH.qs("next")||"";
-  if(!/^[a-z0-9-]+\.html([?#].*)?$/i.test(next)) next="account.html";
+  if(!/^[a-z0-9-]+\.html([?#].*)?$/i.test(next)&&!/^\/cookbooks\/[a-z0-9-]*([?#][a-z0-9=&#-]*)?$/i.test(next)) next="account.html";
   var email="", timer=null;
   /* phones default to "remember me"; desktop too, but it's easy to untick */
   try{ $("rem").checked=MTH.remembered(); }catch(e){}
