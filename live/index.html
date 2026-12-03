@@ -62,6 +62,29 @@ svg text{fill:var(--dim);font:11px Inter,sans-serif}
 .today div{background:var(--card2);border-radius:14px;padding:10px 4px}
 .today b{display:block;font-size:22px;font-weight:800}
 .err{font-size:13px;color:var(--gold);margin-top:8px}
+/* Dec 2 2026: Mac render tracker */
+.rtitle{font-size:16px;font-weight:700;line-height:1.3;margin:2px 0 10px}
+.rpct{display:flex;align-items:baseline;gap:10px}
+.rpct b{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--terra)}
+.rpct span{font-size:14px;color:var(--dim)}
+.rbar{height:14px;background:var(--card2);border-radius:8px;overflow:hidden;margin:8px 0 6px}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--terra),var(--gold));border-radius:8px;transition:width .8s ease}
+.rleft{font-size:15px;font-weight:600;margin-top:6px}
+.rleft small{display:block;font-size:13px;color:var(--dim);font-weight:500;margin-top:2px}
+.steps{display:flex;gap:4px;margin:14px 0 4px}
+.steps div{flex:1;height:6px;border-radius:4px;background:var(--card2);overflow:hidden}
+.steps div.done{background:var(--sage)}
+.steps div i{display:block;height:100%;background:var(--terra)}
+.slabels{display:flex;gap:4px;font-size:10px;color:var(--dim);text-align:center}
+.slabels span{flex:1;line-height:1.2}
+.slabels span.now{color:var(--cream);font-weight:700}
+.qrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.qrow:first-of-type{border-top:0}
+.qn{width:22px;height:22px;border-radius:50%;background:var(--card2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.qt{flex:1;font-weight:600;line-height:1.3}
+.qe{text-align:right;font-size:12px;color:var(--dim);white-space:nowrap}
+.sub2{font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 4px}
+.ok{color:var(--sage)}.bad{color:var(--red)}
 </style>
 </head>
 <body>
@@ -142,7 +165,8 @@ function render() {
   <div class="card"><h2>Accounts<small>views · today</small></h2>${c.accs.map((a) => `<div class="row"><div class="rname">${ACC[a.k]}</div><div class="bar"><i style="width:${(a.v / maxA * 100).toFixed(1)}%"></i></div><div class="rnum">${fmt(a.v)}</div><div class="rgain">${a.g ? "+" + fmt(a.g) : ""}</div></div>`).join("")}</div>
   <div class="card"><h2>Today's posting</h2><div class="today"><div><b>${c.posted}</b><span class="sub">posted</span></div><div><b>${c.sched}</b><span class="sub">still to go</span></div><div><b>${c.posted + c.sched}</b><span class="sub">total today</span></div></div></div>
   <div class="card"><h2>Top posts<small>${rl}</small></h2>${c.top.length ? c.top.map((i) => postRow(i, c)).join("") : '<div class="sub">No posts in this range yet.</div>'}</div>
-  <div class="card"><h2>Latest posts</h2>${c.recent.map((i) => postRow(i, c)).join("")}</div>`;
+  <div id="rend"></div>`;
+  drawRender();
   document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => { RANGE = b.dataset.r; try { localStorage.setItem("mthRange", RANGE); } catch (e) {} render(); });
   const col = DATA.collected ? Date.parse(DATA.collected) : null, st = STORED || Date.parse(DATA.now);
   $("#fresh").innerHTML = `<span class="dot ${Date.now() - st > 15 * 6e4 ? "stale" : ""}"></span>Updated ${ago(Date.now() - st)}${col ? `<br>Stats pulled ${ago(Date.now() - col)}` : ""}`;
@@ -160,12 +184,66 @@ async function load() {
     const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "x-mth-command": KEY }, body: JSON.stringify({ action: "phone" }) });
     if (r.status === 403) { showMsg("This phone isn't set up", "Open the MTH Live setup link again."); return; }
     const j = await r.json(); if (!r.ok || j.error) throw new Error(j.message || j.error || r.status);
+    if (j.render !== undefined) { REND = j.render; REND_AT = Date.now(); }
     DATA = shape(j); STORED = Date.now(); render();
     try { localStorage.setItem("mthLiveCache", JSON.stringify(DATA)); } catch (e) {}
   } catch (e) { showMsg("Can't reach your stats right now", "No connection or the server is busy. It'll try again shortly."); }
   finally { busy = false; }
 }
-$("#refresh").onclick = load;
+$("#refresh").onclick = () => { load(); };
+
+// ===== Dec 2 2026: Mac render tracker (replaces Latest posts) =====
+// The Mac posts its progress every 30 s; this polls the small "render" feed every 20 s while the app is open.
+let REND = null, REND_AT = 0, rbusy = false;
+try { const rc = localStorage.getItem("mthRendCache"); if (rc) REND = JSON.parse(rc); } catch (e) {}
+const dur = (s) => { s = Math.max(0, Math.round(s / 60)); if (s < 1) return "under a minute"; const h = Math.floor(s / 60), m = s % 60; return h ? `${h} h ${m} min` : `${m} min`; };
+const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const STY = { kimmix: "Dr Kim", kimreal: "Kim Real", kim: "Kim", stanfield: "Stanfield", violin: "Violin", viral: "Viral" };
+function drawRender() {
+  const el = document.getElementById("rend"); if (!el) return;
+  const R = REND;
+  if (!R || !R.at) { el.innerHTML = `<div class="card"><h2>Mac rendering</h2><div class="sub">Waiting for the Mac's first update…</div></div>`; return; }
+  const pushed = R.pushed_at ? Date.parse(R.pushed_at) : R.at * 1000, since = Date.now() - pushed;
+  const online = since < 3 * 6e4, drift = Math.min(since, 3 * 6e4) / 1000;   // count down between updates
+  const head = `<h2>Mac rendering<small><span class="dot ${online ? "" : "stale"}"></span>${online ? "live" : "Mac offline · last seen " + ago(since)}</small></h2>`;
+  let h = "";
+  const c = R.current;
+  if (c) {
+    const left = Math.max(0, c.left - drift), done = Date.now() + left * 1000;
+    const pct = Math.min(99, c.pct);
+    h += `<div class="label">Now rendering · ${esc(STY[c.style] || c.style)}</div><div class="rtitle">${esc(c.title)}</div>
+    <div class="rpct"><b>${pct}%</b><span>${esc(c.stage)}${c.stage_pct != null ? ` · ${c.stage_pct}%` : ""}</span></div>
+    <div class="rbar"><i style="width:${pct}%"></i></div>
+    <div class="rleft">About ${dur(left)} left<small>${c.aroll_only ? "A-roll" : "Video"} ready around ${clock(done)} · running ${dur(c.elapsed + drift)}</small></div>`;
+    if (c.steps && c.steps.length) {
+      h += `<div class="steps">${c.steps.map((s) => s.state === "done" ? `<div class="done"></div>` : s.state === "now" ? `<div><i style="width:${Math.max(4, s.pct || 0)}%"></i></div>` : `<div></div>`).join("")}</div>
+      <div class="slabels">${c.steps.map((s) => `<span class="${s.state === "now" ? "now" : ""}">${({ join: "Join", transcribe: "Words", cut: "Cut", polish: "Face", aroll: "A-roll", direct: "Direct", render: "Render" })[s.k] || esc(s.label)}</span>`).join("")}</div>`;
+    }
+  } else {
+    h += `<div class="msg" style="padding:14px 8px"><b>The Mac is idle</b>Nothing rendering right now.</div>`;
+  }
+  const q = R.queue || [];
+  h += `<div class="sub2">Up next${q.length ? ` · ${q.length}` : ""}</div>`;
+  if (q.length) {
+    let t = Date.now() + Math.max(0, (c ? c.left - drift : 0)) * 1000;
+    h += q.map((x, i) => { t += (x.est || 0) * 1000; return `<div class="qrow"><div class="qn">${i + 1}</div><div class="qt">${esc(x.title)}</div><div class="qe">${x.est ? "~" + dur(x.est) + "<br>done " + clock(t) : ""}</div></div>`; }).join("");
+    h += `<div class="sub" style="margin-top:6px">Whole queue done around ${clock(t)}</div>`;
+  } else h += `<div class="sub">Nothing waiting in the queue.</div>`;
+  const w = R.worker || [];
+  if (w.length) h += `<div class="sub2">Co-Editor & test renders</div>` + w.map((x) => `<div class="qrow"><div class="qn">${x.running ? "▶" : "·"}</div><div class="qt">${esc(x.title)}</div><div class="qe">${x.running ? "rendering" : "waiting"}</div></div>`).join("");
+  const rc = (R.recent || []).slice(0, 4);
+  if (rc.length) h += `<div class="sub2">Recently finished</div>` + rc.map((x) => `<div class="qrow"><div class="qn ${x.ok ? "ok" : "bad"}">${x.ok ? "✓" : "✕"}</div><div class="qt">${esc(x.title)}${x.note ? `<div class="sub">${esc(x.note)}</div>` : ""}</div><div class="qe">${ago(Date.now() - x.ended * 1000)}<br>${x.mins} min</div></div>`).join("");
+  el.innerHTML = `<div class="card">${head}${h}</div>`;
+}
+async function loadRender() {
+  if (!KEY || rbusy || document.hidden) return; rbusy = true;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "x-mth-command": KEY }, body: JSON.stringify({ action: "render" }) });
+    const j = await r.json(); if (r.ok && !j.error) { REND = j.render; REND_AT = Date.now(); try { localStorage.setItem("mthRendCache", JSON.stringify(REND)); } catch (e) {} drawRender(); }
+  } catch (e) {} finally { rbusy = false; }
+}
+setInterval(loadRender, 20e3);
+setInterval(drawRender, 5e3);
 try { RANGE = localStorage.getItem("mthRange") || "7"; const c = localStorage.getItem("mthLiveCache"); if (c) { DATA = JSON.parse(c); STORED = null; render(); $("#fresh").innerHTML = '<span class="dot stale"></span>Showing last numbers…'; } } catch (e) {}
 load();
 setInterval(load, 120e3);
