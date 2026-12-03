@@ -61,6 +61,15 @@ svg text{fill:var(--dim);font:11px Inter,sans-serif}
 .today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .today div{background:var(--card2);border-radius:14px;padding:10px 4px}
 .today b{display:block;font-size:22px;font-weight:800}
+/* Dec 3 2026: today's post list */
+.today.four{grid-template-columns:repeat(4,1fr)}
+.drow{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.dt{width:72px;flex:none;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.dn{flex:1;min-width:0}.dn b{font-weight:600}.dn .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds{flex:none;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--card2)}
+.ds.ok{color:var(--sage)}.ds.bad{color:var(--red)}.ds.next{color:var(--gold)}.ds.wait{color:var(--dim)}
+.why{font-size:12px;color:var(--red);margin-top:2px;line-height:1.3}
+.alert{background:rgba(217,88,74,.14);border:1px solid var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;line-height:1.35}
 .err{font-size:13px;color:var(--gold);margin-top:8px}
 /* Dec 2 2026: Mac render tracker */
 .rtitle{font-size:16px;font-weight:700;line-height:1.3;margin:2px 0 10px}
@@ -112,7 +121,7 @@ function shape(r) {
   return {
     items: r.items.map((i) => ({ id: i.id, pl: i.platform, ac: i.account, k: i.kind, t: (i.title || "").slice(0, 140), at: i.posted_at, v: i.views || 0, w: i.avg_watch_sec, u: i.permalink })),
     snaps: r.snaps.map((s) => [s.item_id, Date.parse(s.captured_at), s.views || 0]),
-    posts: r.posts.filter((p) => { const t = Date.parse(p.publish_at); return t >= t0.getTime() && t < t1; }).map((p) => ({ s: p.status, at: p.publish_at, ac: p.account })),
+    posts: r.posts.filter((p) => { const t = Date.parse(p.publish_at); return t >= t0.getTime() && t < t1; }).map((p) => ({ s: p.status, at: p.publish_at, ac: p.account, k: p.kind, t: (p.title || "").slice(0, 90), ps: p.publish_state || null })),
     collected: r.collected_at, now: r.now };
 }
 function compute(d) {
@@ -137,8 +146,10 @@ function compute(d) {
   const accs = Object.keys(ACC).map((k) => ({ k, v: items.filter((i) => i.ac === k).reduce((s, i) => s + i.v, 0), g: g24((i) => i.ac === k), n: items.filter((i) => i.ac === k).length }));
   const top = [...items].sort((a, b) => b.v - a.v).slice(0, 10);
   const recent = [...d.items].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 8);
-  const posted = d.posts.filter((p) => p.s === "posted").length, sched = d.posts.filter((p) => p.s === "scheduled").length;
-  return { total, gainDay: [...gain24.values()].reduce((a, b) => a + b, 0), hours, plats, accs, top, recent, posted, sched, count: items.length, gain24, now };
+  // Dec 3 2026: a scheduled post whose Facebook/Instagram attempt failed counts as failed, not "still to go"
+  for (const p of d.posts) p.st = postState(p, now);
+  const posted = d.posts.filter((p) => p.st === "posted").length, failed = d.posts.filter((p) => p.st === "failed").length, sched = d.posts.filter((p) => p.st === "next" || p.st === "wait").length;
+  return { total, gainDay: [...gain24.values()].reduce((a, b) => a + b, 0), hours, plats, accs, top, recent, posted, failed, sched, count: items.length, gain24, now };
 }
 
 function chart(hours) {
@@ -147,6 +158,27 @@ function chart(hours) {
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Views gained per hour, last 48 hours">${bars}<text x="0" y="${H - 2}">48h ago</text><text x="${W / 2}" y="${H - 2}" text-anchor="middle">24h ago</text><text x="${W}" y="${H - 2}" text-anchor="end">now</text><text x="${W}" y="11" text-anchor="end">peak ${fmt(max)}/hr</text></svg>`;
 }
 
+const KIND = { static: "Text post", kimchi: "Kimchi reel", review: "Luxury reel", textreel: "Text reel", short: "Short", cartoon: "Cartoon", science: "Explainer" };
+function postState(p, now) {
+  if (p.s === "posted") return "posted";
+  const ps = p.ps || {}, fails = Object.entries(ps).filter(([, v]) => v && v.status === "failed");
+  if (fails.length) {
+    const errs = fails.map(([, v]) => String(v.error || ""));
+    p.why = errs.every((e) => /fetch|couldn.t use this file|2207076|image that can be used/i.test(e)) ? "Video/picture file wasn't loaded for posting" : errs[0].replace(/https?:\/\/\S+/g, "").slice(0, 90);
+    return "failed";
+  }
+  if (p.s !== "scheduled") return "off";
+  return Date.parse(p.at) <= now + 5 * 6e4 ? "next" : "wait";
+}
+const tclock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+function todayCard(c) {
+  const list = DATA.posts.filter((p) => p.st !== "off");
+  const LBL = { posted: ["✓ Posted", "ok"], failed: ["✕ Failed", "bad"], next: ["Posting now", "next"], wait: ["Coming up", "wait"] };
+  const rows = list.map((p) => `<div class="drow"><div class="dt">${tclock(p.at)}</div><div class="dn"><b>${esc(ACC[p.ac] || p.ac || "")}</b> · ${esc(KIND[p.k] || p.k || "")}<div class="sub">${esc(p.t)}</div>${p.st === "failed" && p.why ? `<div class="why">${esc(p.why)}</div>` : ""}</div><div class="ds ${LBL[p.st][1]}">${LBL[p.st][0]}</div></div>`).join("");
+  const warn = c.failed && !c.posted ? `<div class="alert"><b>Nothing has gone out today.</b> Every post so far has failed, so your accounts are quiet.</div>` : c.failed ? `<div class="alert">${c.failed} post${c.failed > 1 ? "s" : ""} failed today.</div>` : "";
+  return `<div class="card"><h2>Today's posts</h2>${warn}<div class="today four"><div><b class="ok">${c.posted}</b><span class="sub">posted</span></div><div><b class="${c.failed ? "bad" : ""}">${c.failed}</b><span class="sub">failed</span></div><div><b>${c.sched}</b><span class="sub">still to go</span></div><div><b>${list.length}</b><span class="sub">total</span></div></div>
+  <div style="margin-top:8px">${rows || '<div class="sub">No posts scheduled today.</div>'}</div></div>`;
+}
 const ago = (ms) => { const m = Math.round(ms / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
 const postRow = (i, c) => `<a class="post" href="${esc(i.u || "#")}" target="_blank" rel="noopener"><div class="ptitle">${esc(i.t || "(no caption)")}</div><div class="pmeta"><span class="tag" style="color:${PL[i.pl]?.[1] || "var(--dim)"}">${PL[i.pl]?.[0] || i.pl}</span><span>${ACC[i.ac] || i.ac || ""}</span><span>${ago(c.now - Date.parse(i.at))}</span>${c.gain24.get(i.id) ? `<span style="color:var(--sage);font-weight:600">+${fmt(c.gain24.get(i.id))} today</span>` : ""}<span class="pv">${fmt(i.v)}</span></div></a>`;
 
@@ -163,7 +195,7 @@ function render() {
   <div class="card"><h2>Views per hour<small>last 48 h</small></h2>${chart(c.hours)}</div>
   <div class="card"><h2>Platforms<small>${rl}</small></h2><div class="plats">${c.plats.map((p) => `<div class="plat"><div class="pn" style="color:${PL[p.k][1]}">${PL[p.k][0]}</div><b>${fmt(p.v)}</b><em>${p.g ? "+" + fmt(p.g) + " today" : "&nbsp;"}</em></div>`).join("")}</div></div>
   <div class="card"><h2>Accounts<small>views · today</small></h2>${c.accs.map((a) => `<div class="row"><div class="rname">${ACC[a.k]}</div><div class="bar"><i style="width:${(a.v / maxA * 100).toFixed(1)}%"></i></div><div class="rnum">${fmt(a.v)}</div><div class="rgain">${a.g ? "+" + fmt(a.g) : ""}</div></div>`).join("")}</div>
-  <div class="card"><h2>Today's posting</h2><div class="today"><div><b>${c.posted}</b><span class="sub">posted</span></div><div><b>${c.sched}</b><span class="sub">still to go</span></div><div><b>${c.posted + c.sched}</b><span class="sub">total today</span></div></div></div>
+  ${todayCard(c)}
   <div class="card"><h2>Top posts<small>${rl}</small></h2>${c.top.length ? c.top.map((i) => postRow(i, c)).join("") : '<div class="sub">No posts in this range yet.</div>'}</div>
   <div id="rend"></div>`;
   drawRender();
