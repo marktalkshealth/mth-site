@@ -95,6 +95,42 @@ G = {
     ("Are your cancer screenings up to date?", ["Yes, all of them", "Mostly", "Not sure", "I'm behind"],
      "Ask your doctor which screenings you're due for and book them. Catching things early changes everything."),
    ]),
+ "kidney": dict(brand="Mark's Kidney Health", title="1 in 7 Adults Has Kidney Disease and Most Don't Know It",
+   sub="The one-page guide to what the research shows about food, movement and protecting your kidneys.",
+   pdf="/guides/kidney.pdf", img="/guides/kidney.jpg", wait="total", course="The Total Body Healing System",
+   area="kidney health",
+   q=[
+    ("When were your kidneys last checked with a blood or urine test?", ["In the last year and normal", "Never, or I don't know", "I was told my numbers are a bit off", "I've been told I have kidney disease"],
+     "Ask your doctor for an eGFR blood test and a urine albumin test. About 9 in 10 people with kidney disease don't know they have it."),
+    ("How many sugary drinks like soda or sweetened juice do you have in a day?", ["None", "1", "2", "3 or more"],
+     "Swap sugary drinks for water. A soda-heavy drinking pattern was linked to 61% higher odds of kidney disease."),
+    ("How much of your food is packaged or ultra-processed?", ["Very little", "Some meals", "Most days", "Most of what I eat"],
+     "Swap one packaged meal a day for real food. The biggest ultra-processed food eaters had 24% higher kidney disease risk over 24 years."),
+    ("How often do you eat salty food like chips, deli meat, canned soup or fast food?", ["Rarely", "A few times a week", "Most days", "Every day"],
+     "Cut back on salty packaged food and fill half your plate with vegetables and fruit. People who ate least like the DASH diet were 16% more likely to get kidney disease."),
+    ("How often do you go for a walk?", ["5 or more days a week", "3 or 4 days a week", "1 or 2 days a week", "Rarely"],
+     "Walk most days of the week. Kidney patients who walked 5 or more times a week had about 44% lower risk of needing dialysis."),
+    ("What are your blood pressure and blood sugar like?", ["Both normal", "I don't know", "One of them is high", "Both are high or I take medication"],
+     "Know your blood pressure and blood sugar numbers. High blood pressure and diabetes are the 2 biggest causes of kidney disease."),
+   ]),
+ "arthritis": dict(brand="Mark's Arthritis", title="Every Pound You Lose Takes 4 Pounds Off Your Knees",
+   sub="The one-page guide to the food, movement and joint-building research most people never hear about.",
+   pdf="/guides/arthritis.pdf", img="/guides/arthritis.jpg", wait="total", course="The Total Body Healing System",
+   area="joint health",
+   q=[
+    ("How often do your joints ache or feel stiff?", ["Rarely", "Some days", "Most days", "Every day"],
+     "Try gentle tai chi or a daily walk. Tai chi twice a week helped knee arthritis as much as physical therapy."),
+    ("How would you describe your weight?", ["Healthy", "A little over", "Noticeably over", "A lot over"],
+     "Every pound you lose takes about 4 pounds of pressure off your knees with every step."),
+    ("How many sugary sodas do you drink in a day?", ["None", "Less than 1", "1", "2 or more"],
+     "Cut the sugary soda. Women who drank 1 or more a day had 63% higher risk of rheumatoid arthritis."),
+    ("How often do you eat fried food, fast food or processed meat?", ["Rarely", "1 or 2 times a week", "3 to 5 times a week", "Most days"],
+     "Eat more vegetables, beans, fish and olive oil. On a plant-based diet, swollen joints dropped from 7 to 3.3 in 16 weeks."),
+    ("How much do you move on a normal day?", ["Exercise most days", "A few times a week", "Rarely", "Mostly sitting"],
+     "Pair movement with healthy eating. Diet plus exercise beat exercise alone for knee pain and inflammation over 18 months."),
+    ("How often do you eat collagen foods like bone broth, fish or chicken with the skin?", ["Most days", "A few times a week", "Rarely", "Never"],
+     "Add collagen foods with vitamin C, like bone broth with an orange, about an hour before you move. It doubled collagen building in one study."),
+   ]),
 }
 
 TPL = r"""<!doctype html>
@@ -116,7 +152,7 @@ TPL = r"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/assets/vendor/supabase-2.118.0.js"></script>
-<script src="/assets/mth.js?v=202611041900"></script>
+<script src="/assets/mth.js?v=202612021000"></script>
 <style>
 :root{--bg:#f7f1e7;--bg2:#efe5d6;--card:#fffcf7;--ink:#2b2724;--muted:#6e6259;--faint:#a8998b;--line:#e7dccb;--terra:#c0623f;--terraD:#a8522f;--gold:#b8924a;--sage:#7a8f6e;--sageS:#e4eadf}
 *{box-sizing:border-box}
