@@ -116,7 +116,7 @@ TPL = r"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/assets/vendor/supabase-2.118.0.js"></script>
-<script src="/assets/mth.js?v=202611041900"></script>
+<script src="/assets/mth.js?v=202612021000"></script>
 <style>
 :root{--bg:#f7f1e7;--bg2:#efe5d6;--card:#fffcf7;--ink:#2b2724;--muted:#6e6259;--faint:#a8998b;--line:#e7dccb;--terra:#c0623f;--terraD:#a8522f;--gold:#b8924a;--sage:#7a8f6e;--sageS:#e4eadf}
 *{box-sizing:border-box}
@@ -148,6 +148,7 @@ input[type=email]:focus{outline:none;border-color:var(--terra)}
 .err{color:var(--terraD);font-size:14px;margin:4px 0 0;display:none}
 .ok{background:var(--sageS);border-radius:14px;padding:12px 14px;font-size:15px;margin:0 0 12px}
 .ok b{color:#4f6146}
+.pg{display:block;margin:0 -6px}.pg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 26px -14px rgba(43,39,36,.45)}
 .locked{opacity:.45;pointer-events:none;filter:grayscale(.3)}
 .prog{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:2px 0 14px}
 .prog i{display:block;height:100%;width:0;background:var(--terra);transition:width .25s}
@@ -193,7 +194,7 @@ footer a{color:var(--faint)}
     <div class="step">Step 1</div>
     <div id="formBox">
       <h2>Where should I send it?</h2>
-      <p class="lead">I'll email you the PDF and open it right here so you don't have to go looking.</p>
+      <p class="lead">I'll email you the PDF and show you the guide right here so you don't have to go looking.</p>
       <form class="em" id="emForm" novalidate>
         <input type="email" id="em" placeholder="Your email address" autocomplete="email" inputmode="email" required>
         <button class="btn" type="submit" id="emBtn">Send me the free guide</button>
@@ -203,7 +204,9 @@ footer a{color:var(--faint)}
     </div>
     <div id="doneBox" hidden>
       <div class="ok"><b>&#10003; Sent.</b> It's on its way to <b id="emShow"></b>. Here it is right now:</div>
-      <a class="btn" href="__PDF__" target="_blank" rel="noopener">Open the free PDF</a>
+      <a class="pg" href="__PAGE__" target="_blank" rel="noopener"><img id="pgImg" data-src="__PAGE__" alt="__TITLE__, the full one-page guide" width="1445" height="1870"></a>
+      <p class="fine" style="margin:8px 0 12px">Tap the page to zoom in.</p>
+      <a class="btn ghost" href="__PDF__" target="_blank" rel="noopener">Download the PDF</a>
     </div>
   </div>
 
@@ -229,6 +232,7 @@ __BOOK__</div>
   function unlock(em){
     email=em; try{ localStorage.setItem(KEY,em); }catch(e){}
     $("emShow").textContent=em; $("formBox").hidden=true; $("doneBox").hidden=false;
+    var pg=$("pgImg"); if(pg && !pg.getAttribute("src")) pg.src=pg.getAttribute("data-src");   // the guide itself, right on the page (PDFs don't open inside Instagram on many phones)
     $("quiz").classList.remove("locked");
   }
   if(email){ unlock(email); if(location.hash==="#quiz") setTimeout(function(){ $("quiz").scrollIntoView({behavior:"smooth"}); },200); }
@@ -240,7 +244,7 @@ __BOOK__</div>
     $("emErr").style.display="none"; b.disabled=true; b.textContent="Sending…";
     var r={};
     try{ await MTH.ready; r=await MTH.fn("mth-guide",{ action:"send", guide:SLUG, email:em, anon:MTH.anon, utm:MTH.utm?MTH.utm():null }); }catch(e){ r={error:"net"}; }
-    if(r && r.ok){ unlock(em); try{ MTH.track && MTH.track("guide_signup"); }catch(e){} setTimeout(function(){ $("quiz").scrollIntoView({behavior:"smooth",block:"start"}); },900); }
+    if(r && r.ok){ unlock(em); try{ MTH.track && MTH.track("guide_signup"); }catch(e){} setTimeout(function(){ $("get").scrollIntoView({behavior:"smooth",block:"start"}); },300); }
     else { b.disabled=false; b.textContent="Send me the free guide"; $("emErr").textContent=r&&r.error==="bad_email"?"Please enter a valid email address.":"Something went wrong. Please try again."; $("emErr").style.display="block"; }
   });
 
@@ -298,7 +302,7 @@ for slug, g in G.items():
     qs = [dict(q=q, o=o, tip=t) for q, o, t in g["q"]]
     h = TPL
     rep = {"__AREAJ__": json.dumps(g["area"]), "__TITLE__": html.escape(g["title"]), "__SUB__": html.escape(g["sub"]), "__SLUG__": slug, "__IMG__": g["img"],
-           "__BRAND__": html.escape(g["brand"]), "__PDF__": g["pdf"], "__AREA__": html.escape(g["area"]), "__WAIT__": g["wait"],
+           "__BRAND__": html.escape(g["brand"]), "__PDF__": g["pdf"], "__PAGE__": g["pdf"].replace(".pdf", "-page.jpg"), "__AREA__": html.escape(g["area"]), "__WAIT__": g["wait"],
            "__COURSE__": json.dumps(g["course"]), "__Q__": json.dumps(qs, ensure_ascii=False), "__BOOK__": book_card(g.get("book"))}
     for k, v in rep.items():
         h = h.replace(k, v)
