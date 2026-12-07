@@ -158,7 +158,7 @@ function chart(hours) {
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Views gained per hour, last 48 hours">${bars}<text x="0" y="${H - 2}">48h ago</text><text x="${W / 2}" y="${H - 2}" text-anchor="middle">24h ago</text><text x="${W}" y="${H - 2}" text-anchor="end">now</text><text x="${W}" y="11" text-anchor="end">peak ${fmt(max)}/hr</text></svg>`;
 }
 
-const KIND = { static: "Text post", kimchi: "Kimchi reel", review: "Luxury reel", textreel: "Text reel", short: "Short", cartoon: "Cartoon", science: "Explainer" };
+const KIND = { cheatsheet: "Cheat sheet", static: "Text post", kimchi: "Kimchi reel", review: "Luxury reel", textreel: "Text reel", short: "Short", cartoon: "Cartoon", science: "Explainer" };
 function postState(p, now) {
   if (p.s === "posted") return "posted";
   const ps = p.ps || {}, fails = Object.entries(ps).filter(([, v]) => v && v.status === "failed");
@@ -174,7 +174,12 @@ const tclock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", 
 function todayCard(c) {
   const list = DATA.posts.filter((p) => p.st !== "off");
   const LBL = { posted: ["✓ Posted", "ok"], failed: ["✕ Failed", "bad"], next: ["Posting now", "next"], wait: ["Coming up", "wait"] };
-  const rows = list.map((p) => `<div class="drow"><div class="dt">${tclock(p.at)}</div><div class="dn"><b>${esc(ACC[p.ac] || p.ac || "")}</b> · ${esc(KIND[p.k] || p.k || "")}<div class="sub">${esc(p.t)}</div>${p.st === "failed" && p.why ? `<div class="why">${esc(p.why)}</div>` : ""}</div><div class="ds ${LBL[p.st][1]}">${LBL[p.st][0]}</div></div>`).join("");
+  // Dec 7 2026: one line per channel (how many went out), not every single post
+  const rows = Object.keys(ACC).map((k) => { const m = list.filter((p) => p.ac === k); if (!m.length) return "";
+    const n = (st) => m.filter((p) => st.includes(p.st)).length, ok = n(["posted"]), bad = n(["failed"]), left = n(["next", "wait"]);
+    const why = m.find((p) => p.st === "failed" && p.why)?.why;
+    const tag = bad && !ok ? ["✕ None out", "bad"] : ok && !left && !bad ? ["✓ All out", "ok"] : ok ? ["✓ Going out", "ok"] : ["Coming up", "wait"];
+    return `<div class="drow"><div class="dn"><b>${esc(ACC[k])}</b><div class="sub">${ok} posted${bad ? ` · <span style="color:var(--red)">${bad} failed</span>` : ""}${left ? ` · ${left} to go` : ""}</div>${bad && why ? `<div class="why">${esc(why)}</div>` : ""}</div><div class="ds ${tag[1]}">${tag[0]}</div></div>`; }).join("");
   const warn = c.failed && !c.posted ? `<div class="alert"><b>Nothing has gone out today.</b> Every post so far has failed, so your accounts are quiet.</div>` : c.failed ? `<div class="alert">${c.failed} post${c.failed > 1 ? "s" : ""} failed today.</div>` : "";
   return `<div class="card"><h2>Today's posts</h2>${warn}<div class="today four"><div><b class="ok">${c.posted}</b><span class="sub">posted</span></div><div><b class="${c.failed ? "bad" : ""}">${c.failed}</b><span class="sub">failed</span></div><div><b>${c.sched}</b><span class="sub">still to go</span></div><div><b>${list.length}</b><span class="sub">total</span></div></div>
   <div style="margin-top:8px">${rows || '<div class="sub">No posts scheduled today.</div>'}</div></div>`;
