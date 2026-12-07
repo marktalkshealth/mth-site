@@ -95,6 +95,24 @@ G = {
     ("Are your cancer screenings up to date?", ["Yes, all of them", "Mostly", "Not sure", "I'm behind"],
      "Ask your doctor which screenings you're due for and book them. Catching things early changes everything."),
    ]),
+ "kidney": dict(brand="Mark's Kidney Health", title='The Silent Kidney Crisis',
+   sub='The one-page guide to what quietly wears your kidneys down, and what actually protects them.',
+   pdf='/guides/kidney.pdf', img='/guides/kidney.jpg', wait='total', course='The Total Body Healing System',
+   area='kidney health',
+   q=[
+    ('How many sodas or sweetened drinks do you have in a day?', ['None', '1', '2', '3 or more'],
+     'Swap soda and sweetened drinks for water, unsweetened tea or coffee. 2 or more colas a day was linked to about 2.3 times the odds of kidney disease.'),
+    ('How often do you eat packaged, fast or ultra-processed food?', ['Rarely', '1 or 2 times a week', '3 to 5 times a week', 'Most days'],
+     'Cook from whole foods more often. Swapping just 1 serving a day of ultra-processed food was linked to 6% lower kidney disease risk.'),
+    ('How often do you take ibuprofen, naproxen or similar painkillers?', ['Rarely or never', 'A few times a month', 'Most weeks', 'Almost every day'],
+     "Don't take anti-inflammatory painkillers every day without talking to your doctor. Heavy use was linked to faster kidney decline."),
+    ('Do you have diabetes, high blood pressure or kidney disease in your family?', ['None of these', "I'm not sure", 'One of these', 'Two or more'],
+     "Ask your doctor for the 2 simple kidney checks: a blood test (eGFR) and a urine test (albumin). About 9 in 10 people with kidney disease don't know they have it."),
+    ('How much do you usually sleep?', ['7 to 8 hours', 'About 6 hours', '5 hours or less', "It's all over the place"],
+     'Protect 7 to 8 hours of sleep. Sleeping 5 hours or less was linked to 79% higher odds of rapid kidney decline.'),
+    ('Do you smoke or vape?', ['Never', 'Quit over a year ago', 'Quit recently or now and then', 'Daily'],
+     'Quitting smoking protects your kidneys too. Current smokers had about 91% higher risk of kidney failure. Talk to your doctor about support.'),
+   ]),
 }
 
 TPL = r"""<!doctype html>
@@ -120,23 +138,42 @@ TPL = r"""<!doctype html>
 <style>
 :root{--bg:#f7f1e7;--bg2:#efe5d6;--card:#fffcf7;--ink:#2b2724;--muted:#6e6259;--faint:#a8998b;--line:#e7dccb;--terra:#c0623f;--terraD:#a8522f;--gold:#b8924a;--sage:#7a8f6e;--sageS:#e4eadf}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-weight:700;letter-spacing:-.01em;font-variant-numeric:lining-nums}
-.wrap{max-width:560px;margin:0 auto;padding:14px 18px 40px}
-.word{display:block;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;margin:4px 0 14px}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-weight:700;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.in{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{border-bottom:1px solid var(--line);background:rgba(247,241,231,.92)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:62px}
+.word{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:700;color:var(--ink);text-decoration:none}
 .word b{color:var(--terra);font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin:0 0 16px}
-.hero{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center}
-.hero img{width:118px;border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(43,39,36,.16);transform:rotate(-2deg);background:#fff}
-.kick{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
-h1{font-size:30px;line-height:1.05;margin:6px 0 8px}
-.sub{font-size:15px;color:var(--muted);margin:0}
-.by{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-.by img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid var(--gold)}
+.top nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;margin-left:22px}
+.top nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(160deg,var(--bg) 55%,#efdccb 100%);padding:44px 0 50px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:54px;align-items:center}
+.kick{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+h1{font-size:58px;line-height:1.02;margin:12px 0 16px}
+.sub{font-size:19px;color:var(--muted);margin:0 0 18px;max-width:560px}
+.ticks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:32px;font-size:16px}
+.ticks li:before{content:"\2713";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--sageS);color:#4f6146;font-size:13px;font-weight:700;display:grid;place-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;margin:0 0 18px;box-shadow:0 18px 40px -30px rgba(43,39,36,.35)}
+.hero .card{max-width:520px;margin:0}
+.shot{position:relative;justify-self:center}
+.shot img{display:block;width:100%;max-width:400px;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -28px rgba(43,39,36,.55);transform:rotate(2.5deg)}
+.shot .badge{position:absolute;left:-18px;bottom:34px;width:104px;height:104px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 14px 28px -12px rgba(43,39,36,.6)}
+.shot .badge b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;letter-spacing:0;text-transform:none;line-height:1}
+.by{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--muted)}
+.by img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid var(--gold)}
 .by b{color:var(--ink)}
+.steps{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps .in{display:grid;grid-template-columns:repeat(3,1fr)}
+.steps div{padding:20px 18px;text-align:center;border-left:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.steps div:first-child{border-left:0}
+.steps b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:var(--ink);line-height:1.2}
+.wrap{max-width:720px;margin:0 auto;padding:36px 20px 10px}
 .step{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 11px;margin-bottom:10px}
-h2{font-size:26px;line-height:1.1;margin:0 0 6px}
-p.lead{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+p.lead{margin:0 0 14px;color:var(--muted);font-size:16px}
 form.em{display:grid;gap:10px}
 input[type=email]{width:100%;font:inherit;font-size:17px;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 input[type=email]:focus{outline:none;border-color:var(--terra)}
@@ -144,85 +181,134 @@ input[type=email]:focus{outline:none;border-color:var(--terra)}
 .btn:hover{background:var(--terraD)}
 .btn:disabled{opacity:.6;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.dark{background:var(--ink)}
 .fine{font-size:12.5px;color:var(--faint);text-align:center;margin:8px 0 0}
 .err{color:var(--terraD);font-size:14px;margin:4px 0 0;display:none}
 .ok{background:var(--sageS);border-radius:14px;padding:12px 14px;font-size:15px;margin:0 0 12px}
 .ok b{color:#4f6146}
-.pg{display:block;margin:0 -6px}.pg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 26px -14px rgba(43,39,36,.45)}
-.locked{opacity:.45;pointer-events:none;filter:grayscale(.3)}
+.pg{display:block}.pg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 26px -14px rgba(43,39,36,.45)}
+.locked{opacity:.5;pointer-events:none;filter:grayscale(.3)}
 .prog{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:2px 0 14px}
 .prog i{display:block;height:100%;width:0;background:var(--terra);transition:width .25s}
 .qn{font-size:13px;color:var(--faint);font-weight:600;margin-bottom:4px}
-.qt{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 14px}
+.qt{font-size:21px;font-weight:600;line-height:1.3;margin:0 0 14px}
 .opts{display:grid;gap:9px}
 .opt{text-align:left;font:inherit;font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--ink)}
 .opt:hover,.opt.on{border-color:var(--terra);background:#fdf3ee}
 .back{background:none;border:0;color:var(--muted);font:600 14px Inter,sans-serif;margin-top:12px;cursor:pointer;padding:4px 0}
 .score{text-align:center;margin:4px 0 10px}
-.score b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:64px;line-height:1;color:var(--terra)}
+.score b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:72px;line-height:1;color:var(--terra)}
 .score span{font-size:14px;color:var(--muted)}
 .meter{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:8px 0 16px}
 .meter i{display:block;height:100%;border-radius:99px}
-.band{font-size:22px;font-weight:700;text-align:center;margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif}
+.band{font-size:24px;font-weight:700;text-align:center;margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif}
 .tips{counter-reset:t;list-style:none;padding:0;margin:14px 0 18px}
-.tips li{counter-increment:t;position:relative;padding:0 0 0 40px;margin:0 0 14px;font-size:15.5px}
+.tips li{counter-increment:t;position:relative;padding:0 0 0 40px;margin:0 0 14px;font-size:16px}
 .tips li:before{content:counter(t);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
-.bk{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
-.bk img{width:96px;border-radius:3px 6px 6px 3px;box-shadow:0 12px 24px -12px rgba(43,39,36,.5)}
-.bk h2{font-size:24px;margin:2px 0 6px}
-.bk p{font-size:14.5px;color:var(--muted);margin:0 0 12px}
+.next{padding:8px 0 46px}
+.next .in{max-width:980px}
+.next h2{text-align:center;font-size:36px;margin:6px 0 22px}
+.next .kick{text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;box-shadow:0 18px 40px -30px rgba(43,39,36,.35)}
+.offer .ohead{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-bottom:14px}
+.offer img.cv{width:104px;border-radius:3px 7px 7px 3px;box-shadow:0 14px 26px -12px rgba(43,39,36,.55)}
+.offer .ph{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:center 22%;border:3px solid var(--gold)}
+.offer h3{font-size:26px;line-height:1.1;margin:4px 0 0}
+.offer p{font-size:15px;color:var(--muted);margin:0 0 16px;flex:1}
+.offer .price{font-weight:700;color:var(--ink)}
+.offer .price s{color:var(--faint);font-weight:500;margin-right:6px}
+.mini{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;text-align:left}
+.mini img{width:72px;border-radius:2px 5px 5px 2px;box-shadow:0 10px 20px -10px rgba(43,39,36,.5)}
+.mini b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.1}
+.mini span{display:block;font-size:14px;color:var(--muted);margin:3px 0 8px}
+.mini a{color:var(--terra);font-weight:700;font-size:15px;text-decoration:none}
 .cta{background:var(--bg2);border-radius:16px;padding:18px;text-align:center;margin-top:6px}
-.cta h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;margin:2px 0 6px}
+.cta h3{font-size:24px;margin:2px 0 6px}
 .cta p{font-size:14.5px;color:var(--muted);margin:0 0 12px}
-footer{max-width:560px;margin:0 auto;padding:0 18px 30px;font-size:12px;color:var(--faint);text-align:center;line-height:1.5}
+footer{max-width:720px;margin:0 auto;padding:0 18px 30px;font-size:12px;color:var(--faint);text-align:center;line-height:1.5}
 footer a{color:var(--faint)}
+@media(max-width:860px){
+  .hero{padding:22px 0 30px}.hgrid{grid-template-columns:1fr;gap:26px}
+  h1{font-size:38px}.sub{font-size:17px}
+  .ticks{display:none}.shot img{max-width:230px;transform:rotate(-2deg)}.shot .badge{width:78px;height:78px;font-size:10px;left:-34px;bottom:14px}.shot .badge b{font-size:22px}
+  .hero .card{max-width:none}
+  .steps div{padding:14px 6px;font-size:12.5px}.steps b{font-size:17px}
+  .two{grid-template-columns:1fr}.next h2{font-size:30px}
+  .top nav a{margin-left:14px;font-size:14px}.in{padding:0 18px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="word" href="/">Mark Talks <b>Health</b></a>
+<header class="top"><div class="in"><a class="word" href="/">Mark Talks <b>Health</b></a><nav><a href="/free">Free guides</a><a href="/cookbooks/">Cookbooks</a></nav></div></header>
 
-  <div class="card">
-    <div class="hero">
-      <img src="__IMG__" alt="Page 1 of the free guide" width="118" height="153">
-      <div><div class="kick">Free guide · __BRAND__</div><h1>__TITLE__</h1><p class="sub">__SUB__</p></div>
+<section class="hero"><div class="in hgrid">
+  <div>
+    <div class="kick">Free guide · __BRAND__</div>
+    <h1>__TITLE__</h1>
+    <p class="sub">__SUB__</p>
+    <ul class="ticks"><li>The one-page guide, opened right here and emailed to you</li><li>A 60 second __AREA__ quiz with your score out of 100</li><li>The 3 changes that matter most for you</li></ul>
+    <div class="card" id="get">
+      <div id="formBox">
+        <h2>Where should I send it?</h2>
+        <p class="lead">Pop your email in and the guide opens right here. I'll email you a copy too.</p>
+        <form class="em" id="emForm" novalidate>
+          <input type="email" id="em" placeholder="Your email address" autocomplete="email" inputmode="email" required>
+          <button class="btn" type="submit" id="emBtn">Send me the free guide</button>
+          <p class="err" id="emErr">Please enter a valid email address.</p>
+        </form>
+        <p class="fine">Free. No spam. Unsubscribe anytime.</p>
+      </div>
+      <div id="sentBox" hidden>
+        <div class="ok" style="margin:0 0 12px"><b>&#10003; Sent.</b> It's on its way to <b id="emShow"></b>.</div>
+        <a class="btn" href="#guide">Read the guide now</a>
+      </div>
     </div>
     <div class="by"><img src="/media/site/mark-teal-2.jpg" alt="Mark"><div><b>Mark</b> · natural healing meets modern science</div></div>
   </div>
+  <div class="shot"><img src="__IMG__" alt="Page 1 of the free guide" width="700" height="906"><div class="badge"><span><b>Free</b>1 page guide</span></div></div>
+</div></section>
 
-  <div class="card" id="get">
-    <div class="step">Step 1</div>
-    <div id="formBox">
-      <h2>Where should I send it?</h2>
-      <p class="lead">I'll email you the PDF and show you the guide right here so you don't have to go looking.</p>
-      <form class="em" id="emForm" novalidate>
-        <input type="email" id="em" placeholder="Your email address" autocomplete="email" inputmode="email" required>
-        <button class="btn" type="submit" id="emBtn">Send me the free guide</button>
-        <p class="err" id="emErr">Please enter a valid email address.</p>
-      </form>
-      <p class="fine">Free. No spam. Unsubscribe anytime.</p>
-    </div>
-    <div id="doneBox" hidden>
-      <div class="ok"><b>&#10003; Sent.</b> It's on its way to <b id="emShow"></b>. Here it is right now:</div>
+<section class="steps"><div class="in"><div><b>1. Get the guide</b>Free, on this page</div><div><b>2. Take the quiz</b>60 seconds, 6 questions</div><div><b>3. Get your plan</b>Your 3 changes to start with</div></div></section>
+
+<div class="wrap">
+  <div class="card" id="guide" hidden>
+    <div class="step">Your guide</div>
+    <div id="doneBox">
+      <h2>__TITLE__</h2>
+      <p class="lead">Tap the page to zoom in.</p>
       <a class="pg" href="__PAGE__" target="_blank" rel="noopener"><img id="pgImg" data-src="__PAGE__" alt="__TITLE__, the full one-page guide" width="1445" height="1870"></a>
-      <p class="fine" style="margin:8px 0 12px">Tap the page to zoom in.</p>
-      <a class="btn ghost" href="__PDF__" target="_blank" rel="noopener">Download the PDF</a>
+      <a class="btn ghost" style="margin-top:14px" href="__PDF__" target="_blank" rel="noopener">Download the PDF</a>
     </div>
   </div>
 
   <div class="card locked" id="quiz">
-    <div class="step">Step 2</div>
+    <div class="step">The quiz</div>
     <div id="qBox">
       <h2>Your 60 second __AREA__ quiz</h2>
       <p class="lead">6 quick questions. See where you stand and the 3 changes to start with.</p>
       <button class="btn ghost" type="button" id="qStart">Start the quiz</button>
+      <p class="fine" id="qLock">Enter your email above to unlock the quiz.</p>
     </div>
   </div>
-__BOOK__</div>
+</div>
+
+<section class="next"><div class="in">
+  <div class="kick">Go further</div>
+  <h2>Put it into practice</h2>
+  <div class="two">
+__BOOK__
+    <div class="offer">
+      <div class="ohead"><img class="ph" src="/media/site/mark-teal-2.jpg" alt="Mark" width="104" height="104"><div><div class="kick">The full course · coming soon</div><h3>__COURSEH__</h3></div></div>
+      <p>I'm filming the full course right now: the step by step video lessons plus your personal healing app, built around your own symptoms. Join the waitlist and you'll hear first.</p>
+      <div id="w2Box"><button type="button" class="btn dark" id="wBtn2">Join the course waitlist</button></div>
+    </div>
+  </div>
+</div></section>
 <footer>For education only, not medical advice. I'm a health educator, not a doctor. Talk to your healthcare provider before changing your diet, exercise or medication.<br>&copy; <span id="y"></span> Mark Talks Health &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></footer>
 <script>
 (function(){
-  var SLUG="__SLUG__", WAIT="__WAIT__", COURSE=__COURSE__, AREA=__AREAJ__, Q=__Q__;
+  var SLUG="__SLUG__", WAIT="__WAIT__", COURSE=__COURSE__, AREA=__AREAJ__, BOOK=__BOOKJ__, Q=__Q__;
   var KEY="mth_guide_email";
   document.getElementById("y").textContent=new Date().getFullYear();
   var $=function(id){return document.getElementById(id);};
@@ -231,7 +317,7 @@ __BOOK__</div>
 
   function unlock(em){
     email=em; try{ localStorage.setItem(KEY,em); }catch(e){}
-    $("emShow").textContent=em; $("formBox").hidden=true; $("doneBox").hidden=false;
+    $("emShow").textContent=em; $("formBox").hidden=true; $("sentBox").hidden=false; $("guide").hidden=false; var ql=$("qLock"); if(ql) ql.hidden=true;
     var pg=$("pgImg"); if(pg && !pg.getAttribute("src")) pg.src=pg.getAttribute("data-src");   // the guide itself, right on the page (PDFs don't open inside Instagram on many phones)
     $("quiz").classList.remove("locked");
   }
@@ -244,9 +330,19 @@ __BOOK__</div>
     $("emErr").style.display="none"; b.disabled=true; b.textContent="Sending…";
     var r={};
     try{ await MTH.ready; r=await MTH.fn("mth-guide",{ action:"send", guide:SLUG, email:em, anon:MTH.anon, utm:MTH.utm?MTH.utm():null }); }catch(e){ r={error:"net"}; }
-    if(r && r.ok){ unlock(em); try{ MTH.track && MTH.track("guide_signup"); }catch(e){} setTimeout(function(){ $("get").scrollIntoView({behavior:"smooth",block:"start"}); },300); }
+    if(r && r.ok){ unlock(em); try{ MTH.track && MTH.track("guide_signup"); }catch(e){} setTimeout(function(){ $("guide").scrollIntoView({behavior:"smooth",block:"start"}); },300); }
     else { b.disabled=false; b.textContent="Send me the free guide"; $("emErr").textContent=r&&r.error==="bad_email"?"Please enter a valid email address.":"Something went wrong. Please try again."; $("emErr").style.display="block"; }
   });
+
+  async function joinWait(w,label){
+    if(!email){ $("get").scrollIntoView({behavior:"smooth",block:"center"}); try{ $("em").focus({preventScroll:true}); }catch(e){} return; }
+    w.disabled=true; w.textContent="Adding you…";
+    try{ await MTH.ready; var res=await MTH.sb.rpc("mth_waitlist",{ p_email:email, p_product:WAIT, p_anon:MTH.anon }); if(res&&res.error) throw res.error;
+      var ok='<div class="ok" style="margin:0"><b>&#10003; You\'re on the list.</b> I\'ll email you the moment it opens.</div>';
+      ["wBtn","wBtn2"].forEach(function(id){ var x=$(id); if(x) x.outerHTML=ok; });
+    }catch(e){ w.disabled=false; w.textContent=label; }
+  }
+  $("wBtn2").addEventListener("click", function(){ joinWait($("wBtn2"),"Join the course waitlist"); });
 
   var A=[], i=0;
   $("qStart").addEventListener("click", function(){ i=0; A=[]; ask(); });
@@ -269,16 +365,12 @@ __BOOK__</div>
       '<div class="meter"><i style="width:'+Math.max(4,pct)+'%;background:'+col+'"></i></div>'+
       '<p class="band" style="color:'+col+'">'+label+'</p><p class="lead" style="text-align:center">'+esc(msg)+'</p>'+
       '<h2 style="font-size:22px;margin-top:18px">Your 3 changes to start with</h2><ol class="tips">'+order.map(function(o){return '<li>'+esc(Q[o.k].tip)+'</li>';}).join("")+'</ol>'+
+      (BOOK?'<div class="mini"><img src="'+BOOK.cover+'" alt=""><div><b>'+esc(BOOK.title)+'</b><span>'+esc(BOOK.line)+'</span><a href="'+BOOK.url+'">'+esc(BOOK.cta)+' &rarr;</a></div></div>':'')+
       '<div class="cta"><div class="kick">Coming soon</div><h3>'+esc(COURSE)+'</h3><p>I\'m filming the full course right now: your personal healing app and the video course, built around plans like this. Join the waitlist and you\'ll hear first.</p><button type="button" class="btn" id="wBtn">Join the waitlist</button></div>'+
       '<p class="fine">An educational score based on your answers, not a medical diagnosis.</p>'+
       '<button type="button" class="back" id="again">Retake the quiz</button>';
     $("again").addEventListener("click",function(){ i=0; A=[]; ask(); });
-    $("wBtn").addEventListener("click", async function(){
-      var w=$("wBtn"); w.disabled=true; w.textContent="Adding you…";
-      try{ await MTH.ready; var res=await MTH.sb.rpc("mth_waitlist",{ p_email:email, p_product:WAIT, p_anon:MTH.anon }); if(res&&res.error) throw res.error;
-        w.outerHTML='<div class="ok" style="margin:0"><b>&#10003; You\'re on the list.</b> I\'ll email you the moment it opens.</div>';
-      }catch(e){ w.disabled=false; w.textContent="Join the waitlist"; }
-    });
+    $("wBtn").addEventListener("click", function(){ joinWait($("wBtn"),"Join the waitlist"); });
     try{ MTH.ready.then(function(){ return MTH.fn("mth-guide",{ action:"quiz", guide:SLUG, email:email, score:pct, band:band, anon:MTH.anon, answers:Q.map(function(q,k){ return q.q+" "+q.o[A[k]]; }) }); }); }catch(e){}
     $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
   }
@@ -288,23 +380,106 @@ __BOOK__</div>
 </html>
 """
 
-BOOKS = {"cancer": dict(url="/cookbooks/anti-cancer-diet?utm_source=guide&utm_medium=cancer-guide", cover="/media/cookbooks/anti-cancer/cover.webp",
-  title="The Anti-Cancer Diet cookbook", text="44 high-protein recipes built on the foods in this guide, a photo for every recipe and a 7-day meal plan.", price="$19")}
+# Dec 7 2026: every guide page ends with a cookbook + the course waitlist.
+# OWN = topics whose own cookbook is finished. Every other topic shows the series card until its book is built: add it to OWN then.
+ANTI = dict(url="/cookbooks/anti-cancer-diet", cover="/media/cookbooks/anti-cancer/cover.webp", title="The Anti-Cancer Diet",
+  text="44 high-protein recipes built on the foods in this guide, a photo for every recipe and a 7-day meal plan.", price="$19", was="$29")
+OWN = {"cancer": ANTI}
+SERIES = dict(url="/cookbooks/", cover="/media/cookbooks/anti-cancer/cover.webp", title="The Diet Cookbooks",
+  text="High-protein healing cookbooks with a photo for every recipe and a real study behind every chapter. The Anti-Cancer Diet is out now, and the {area} cookbook is on its way.", price="$19", was="$29")
 
-def book_card(k):
-    if not k: return ""
-    b = BOOKS[k]
-    return (f'  <div class="card"><div class="bk"><img src="{b["cover"]}" alt="" width="96" height="121"><div><div class="kick">Put it on your plate</div>'
-            f'<h2>{html.escape(b["title"])}</h2><p>{html.escape(b["text"])}</p>'
-            f'<a class="btn" href="{b["url"]}">See inside &middot; {b["price"]}</a></div></div></div>\n')
+def book_for(slug, g):
+    b = dict(OWN.get(slug) or SERIES); own = slug in OWN
+    b["text"] = b["text"].format(area=g["area"]); b["url"] += "?utm_source=guide&utm_medium=" + slug + "-guide"
+    b["kick"] = "The cookbook" if own else "The cookbooks"; b["cta"] = ("See inside" if own else "See the cookbooks")
+    return b
+
+def book_card(b):
+    return (f'    <div class="offer"><div class="ohead"><img class="cv" src="{b["cover"]}" alt="" width="104" height="131"><div><div class="kick">{b["kick"]}</div>'
+            f'<h3>{html.escape(b["title"])}</h3></div></div><p>{html.escape(b["text"])}</p>'
+            f'<a class="btn" href="{b["url"]}">{b["cta"]} &middot; <s style="opacity:.7;font-weight:500">{b["was"]}</s> {b["price"]}</a></div>')
 
 for slug, g in G.items():
     qs = [dict(q=q, o=o, tip=t) for q, o, t in g["q"]]
+    bk = book_for(slug, g)
     h = TPL
     rep = {"__AREAJ__": json.dumps(g["area"]), "__TITLE__": html.escape(g["title"]), "__SUB__": html.escape(g["sub"]), "__SLUG__": slug, "__IMG__": g["img"],
            "__BRAND__": html.escape(g["brand"]), "__PDF__": g["pdf"], "__PAGE__": g["pdf"].replace(".pdf", "-page.jpg"), "__AREA__": html.escape(g["area"]), "__WAIT__": g["wait"],
-           "__COURSE__": json.dumps(g["course"]), "__Q__": json.dumps(qs, ensure_ascii=False), "__BOOK__": book_card(g.get("book"))}
+           "__COURSE__": json.dumps(g["course"]), "__COURSEH__": html.escape(g["course"]), "__Q__": json.dumps(qs, ensure_ascii=False), "__BOOK__": book_card(bk),
+           "__BOOKJ__": json.dumps(dict(cover=bk["cover"], title=bk["title"], url=bk["url"], cta=bk["cta"] + " · " + bk["price"], line="High-protein recipes, a photo for every one."))}
     for k, v in rep.items():
         h = h.replace(k, v)
     open(f"guide/{slug}.html", "w").write(h)
     print("built", slug)
+
+
+# ---- Dec 7 2026: the front door, marktalkshealth.com/free. One short link Mark can paste anywhere (e.g. under videos on his
+# personal Facebook, where the comment keywords can't work). People pick their topic and land on that topic's guide page.
+ORDER = ["heart", "diabetes", "gut", "weight-loss", "cancer", "kidney"]
+NAME = {"heart": "Heart", "diabetes": "Blood sugar", "gut": "Gut health", "weight-loss": "Weight loss", "cancer": "Cancer", "kidney": "Kidneys"}
+cards = "".join(
+    f'<a class="pick" href="/guide/{k}?utm_source=free"><img src="{G[k]["img"]}" alt="" width="700" height="906" loading="lazy"><div><div class="kick">{NAME[k]}</div>'
+    f'<h3>{html.escape(G[k]["title"])}</h3><p>{html.escape(G[k]["sub"])}</p><span>Get the free guide &rarr;</span></div></a>' for k in ORDER)
+css = TPL[TPL.index("<style>"):TPL.index("</style>")]
+FREE = f"""<!doctype html>
+<html lang="en" class="mx-bare">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Guides · Mark Talks Health</title>
+<meta name="description" content="Pick your free one-page guide: heart, blood sugar, gut health, weight loss, cancer or kidneys. Each comes with a 60 second quiz and your 3 changes to start with.">
+<meta property="og:title" content="Free guides · Mark Talks Health">
+<meta property="og:description" content="Pick your free one-page guide and take the 60 second quiz.">
+<meta property="og:image" content="https://marktalkshealth.com/media/site/mark-teal-2.jpg">
+<meta property="og:url" content="https://marktalkshealth.com/free">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2724">
+<link rel="canonical" href="https://marktalkshealth.com/free">
+<link rel="icon" href="/assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/assets/vendor/supabase-2.118.0.js"></script>
+<script src="/assets/mth.js?v=202612021000"></script>
+{css}
+.fhero{{text-align:center;padding:44px 0 30px}}
+.fhero h1{{margin:10px auto 12px;max-width:820px}}
+.fhero .sub{{margin:0 auto;max-width:640px}}
+.fhero .by{{justify-content:center}}
+.picks{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:34px}}
+.pick{{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;text-decoration:none;color:var(--ink);box-shadow:0 18px 40px -30px rgba(43,39,36,.35);transition:transform .15s,border-color .15s}}
+.pick:hover{{transform:translateY(-3px);border-color:var(--terra)}}
+.pick img{{width:96px;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 22px -12px rgba(43,39,36,.5);transform:rotate(-2deg)}}
+.pick h3{{font-size:23px;line-height:1.08;margin:5px 0 6px}}
+.pick p{{font-size:13.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}}
+.pick span{{color:var(--terra);font-weight:700;font-size:15px}}
+@media(max-width:1000px){{.picks{{grid-template-columns:1fr 1fr}}}}
+@media(max-width:860px){{.fhero{{padding:26px 0 20px}}.picks{{grid-template-columns:1fr;gap:12px}}.pick{{grid-template-columns:80px 1fr;padding:16px 14px}}.pick img{{width:80px}}.pick p{{display:none}}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="word" href="/">Mark Talks <b>Health</b></a><nav><a href="/cookbooks/">Cookbooks</a><a href="/assessment">Healing quiz</a></nav></div></header>
+<section class="in fhero">
+  <div class="kick">Free guides · Mark Talks Health</div>
+  <h1>Which one do you want help with?</h1>
+  <p class="sub">Pick your topic. You get the one-page guide, a 60 second quiz, and the 3 changes that matter most for you.</p>
+  <div class="by"><img src="/media/site/mark-teal-2.jpg" alt="Mark"><div><b>Mark</b> · natural healing meets modern science</div></div>
+</section>
+<section class="in picks">{cards}</section>
+<section class="next"><div class="in">
+  <div class="kick">More from Mark</div>
+  <h2>Want the recipes?</h2>
+  <div class="two">
+{book_card(dict(ANTI, url=ANTI["url"] + "?utm_source=free", kick="The cookbook", cta="See inside", text="44 high-protein recipes built on the foods cancer research keeps pointing to, a photo for every recipe and a 7-day meal plan."))}
+    <div class="offer"><div class="ohead"><img class="ph" src="/media/site/mark-teal-2.jpg" alt="Mark" width="104" height="104"><div><div class="kick">Free · 4 minutes</div><h3>The Healing Assessment</h3></div></div>
+      <p>Not sure where to start? 20 questions about your food, sleep, stress and surroundings. You get your Healing Score and what's most likely holding your healing back.</p>
+      <a class="btn dark" href="/assessment?utm_source=free">Take the free assessment</a></div>
+  </div>
+</div></section>
+<footer>For education only, not medical advice. I'm a health educator, not a doctor. Talk to your healthcare provider before changing your diet, exercise or medication.<br>&copy; 2026 Mark Talks Health &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></footer>
+<script>try{{ MTH.ready.then(function(){{ MTH.track && MTH.track("free_page"); }}); }}catch(e){{}}</script>
+</body>
+</html>
+"""
+open("free.html", "w").write(FREE)
+print("built free")
