@@ -3,7 +3,11 @@
    Guests can buy: Stripe asks for the email and the account is made after payment. */
 (function(){
   var BOOKS={
-    "book-cancer":{ name:"The Anti-Cancer Diet", page:"/cookbooks/anti-cancer-diet", file:"book-cancer/The-Anti-Cancer-Diet.pdf", cover:"/media/cookbooks/anti-cancer/cover.webp", price:"$19", was:"$29" }
+    "book-cancer":{ name:"The Anti-Cancer Diet", page:"/cookbooks/anti-cancer-diet", file:"book-cancer/The-Anti-Cancer-Diet.pdf", cover:"/media/cookbooks/anti-cancer/cover.webp", price:"$19", was:"$29" },
+    "book-heart":{ name:"The Heart Disease Diet", page:"/cookbooks/heart-disease-diet", file:"book-heart/The-Heart-Disease-Diet.pdf", cover:"/media/cookbooks/heart/cover.webp", price:"$19", was:"$29" },
+    "book-sugar":{ name:"The Diabetes Diet", page:"/cookbooks/diabetes-diet", file:"book-sugar/The-Diabetes-Diet.pdf", cover:"/media/cookbooks/sugar/cover.webp", price:"$19", was:"$29" },
+    "book-gut":{ name:"The Gut Healing Diet", page:"/cookbooks/gut-healing-diet", file:"book-gut/The-Gut-Healing-Diet.pdf", cover:"/media/cookbooks/gut/cover.webp", price:"$19", was:"$29" },
+    "book-glp1":{ name:"The GLP-1 High-Protein Diet", page:"/cookbooks/glp1-high-protein-diet", file:"book-glp1/The-GLP-1-High-Protein-Diet.pdf", cover:"/media/cookbooks/glp1/cover.webp", price:"$19", was:"$29" }
   };
   window.MTH_BOOKS=BOOKS;
 

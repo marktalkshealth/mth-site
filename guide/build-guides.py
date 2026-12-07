@@ -384,9 +384,12 @@ __BOOK__
 # OWN = topics whose own cookbook is finished. Every other topic shows the series card until its book is built: add it to OWN then.
 ANTI = dict(url="/cookbooks/anti-cancer-diet", cover="/media/cookbooks/anti-cancer/cover.webp", title="The Anti-Cancer Diet",
   text="44 high-protein recipes built on the foods in this guide, a photo for every recipe and a 7-day meal plan.", price="$19", was="$29")
-OWN = {"cancer": ANTI}
+def _bk(sl, m, t): return dict(url="/cookbooks/" + sl, cover="/media/cookbooks/" + m + "/cover.webp", title=t,
+  text="44 high-protein recipes built on the foods in this guide, a photo for every recipe and a 7-day meal plan.", price="$19", was="$29")
+OWN = {"cancer": ANTI, "heart": _bk("heart-disease-diet", "heart", "The Heart Disease Diet"), "diabetes": _bk("diabetes-diet", "sugar", "The Diabetes Diet"),
+       "gut": _bk("gut-healing-diet", "gut", "The Gut Healing Diet"), "weight-loss": _bk("glp1-high-protein-diet", "glp1", "The GLP-1 High-Protein Diet")}
 SERIES = dict(url="/cookbooks/", cover="/media/cookbooks/anti-cancer/cover.webp", title="The Diet Cookbooks",
-  text="High-protein healing cookbooks with a photo for every recipe and a real study behind every chapter. The Anti-Cancer Diet is out now, and the {area} cookbook is on its way.", price="$19", was="$29")
+  text="High-protein healing cookbooks with a photo for every recipe and a real study behind every chapter. There's one for cancer, heart disease, diabetes, gut health and GLP-1 weight loss.", price="$19", was="$29")
 
 def book_for(slug, g):
     b = dict(OWN.get(slug) or SERIES); own = slug in OWN
