@@ -113,6 +113,43 @@ G = {
     ("How do you usually sleep?", ["7 to 9 hours, well", "6 to 7 hours", "5 to 6 hours", "Under 5 or broken"],
      "Protect 7 or more hours of sleep. Short sleep turns up hunger hormones and makes sweets harder to resist."),
    ]),
+ # Dec 18 2026: one free pack per dessert cookbook (PROTEIN and FIBER comment keywords)
+ "protein-desserts": dict(brand="Mark's Kitchen", title="5 High-Protein Desserts",
+   sub="Cheesecake, cookies, banana bread and ice cream, every one with at least 15 g of protein per serving.",
+   pdf="/guides/protein-desserts.pdf", img="/guides/protein-desserts.jpg", wait="total", course="The Total Body Healing System",
+   area="protein",
+   q=[
+    ("How much protein is in a normal meal for you?", ["A palm-sized portion or more", "Some", "Not much", "I'm not sure"],
+     "Build every meal around a palm-sized portion of protein, about 25 to 30 grams. It's the easiest lever for staying full."),
+    ("What does your breakfast usually look like?", ["Eggs, yogurt or another protein", "Mixed", "Cereal, toast or pastry", "I skip it, then snack"],
+     "Start the day with protein. A high-protein breakfast keeps cravings quieter later in the day."),
+    ("How often do you get a strong craving for something sweet?", ["Rarely", "A few times a week", "Most days", "Every day, often more than once"],
+     "Keep one high-protein dessert from these recipes in the fridge, so the treat you reach for also fills you up."),
+    ("How often do you do strength training?", ["2 or more times a week", "Once a week", "Rarely", "Never"],
+     "Lift something 2 times a week, even just bodyweight. Protein works best for your muscles when you give them a reason to use it."),
+    ("When do you usually snack the most?", ["I don't snack much", "Afternoon", "After dinner", "Late at night"],
+     "Plan your treat for the time you usually snack, and make it one of these high-protein versions."),
+    ("How do you usually sleep?", ["7 to 9 hours, well", "6 to 7 hours", "5 to 6 hours", "Under 5 or broken"],
+     "Protect 7 or more hours of sleep. Short sleep turns up hunger hormones and makes sweets harder to resist."),
+   ]),
+ "gut-desserts": dict(brand="Mark's Kitchen", title="5 Desserts Your Gut Will Love",
+   sub="Gluten-free blondies, cookie dough, candy bars, crumble and chia pudding, every one with at least 5 g of fiber per serving.",
+   pdf="/guides/gut-desserts.pdf", img="/guides/gut-desserts.jpg", wait="gut", course="The Gut Health Protocol",
+   area="gut and fiber",
+   q=[
+    ("How many different plant foods do you eat in a week?", ["30 or more", "15 to 30", "5 to 15", "Under 5"],
+     "Aim for 30 different plants a week. Beans, oats, seeds, nuts and fruit in these desserts all count."),
+    ("How many servings of vegetables, beans or fruit do you eat a day?", ["5 or more", "3 or 4", "1 or 2", "Hardly any"],
+     "Add one fiber food to every meal, like beans, oats, berries or vegetables. Fiber feeds your good gut bacteria."),
+    ("How often do you feel bloated or gassy?", ["Rarely", "Sometimes", "Most weeks", "Almost every day"],
+     "Add fiber slowly with plenty of water. Going too fast is what causes most of the bloating."),
+    ("How regular are your bowel movements?", ["Regular", "Sometimes off", "Often constipated or loose", "Off most of the time"],
+     "Have a chia, oat or bean-based snack most days and drink a big glass of water with it."),
+    ("How much of your food is packaged or ultra-processed?", ["Very little", "Some meals", "Most days", "Most of what I eat"],
+     "Swap one packaged dessert or snack a day for one of these recipes. Ultra-processed diets are linked to a less diverse gut."),
+    ("How stressed are you most days?", ["Low", "Some", "High", "Constant"],
+     "Take a 10-minute walk after meals and try slow breathing before you eat. Your gut and brain talk all day long."),
+   ]),
  "kidney": dict(brand="Mark's Kidney Health", title='The Silent Kidney Crisis',
    sub='The one-page guide to what quietly wears your kidneys down, and what actually protects them.',
    pdf='/guides/kidney.pdf', img='/guides/kidney.jpg', wait='total', course='The Total Body Healing System',
@@ -407,7 +444,11 @@ def _bk(sl, m, t): return dict(url="/cookbooks/" + sl, cover="/media/cookbooks/"
 OWN = {"cancer": ANTI, "heart": _bk("heart-disease-diet", "heart", "The Heart Disease Diet"), "diabetes": _bk("diabetes-diet", "sugar", "The Diabetes Diet"),
        "gut": _bk("gut-healing-diet", "gut", "The Gut Healing Diet"), "weight-loss": _bk("glp1-high-protein-diet", "glp1", "The GLP-1 High-Protein Diet"),
        "treats": dict(url="/cookbooks/weight-loss-comfort-food", cover="/media/cookbooks/comfort/cover.webp", title="Weight Loss Comfort Food",
-         text="14 burgers, wraps, pizzas and fries everyone craves, rebuilt high-protein and lighter. Protein, fiber and calories on every recipe.", price="$12", was="$19")}
+         text="14 burgers, wraps, pizzas and fries everyone craves, rebuilt high-protein and lighter. Protein, fiber and calories on every recipe.", price="$12", was="$19"),
+       "protein-desserts": dict(url="/cookbooks/high-protein-desserts", cover="/media/cookbooks/protein/cover.webp", title="The High-Protein Dessert Book",
+         text="17 indulgent desserts with at least 15 g of protein per serving: cheesecake, mug cakes, cookies, ice cream. Protein, fiber and calories on every recipe.", price="$12", was="$19"),
+       "gut-desserts": dict(url="/cookbooks/gut-friendly-desserts", cover="/media/cookbooks/fiber/cover.webp", title="Gut-Friendly Desserts",
+         text="16 gluten-free desserts with at least 5 g of fiber per serving: brownies, blondies, crumbles, chia pudding. Protein, fiber and calories on every recipe.", price="$12", was="$19")}
 SERIES = dict(url="/cookbooks/", cover="/media/cookbooks/anti-cancer/cover.webp", title="The Diet Cookbooks",
   text="High-protein healing cookbooks with a photo for every recipe and a real study behind every chapter. There's one for cancer, heart disease, diabetes, gut health and GLP-1 weight loss.", price="$19", was="$29")
 
@@ -432,9 +473,11 @@ for slug, g in G.items():
            "__BOOKJ__": json.dumps(dict(cover=bk["cover"], title=bk["title"], url=bk["url"], cta=bk["cta"] + " · " + bk["price"], line="High-protein recipes, a photo for every one."))}
     for k, v in rep.items():
         h = h.replace(k, v)
-    if slug == "treats":  # Dec 17 2026: an 8-page recipe pack, not a one-page guide
+    PACKLINE = {"treats": "High-protein comfort food, numbers on every recipe.", "protein-desserts": "17 desserts, 15 g+ protein each, numbers on every recipe.",
+                "gut-desserts": "16 gluten-free desserts, 5 g+ fiber each, numbers on every recipe."}
+    if slug in PACKLINE:  # Dec 17-18 2026: 8-page recipe packs, not one-page guides
         h = (h.replace("The one-page guide, opened right here", "5 free recipes, opened right here").replace("<b>Free</b>1 page guide", "<b>Free</b>5 recipes")
-              .replace("the full one-page guide", "a recipe from the free pack").replace("High-protein recipes, a photo for every one.", "High-protein comfort food, numbers on every recipe."))
+              .replace("the full one-page guide", "a recipe from the free pack").replace("High-protein recipes, a photo for every one.", PACKLINE[slug]))
     open(f"guide/{slug}.html", "w").write(h)
     print("built", slug)
 
