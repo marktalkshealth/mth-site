@@ -95,6 +95,24 @@ G = {
     ("Are your cancer screenings up to date?", ["Yes, all of them", "Mostly", "Not sure", "I'm behind"],
      "Ask your doctor which screenings you're due for and book them. Catching things early changes everything."),
    ]),
+ "treats": dict(brand="Mark's Kitchen", title="5 Viral Treats, Made Healthy",
+   sub="The smash burger wrap and the desserts everyone is making right now, rebuilt with real protein and fiber.",
+   pdf="/guides/treats.pdf", img="/guides/treats.jpg", wait="total", course="The Total Body Healing System",
+   area="cravings",
+   q=[
+    ("How often do you get a strong craving for something sweet?", ["Rarely", "A few times a week", "Most days", "Every day, often more than once"],
+     "Eat protein at breakfast. A high-protein first meal keeps cravings quieter later in the day."),
+    ("What do you usually reach for when you want a treat?", ["Fruit or yogurt", "Dark chocolate or nuts", "Cookies, candy or chips", "Takeout or fast food"],
+     "Keep one ready-made treat from these recipes in the fridge, so the healthy option is the easy one."),
+    ("How much protein is in a normal meal for you?", ["A palm-sized portion or more", "Some", "Not much", "I'm not sure"],
+     "Build every meal around a palm-sized portion of protein. It's the easiest lever for staying full."),
+    ("How many servings of vegetables, beans or fruit do you eat a day?", ["5 or more", "3 or 4", "1 or 2", "Hardly any"],
+     "Add one fiber food to every meal, like beans, oats, berries or vegetables. Fiber slows how fast sugar hits your blood."),
+    ("When do you usually snack the most?", ["I don't snack much", "Afternoon", "After dinner", "Late at night"],
+     "Plan your treat for the time you usually snack, and make it one of these high-protein versions."),
+    ("How do you usually sleep?", ["7 to 9 hours, well", "6 to 7 hours", "5 to 6 hours", "Under 5 or broken"],
+     "Protect 7 or more hours of sleep. Short sleep turns up hunger hormones and makes sweets harder to resist."),
+   ]),
  "kidney": dict(brand="Mark's Kidney Health", title='The Silent Kidney Crisis',
    sub='The one-page guide to what quietly wears your kidneys down, and what actually protects them.',
    pdf='/guides/kidney.pdf', img='/guides/kidney.jpg', wait='total', course='The Total Body Healing System',
@@ -387,7 +405,9 @@ ANTI = dict(url="/cookbooks/anti-cancer-diet", cover="/media/cookbooks/anti-canc
 def _bk(sl, m, t): return dict(url="/cookbooks/" + sl, cover="/media/cookbooks/" + m + "/cover.webp", title=t,
   text="44 high-protein recipes built on the foods in this guide, a photo for every recipe and a 7-day meal plan.", price="$19", was="$29")
 OWN = {"cancer": ANTI, "heart": _bk("heart-disease-diet", "heart", "The Heart Disease Diet"), "diabetes": _bk("diabetes-diet", "sugar", "The Diabetes Diet"),
-       "gut": _bk("gut-healing-diet", "gut", "The Gut Healing Diet"), "weight-loss": _bk("glp1-high-protein-diet", "glp1", "The GLP-1 High-Protein Diet")}
+       "gut": _bk("gut-healing-diet", "gut", "The Gut Healing Diet"), "weight-loss": _bk("glp1-high-protein-diet", "glp1", "The GLP-1 High-Protein Diet"),
+       "treats": dict(url="/cookbooks/weight-loss-comfort-food", cover="/media/cookbooks/comfort/cover.webp", title="Weight Loss Comfort Food",
+         text="14 burgers, wraps, pizzas and fries everyone craves, rebuilt high-protein and lighter. Protein, fiber and calories on every recipe.", price="$12", was="$19")}
 SERIES = dict(url="/cookbooks/", cover="/media/cookbooks/anti-cancer/cover.webp", title="The Diet Cookbooks",
   text="High-protein healing cookbooks with a photo for every recipe and a real study behind every chapter. There's one for cancer, heart disease, diabetes, gut health and GLP-1 weight loss.", price="$19", was="$29")
 
@@ -412,6 +432,9 @@ for slug, g in G.items():
            "__BOOKJ__": json.dumps(dict(cover=bk["cover"], title=bk["title"], url=bk["url"], cta=bk["cta"] + " · " + bk["price"], line="High-protein recipes, a photo for every one."))}
     for k, v in rep.items():
         h = h.replace(k, v)
+    if slug == "treats":  # Dec 17 2026: an 8-page recipe pack, not a one-page guide
+        h = (h.replace("The one-page guide, opened right here", "5 free recipes, opened right here").replace("<b>Free</b>1 page guide", "<b>Free</b>5 recipes")
+              .replace("the full one-page guide", "a recipe from the free pack").replace("High-protein recipes, a photo for every one.", "High-protein comfort food, numbers on every recipe."))
     open(f"guide/{slug}.html", "w").write(h)
     print("built", slug)
 

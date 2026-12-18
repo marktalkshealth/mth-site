@@ -7,7 +7,10 @@
     "book-heart":{ name:"The Heart Disease Diet", page:"/cookbooks/heart-disease-diet", file:"book-heart/The-Heart-Disease-Diet.pdf", cover:"/media/cookbooks/heart/cover.webp", price:"$19", was:"$29" },
     "book-sugar":{ name:"The Diabetes Diet", page:"/cookbooks/diabetes-diet", file:"book-sugar/The-Diabetes-Diet.pdf", cover:"/media/cookbooks/sugar/cover.webp", price:"$19", was:"$29" },
     "book-gut":{ name:"The Gut Healing Diet", page:"/cookbooks/gut-healing-diet", file:"book-gut/The-Gut-Healing-Diet.pdf", cover:"/media/cookbooks/gut/cover.webp", price:"$19", was:"$29" },
-    "book-glp1":{ name:"The GLP-1 High-Protein Diet", page:"/cookbooks/glp1-high-protein-diet", file:"book-glp1/The-GLP-1-High-Protein-Diet.pdf", cover:"/media/cookbooks/glp1/cover.webp", price:"$19", was:"$29" }
+    "book-glp1":{ name:"The GLP-1 High-Protein Diet", page:"/cookbooks/glp1-high-protein-diet", file:"book-glp1/The-GLP-1-High-Protein-Diet.pdf", cover:"/media/cookbooks/glp1/cover.webp", price:"$19", was:"$29" },
+    "book-protein":{ name:"The High-Protein Dessert Book", page:"/cookbooks/high-protein-desserts", file:"book-protein/The-High-Protein-Dessert-Book.pdf", cover:"/media/cookbooks/protein/cover.webp", price:"$12", was:"$19" },
+    "book-fiber":{ name:"Gut-Friendly Desserts", page:"/cookbooks/gut-friendly-desserts", file:"book-fiber/Gut-Friendly-Desserts.pdf", cover:"/media/cookbooks/fiber/cover.webp", price:"$12", was:"$19" },
+    "book-comfort":{ name:"Weight Loss Comfort Food", page:"/cookbooks/weight-loss-comfort-food", file:"book-comfort/Weight-Loss-Comfort-Food.pdf", cover:"/media/cookbooks/comfort/cover.webp", price:"$12", was:"$19" }
   };
   window.MTH_BOOKS=BOOKS;
 
