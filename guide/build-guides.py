@@ -444,7 +444,7 @@ def _bk(sl, m, t): return dict(url="/cookbooks/" + sl, cover="/media/cookbooks/"
 OWN = {"cancer": ANTI, "heart": _bk("heart-disease-diet", "heart", "The Heart Disease Diet"), "diabetes": _bk("diabetes-diet", "sugar", "The Diabetes Diet"),
        "gut": _bk("gut-healing-diet", "gut", "The Gut Healing Diet"), "weight-loss": _bk("glp1-high-protein-diet", "glp1", "The GLP-1 High-Protein Diet"),
        "treats": dict(url="/cookbooks/weight-loss-comfort-food", cover="/media/cookbooks/comfort/cover.webp", title="Weight Loss Comfort Food",
-         text="14 burgers, wraps, pizzas and fries everyone craves, rebuilt high-protein and lighter. Protein, fiber and calories on every recipe.", price="$12", was="$19"),
+         text="20 gluten-free burgers, wraps, melts and fries everyone craves, made high-protein with no butter. Protein, fiber and calories on every recipe.", price="$12", was="$19"),
        "protein-desserts": dict(url="/cookbooks/high-protein-desserts", cover="/media/cookbooks/protein/cover.webp", title="The High-Protein Dessert Book",
          text="17 indulgent desserts with at least 15 g of protein per serving: cheesecake, mug cakes, cookies, ice cream. Protein, fiber and calories on every recipe.", price="$12", was="$19"),
        "gut-desserts": dict(url="/cookbooks/gut-friendly-desserts", cover="/media/cookbooks/fiber/cover.webp", title="Gut-Friendly Desserts",
