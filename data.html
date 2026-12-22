@@ -60,6 +60,7 @@ textarea{width:100%;min-height:150px;font-size:19px;line-height:1.5;margin-top:1
 <script src="/assets/yt-voice.js"></script>
 <script src="/assets/yt-board.js"></script>
 <script src="/assets/yt-scout.js"></script>
+<script src="/assets/yt-pairs.js"></script>
 <script>
 const SB = "https://oihefcsonqjeicelezln.supabase.co", PUB = "sb_publishable_vxaKCnn-2XlvV7MmoV3wqg_dxgdqtz2";
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -191,8 +192,8 @@ const scriptView = () => `<h2>Scripts</h2><p class="sub">${X.scripts.length} fro
 
 /* ---------- page ---------- */
 function render() {
-  const tabs = [["board", "Playbook"], ["scout", "Breakouts"], ["mine", "My videos"], ["why", "What drives views"], ["works", "What works"], ["open", "Openings"], ["voice", "Viewers"], ["channel", "Channel check"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
-  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="${location.pathname.startsWith("/live") ? "/live/youtube" : "/stats"}">‹ Live stats</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "board" ? MTHBoard.view(ASK, () => { if (TAB === "board") render(); }) : TAB === "scout" ? MTHScout.view(ASK, () => { if (TAB === "scout") render(); }) : TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "why" ? MTHWhy.page(M, innerWidth >= 1000 ? 760 : 360) : TAB === "open" ? MTHVoice.openings(ASK, () => { if (TAB === "open") render(); }) : TAB === "voice" ? MTHVoice.viewers(ASK, () => { if (TAB === "voice") render(); }) : TAB === "channel" ? MTHChannel.view() : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
+  const tabs = [["board", "Playbook"], ["scout", "Breakouts"], ["pairs", "Titles + thumbs"], ["mine", "My videos"], ["why", "What drives views"], ["works", "What works"], ["open", "Openings"], ["voice", "Viewers"], ["channel", "Channel check"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
+  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="${location.pathname.startsWith("/live") ? "/live/youtube" : "/stats"}">‹ Live stats</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "board" ? MTHBoard.view(ASK, () => { if (TAB === "board") render(); }) : TAB === "pairs" ? MTHPairs.view(() => { if (TAB === "pairs") render(); }) : TAB === "scout" ? MTHScout.view(ASK, () => { if (TAB === "scout") render(); }) : TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "why" ? MTHWhy.page(M, innerWidth >= 1000 ? 760 : 360) : TAB === "open" ? MTHVoice.openings(ASK, () => { if (TAB === "open") render(); }) : TAB === "voice" ? MTHVoice.viewers(ASK, () => { if (TAB === "voice") render(); }) : TAB === "channel" ? MTHChannel.view() : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
   if (v && TAB === "mine") drawCurve(v);
   if (innerWidth < 1000) { const a = $("aside"), b = a.querySelector("[aria-pressed=true]"); a.scrollLeft = b.offsetLeft - 60; }   // keep the open tab in sight on the phone
 }
