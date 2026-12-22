@@ -83,6 +83,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:100%;max
 <dialog id="sheet" aria-label="Video details"></dialog>
 <script src="/assets/vendor/supabase-2.118.0.js"></script>
 <script src="/assets/yt-more.js"></script>
+<script src="/assets/yt-why.js"></script>
 <script>
 const SB = "https://oihefcsonqjeicelezln.supabase.co", PUB = "sb_publishable_vxaKCnn-2XlvV7MmoV3wqg_dxgdqtz2", API = SB + "/functions/v1/mth-yt-stats";
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -213,10 +214,10 @@ const videoList = (V, max) => headRow() + [...V.vids].sort((a, b) => SORTS[SORT]
 const videoCard = (V, title, max) => `<div class="card"><div class="in" style="padding-bottom:14px"><h2>${title}</h2><div class="sorts">${Object.entries(SORTS).map(([k, [t]]) => `<button data-s="${k}" aria-pressed="${k === SORT}">${t}</button>`).join("")}</div></div><div class="vids" data-max="${max}">${videoList(V, max)}</div>${V.vids.length > max ? `<button class="all" data-tab="v">See all ${V.vids.length} videos</button>` : ""}</div>`;
 
 /* ---- one video, in a sheet ---- */
-let LAB = null, labBusy = false;   // his spoken words, openers and thumbnail labels from the Data Center
+let LAB = null, WHY = null, labBusy = false;   // his spoken words, openers and thumbnail labels from the Data Center
 async function loadLab() {
   if (LAB || labBusy) return; labBusy = true;
-  try { const h = await headers(), r = h && await fetch(SB + "/functions/v1/mth-lab", { method: "POST", headers: h, body: JSON.stringify({ action: "feed_mine" }) }); if (r?.ok) { LAB = new Map((await r.json()).videos.map((v) => [v.id, v])); if (OPEN) { const t = $("#sheet").scrollTop; sheet(OPEN); $("#sheet").scrollTop = t; } } else if (r) LAB = new Map(); } catch (e) {} finally { labBusy = false; }
+  try { const h = await headers(), r = h && await fetch(SB + "/functions/v1/mth-lab", { method: "POST", headers: h, body: JSON.stringify({ action: "feed_mine" }) }); if (r?.ok) { const j = await r.json(); LAB = new Map(j.videos.map((v) => [v.id, v])); WHY = MTHWhy.prep(F.channels.flatMap((c) => c.videos || []).map((v) => ({ ...v, by_source: LAB.get(v.id)?.by_source })), j.reach); if (OPEN) { const t = $("#sheet").scrollTop; sheet(OPEN); $("#sheet").scrollTop = t; } } else if (r) LAB = new Map(); } catch (e) {} finally { labBusy = false; }
 }
 function sheet(id) {
   const v = view().vids.find((x) => x.id === id), d = $("#sheet"); if (!v) return; OPEN = id;
@@ -230,6 +231,7 @@ function sheet(id) {
   <div class="trio">${cell(sh(v.views), "views")}${cell("+" + sh(v.g48 || 0), "in 2 days")}${cell(v.ctr == null ? "–" : (+v.ctr).toFixed(1) + "%", "click rate" + (v.ctr_src ? ", " + day(v.ctr_day) : ""))}</div>
   ${v.curve ? readout("keep") + plot("keep", "How many people were still watching through the video") + `${lab?.cues ? `<div class="mm" style="margin-top:0"><div class="said" id="said"></div></div>` : ""}<p class="note">Slide along the line. A steep drop is where people left.</p>` : `<p class="note" style="margin-top:28px">YouTube hasn't released the watching graph for this video yet. New videos take about 2 days.</p>`}
   <div class="trio">${cell(v.avg == null ? "–" : mmss(v.avg), "average watch")}${cell(v.pct == null ? "–" : Math.round(v.pct) + "%", "of the video, on average")}${cell(end == null ? "–" : Math.round(end) + "%", "still there at the end")}</div>
+  ${WHY?.some((x) => x.id === v.id) ? MTHWhy.video(WHY.find((x) => x.id === v.id), WHY) : ""}
   <div class="mm"><h4>Thumbnail and title</h4><p>${v.impr ? `YouTube showed it <b>${n0(v.impr)}</b> times${v.ctr_day ? ` up to ${day(v.ctr_day)}` : ""}, and <b>${(+v.ctr).toFixed(1)}%</b> of those turned into a click.` : "YouTube hasn't released how many times it was shown yet."}</p></div>
   ${X.sources(v, innerWidth >= 1000 ? 720 : 340)}${X.near(v)}${X.subs(v, F.channels.flatMap((c) => c.videos || []))}${X.react(v)}${words}
   <a class="ghost" target="_blank" rel="noopener" href="https://studio.youtube.com/video/${encodeURIComponent(v.id)}/analytics/tab-overview/period-default">Open in YouTube Studio</a></div>`;
@@ -240,7 +242,7 @@ $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") e.ta
 
 function subCard(V) {   // which videos turn viewers into subscribers
   const X = window.MTHMore, L = V.vids.map((v) => [v, X.subRate(v)]).filter((q) => q[1] != null).sort((a, b) => b[1] - a[1]); if (L.length < 2) return ""; const mx = L[0][1] || 1;
-  return `<div class="card in"><h2>Which videos make subscribers</h2><p class="sub">New subscribers for every 1,000 views</p>${L.map(([v, q]) => line(v.title, q / mx * 100, q.toFixed(1))).join("")}<p class="note">Only videos with 100 views or more. Small videos can swing a lot.</p></div>`;
+  return `<div class="card in"><h2>Which videos make subscribers</h2><p class="sub">New subscribers for every 1,000 views</p>${L.map(([v, q]) => line(v.title, q / mx * 100, q.toFixed(1))).join("")}<p class="note">Only videos with 100 views or more. Home page crowds subscribe far less, so a video that took off there will always look low here.</p></div>`;
 }
 function render() {
   const on = F.channels.filter((c) => c.title && c.videos.length), quiet = F.channels.filter((c) => c.title && !c.videos.length), bad = F.channels.filter((c) => c.error);
