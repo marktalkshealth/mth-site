@@ -75,5 +75,7 @@ window.MTHHome = (() => {
     <div class="card"><h3>Topics most likely to hit</h3><p class="sub">How often a big creator's video becomes a hit. The white mark is their normal.</p><div style="margin-top:10px">${tp.slice(0, 5).map((t) => hb(t.n, Math.round(t.p * 100) + "%", t.p * 200, "", t.e * 200)).join("")}<p class="sub" style="margin-top:18px">Least likely</p>${tp.slice(-3).map((t) => hb(t.n, Math.round(t.p * 100) + "%", t.p * 200, "dimr", t.e * 200)).join("")}</div><button class="more" data-tab="works">See more ›</button></div></div></div>`;
   }
   document.addEventListener("click", (e) => { const el = e.target.closest("[data-hm]"); if (!el) return; const y = scrollY, d = el.dataset; if (d.hm === "ch") { CHAN = d.v; VID = null; } else if (d.hm === "met") MET = d.v; else VID = d.v; DRAW(); scrollTo(0, y); });
-  return { view };
+  // one line chart for the other screens: values, tip(i, v) -> [big, small], the labels along the bottom, height
+  const chart = (id, label, v, tip, ends, h) => { setTimeout(after, 0); return plot(id, label, { h: innerWidth >= 1000 ? h : 200, n: v.length, max: nice(Math.max(4, ...v)), lines: [{ v, on: true }], unit: (x) => sh(x), ends, tip }); };
+  return { view, chart };
 })();
