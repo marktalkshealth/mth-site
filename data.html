@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1F1F1F">
 <title>MTH Data Center</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/live/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Dec 22 2026: Mark's Data Center, for the big monitor. Private (admin sign-in). Data: mth-lab (his words, openers, thumbnails,
+<!-- Dec 22 2026: Mark's Data Center, for the big monitor and (Mark asked, same day) his phone at /live/data. Private (admin sign-in, or a phone where MTH Live is set up). Data: mth-lab (his words, openers, thumbnails,
      title changes, 15 big creators) and mth-yt-stats (his numbers). Nothing here can post, change or delete anything on YouTube. -->
 <style>
 :root{--bg:#1F1F1F;--card:#282828;--fill:#3A3A3A;--line:#404040;--ink:#F1F1F1;--dim:#AAAAAA;--accent:#3EA6FF;--good:#4CC38A;--low:#F2A65A;color-scheme:dark}
@@ -40,12 +40,21 @@ svg text{fill:var(--dim);font:400 14px Roboto,sans-serif}.back{color:var(--accen
 .msg{padding:120px 20px;text-align:center;color:var(--dim);grid-column:1/-1}.msg b{display:block;color:var(--ink);font-size:26px;margin-bottom:8px}.cta{display:inline-block;background:var(--ink);color:#111;font-weight:600;border-radius:24px;padding:13px 26px;margin-top:22px}
 .row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);width:100%}.row[aria-pressed=true]{color:var(--accent)}.row b{margin-left:auto;white-space:nowrap}
 textarea{width:100%;min-height:150px;font-size:19px;line-height:1.5;margin-top:14px;resize:vertical}
-@media(max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}aside h1{width:100%;padding-bottom:4px}aside .foot{margin:0}main{padding:18px 14px}.two{grid-template-columns:1fr}.scroll{overflow-x:auto}input{min-width:0;width:100%}.br{grid-template-columns:1fr 60px}.br .trk{grid-row:2;grid-column:1/-1}.br small{display:none}}
+@media(max-width:1000px){
+ html,body{font-size:16px}.app{display:block}aside{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-right:0;border-bottom:1px solid var(--line)}aside::-webkit-scrollbar{display:none}aside h1,aside .foot{display:none}aside button,aside a{font-size:15px;padding:10px 13px;white-space:nowrap;flex:none}aside a{order:-1;color:var(--accent)}
+ main{padding:18px 12px calc(env(safe-area-inset-bottom) + 40px)}h2{font-size:24px}.sub{font-size:15px}.card{padding:16px}.cols{gap:14px;margin-top:14px}.two{grid-template-columns:minmax(0,1fr)}input,select{min-width:0;width:100%;font-size:16px}.tools{gap:8px}.chip{height:44px}
+ .mine table,.mine tbody{display:block}.mine tr.hd{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}.mine tr.hd th{padding:0;flex:none}.mine tr.hd th:not(:has(button)){display:none}.mine tr.hd button{height:36px;padding:0 13px;border-radius:18px;border:1px solid #555}.mine tr.hd button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}.mine tr.hd button[aria-pressed=true]:after{content:""}
+ .mine tr.go{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;border-top:1px solid var(--line);padding:16px 0}.mine tr.go td{border:0;padding:0;white-space:normal}.mine tr.go td:first-child{grid-column:1/-1}.mine tr.go td.p{grid-column:span 1}.mine td.n{font-size:19px}.mine td[data-l]:after{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--dim)}
+ .tt{min-width:0;gap:12px}.tt img{width:124px}.tt b{font-size:15.5px}.pill{white-space:normal;font-size:13px}.changes{overflow-x:auto}
+ .br{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:9px 0}.br .trk{grid-row:2;grid-column:1/-1;height:10px}.br small{grid-row:3;grid-column:1/-1}
+ .big{grid-template-columns:repeat(3,1fr)}.big div{padding-left:10px}.big b{font-size:21px}.big span{font-size:12.5px}.words{max-height:46vh;font-size:16.5px}.leakrow{grid-template-columns:48px 54px 1fr;gap:8px;font-size:15px}.grid{grid-template-columns:minmax(0,1fr);gap:22px}.say{font-size:16.5px}.leakrow,.row{min-height:46px}textarea{font-size:16px}#curve{touch-action:pan-y}.msg{padding:80px 16px}
+}
 </style>
 </head>
 <body>
 <div class="app" id="app"><div class="msg"><b>Opening the Data Center</b>Loading your videos and 15 big creators.</div></div>
 <script src="/assets/vendor/supabase-2.118.0.js"></script>
+<script src="/assets/yt-more.js"></script>
 <script>
 const SB = "https://oihefcsonqjeicelezln.supabase.co", PUB = "sb_publishable_vxaKCnn-2XlvV7MmoV3wqg_dxgdqtz2";
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -79,10 +88,10 @@ const COLS = [["views", "Views", (v) => sh(v.views)], ["g48", "Last 2 days", (v)
 function mineView() {
   const L = [...M].sort((a, b) => (b[SORT] ?? -1) - (a[SORT] ?? -1));
   return `<h2>My videos</h2><p class="sub">Every video, with its opener, its thumbnail and its numbers. Click one to see what you were saying when people left.</p>
-  <div class="card scroll" style="margin-top:22px;padding:10px 14px"><table><tr><th>Video</th>${COLS.map(([k, t]) => `<th><button data-sort="${k}" aria-pressed="${k === SORT}">${t}</button></th>`).join("")}<th>Opener</th><th>Thumbnail</th></tr>${L.map((v) => `<tr class="go" data-open="${esc(v.id)}"><td><div class="tt"><img src="${pic(v.id)}" alt=""><div><button data-open="${esc(v.id)}"><b>${esc(v.title)}</b></button><span>${esc(NAME[v.slug])} · ${mmss(v.dur)} · ${day(v.at)}</span></div></div></td>${COLS.map(([, , f]) => `<td class="n">${f(v)}</td>`).join("")}<td><span class="pill">${esc(v.opener_type || "not labelled")}</span></td><td><span class="pill">${esc(v.thumb_type || "not labelled")}</span></td></tr>`).join("")}</table></div>
+  <div class="card mine" style="margin-top:22px;padding:10px 14px"><table><tr class="hd"><th>Video</th>${COLS.map(([k, t]) => `<th><button data-sort="${k}" aria-pressed="${k === SORT}">${t}</button></th>`).join("")}<th>Opener</th><th>Thumbnail</th></tr>${L.map((v) => `<tr class="go" data-open="${esc(v.id)}"><td><div class="tt"><img src="${pic(v.id)}" alt=""><div><button data-open="${esc(v.id)}"><b>${esc(v.title)}</b></button><span>${esc(NAME[v.slug])} · ${mmss(v.dur)} · ${day(v.at)}</span></div></div></td>${COLS.map(([, t, f]) => `<td class="n" data-l="${t}">${f(v)}</td>`).join("")}<td class="p" data-l="Opener"><span class="pill">${esc(v.opener_type || "not labelled")}</span></td><td class="p" data-l="Thumbnail"><span class="pill">${esc(v.thumb_type || "not labelled")}</span></td></tr>`).join("")}</table></div>
   <p class="note">Arrows compare with your own usual. Green is better, orange is worse.</p>
   <div class="cols two"><div class="card"><h3>Clicks against watching</h3><p class="sub">Top right is where you want to be: people click it and keep watching.</p>${mapChart()}</div><div class="card"><h3>Your openers and thumbnails</h3><p class="sub">Middle result for each kind. You only have ${M.length} videos, so treat this as a hint until there are about 20.</p>${groups()}</div></div>
-  ${X.changes.length ? `<div class="card" style="margin-top:22px"><h3>Title and thumbnail changes</h3><p class="sub">Logged by itself from Dec 22, so you can see what a swap did.</p><table>${X.changes.slice(0, 20).map((c) => { const v = M.find((m) => m.id === c.video_id); return `<tr><td>${day(c.at)}</td><td>${esc(v?.title || c.video_id)}</td><td>${c.field === "title" ? `Title was “${esc(c.was)}”` : "New thumbnail"}</td><td>${n0(c.views)} views then, ${v ? n0(v.views) : "–"} now</td></tr>`; }).join("")}</table></div>` : ""}`;
+  ${X.changes.length ? `<div class="card changes" style="margin-top:22px"><h3>Title and thumbnail changes</h3><p class="sub">Logged by itself from Dec 22, so you can see what a swap did.</p><table>${X.changes.slice(0, 20).map((c) => { const v = M.find((m) => m.id === c.video_id); return `<tr><td>${day(c.at)}</td><td>${esc(v?.title || c.video_id)}</td><td>${c.field === "title" ? `Title was “${esc(c.was)}”` : "New thumbnail"}</td><td>${n0(c.views)} views then, ${v ? n0(v.views) : "–"} now</td></tr>`; }).join("")}</table></div>` : ""}`;
 }
 function mapChart() {
   const P = M.filter((v) => v.ctr != null && v.pct != null); if (P.length < 3) return `<p class="note">Needs click rates for at least 3 videos.</p>`;
@@ -107,11 +116,12 @@ function leaks(v) {   // the steepest drops after the first 30 seconds, each com
 function oneView(v) {
   const L = leaks(v), hot = new Set(L.flatMap((o) => (v.cues || []).map((q, i) => q[0] >= o.t - 7 && q[0] <= o.t + 4 ? i : -1)));
   return `<button class="back" data-back="1">‹ All videos</button><div class="cols two" style="margin-top:0"><div><div class="card"><img src="${pic(v.id, "hqdefault")}" alt="" style="width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block"><h2 style="font-size:26px;margin-top:18px">${esc(v.title)}</h2><p class="sub">${esc(NAME[v.slug])} · ${mmss(v.dur)} · ${day(v.at)} · <a href="${yt(v.id)}" target="_blank" rel="noopener" style="color:var(--accent)">Watch it</a></p>
-  <div class="big">${COLS.map(([, t, f]) => `<div><b>${f(v)}</b><span>${t}</span></div>`).join("")}</div>
+  <div class="big">${COLS.map(([, t, f]) => `<div><b>${f(v)}</b><span>${t}</span></div>`).join("")}${v.curve ? `<div><b>${Math.round(v.curve[97])}%</b><span>Still there at the end</span></div>` : ""}${v.impr ? `<div><b>${sh(v.impr)}</b><span>Times YouTube showed it</span></div>` : ""}${v.subs != null ? `<div><b>+${n0(v.subs)}</b><span>Subscribers</span></div>` : ""}</div>
   <p style="margin-top:20px"><span class="pill">Opener: ${esc(v.opener_type || "not labelled")}</span> <span class="pill">Thumbnail: ${esc(v.thumb_type || "not labelled")}</span> <span class="pill">Topic: ${esc(v.topic || "")}</span></p>${v.thumb_note ? `<p class="note">${esc(v.thumb_note)}. Words on it: ${esc(v.thumb_words || "none")}.</p>` : ""}</div>
-  <div class="card" style="margin-top:22px"><h3>Where people leave</h3>${v.curve ? `<p class="sub" id="at">Move along the line. The words on the right follow it.</p><div id="curve" style="margin-top:12px;cursor:crosshair"></div>` : `<p class="sub">YouTube hasn't released this one yet. New videos take about 2 days and need some views.</p>`}</div>
+  <div class="card" style="margin-top:22px"><h3>Where people leave</h3>${v.curve ? `<p class="sub" id="at">Move along the line. The words follow it.</p><div id="curve" style="margin-top:12px;cursor:crosshair"></div>` : `<p class="sub">YouTube hasn't released this one yet. New videos take about 2 days and need some views.</p>`}</div>
   ${L.length ? `<div class="card" style="margin-top:22px"><h3>Biggest drops after the opening</h3><p class="sub">The words around each drop. They often leave because of what came just before.</p><div style="margin-top:10px">${L.map((o) => `<button class="leakrow" data-t="${o.t}"><b>${mmss(o.t)}</b><span class="l">−${o.x.toFixed(1)}%</span><span>${esc(o.say)}</span></button>`).join("")}</div></div>` : ""}</div>
-  <div class="card"><h3>What you said</h3><p class="sub">${v.words ? n0(v.words) + " words, " + Math.round(v.words / (v.dur / 60)) + " a minute." : ""} ${L.length ? "Orange lines are where the biggest drops are." : ""}</p><div class="words" id="words">${(v.cues || []).map((q, i) => `<span data-t="${q[0]}" class="${hot.has(i) ? "leak" : ""}">${esc(q[1])}</span>`).join(" ") || "No captions yet."}</div></div></div>`;
+  <div><div class="card"><h3>What you said</h3><p class="sub">${v.words ? n0(v.words) + " words, " + Math.round(v.words / (v.dur / 60)) + " a minute." : ""} ${L.length ? "Orange lines are where the biggest drops are." : ""}</p><div class="words" id="words">${(v.cues || []).map((q, i) => `<span data-t="${q[0]}" class="${hot.has(i) ? "leak" : ""}">${esc(q[1])}</span>`).join(" ") || "No captions yet."}</div></div>
+  <div class="card" style="margin-top:22px;padding-top:0">${MTHMore.sources(v, innerWidth >= 1000 ? 720 : 340)}${MTHMore.near(v)}${MTHMore.subs(v, M)}${MTHMore.react(v)}</div></div></div>`;
 }
 function drawCurve(v) {
   const el = $("#curve"); if (!el || !v.curve) return; const W = Math.max(300, el.clientWidth), H = 300, c = v.curve, X = (i) => 50 + (i + 1) / 100 * (W - 60), Y = (p) => H - 30 - Math.min(110, p) / 110 * (H - 46);
@@ -169,8 +179,9 @@ const scriptView = () => `<h2>Scripts</h2><p class="sub">${X.scripts.length} fro
 /* ---------- page ---------- */
 function render() {
   const tabs = [["mine", "My videos"], ["works", "What works"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
-  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="/stats">Live stats ›</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
+  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="${location.pathname.startsWith("/live") ? "/live/youtube" : "/stats"}">‹ Live stats</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
   if (v && TAB === "mine") drawCurve(v);
+  if (innerWidth < 1000) { const a = $("aside"), b = a.querySelector("[aria-pressed=true]"); a.scrollLeft = b.offsetLeft - 60; }   // keep the open tab in sight on the phone
 }
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-tab],[data-sort],[data-open],[data-back],[data-close],[data-more],[data-pick],[data-t]"); if (!el) return; const D = el.dataset;
@@ -184,9 +195,9 @@ let lastW = innerWidth; addEventListener("resize", () => { if (OPEN && innerWidt
 const m = location.hash.match(/k=([A-Za-z0-9-]+)/); if (m) { try { localStorage.setItem("mthCommandKey", m[1]); } catch (e) {} history.replaceState(null, "", location.pathname); }
 const store = { getItem: (k) => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch (e) { return null; } }, setItem: (k, v) => { try { (localStorage.getItem("mth_remember") === "0" ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }, removeItem: (k) => { try { sessionStorage.removeItem(k); localStorage.removeItem(k); } catch (e) {} } };
 async function start() {
-  const h = { "content-type": "application/json" }; const key = store.getItem("mthCommandKey"); if (key) h["x-mth-command"] = key;
+  const h = { "content-type": "application/json" }; const key = store.getItem("mthCommandKey") || store.getItem("mthLiveKey"); if (key) h["x-mth-command"] = key;
   try { const { data } = await window.supabase.createClient(SB, PUB, { auth: { storage: store, storageKey: "mth-auth", persistSession: true, autoRefreshToken: true, flowType: "implicit" } }).auth.getSession(); if (data?.session) h.Authorization = "Bearer " + data.session.access_token; } catch (e) {}
-  const gate = () => { $("#app").innerHTML = `<div class="msg"><b>Sign in to open the Data Center</b>Use your Mark Talks Health admin account. You only need to do this once on this computer.<br><a class="cta" href="/login.html?next=data.html">Sign in</a></div>`; };
+  const gate = () => { $("#app").innerHTML = `<div class="msg"><b>Sign in to open the Data Center</b>Use your Mark Talks Health admin account. You only need to do this once on this device.<br><a class="cta" href="/login.html?next=data.html">Sign in</a></div>`; };
   if (!key && !h.Authorization) return gate();
   const ask = async (fn, action) => { const r = await fetch(`${SB}/functions/v1/${fn}`, { method: "POST", headers: h, body: JSON.stringify({ action }) }); if (r.status === 403) throw new Error("gate"); if (!r.ok) throw new Error("bad"); return r.json(); };
   try { const [s, l, c] = await Promise.all([ask("mth-yt-stats", "feed"), ask("mth-lab", "feed_mine"), ask("mth-lab", "feed_creators")]); own(s, l); big(c); render(); }

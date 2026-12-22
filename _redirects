@@ -15,3 +15,5 @@
 # Dec 22 2026: the private YouTube screen, inside the MTH Live app
 /live/youtube   /stats      200
 /live/youtube/  /stats      200
+/live/data      /data       200
+/live/data/     /data       200
