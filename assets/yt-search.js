@@ -11,7 +11,7 @@ window.MTHSearch = (() => {
   .sr .side{position:sticky;top:12px;display:grid;gap:14px}
   @media(max-width:1000px){.sr .gd4{grid-template-columns:minmax(0,1fr)}.sr .side{position:static;order:-1}.sr .q{grid-template-columns:minmax(0,1fr) 50px 66px;gap:10px;font-size:15.5px;padding:8px 4px}.sr .q>:nth-child(3){display:none}.sr .two{grid-template-columns:1fr;gap:14px}}`;
   document.head.append(css);
-  const load = async () => { if (BUSY) return; BUSY = true; ERR = false; try { const [a, g] = await Promise.all([ASK("mth-scout", "asked_feed"), fetch("/assets/gtrends.json").then((r) => { if (!r.ok) throw 0; return r.json(); })]); D = a; G = g; } catch (e) { ERR = true; } BUSY = false; DRAW(); };
+  const load = async () => { if (BUSY) return; BUSY = true; ERR = false; try { const [a, g] = await Promise.all([ASK("mth-scout", "asked_feed"), fetch("/assets/gtrends.json?v=0f4a9f21").then((r) => { if (!r.ok) throw 0; return r.json(); })]); D = a; G = g; } catch (e) { ERR = true; } BUSY = false; DRAW(); };
   const line = (l) => { const m = Math.max(...l, 1), p = l.map((v, i) => [i / (l.length - 1) * 200, 26 - v / m * 23]); return `<svg viewBox="0 0 200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M${p.map((x) => x.map((n) => n.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="#3EA6FF" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; };
   const pct = (c) => c == null ? "<em>–</em>" : c > .08 ? `<em class="g">▲ ${c >= 1 ? (c + 1).toFixed(1) + "x" : Math.round(c * 100) + "%"}</em>` : c < -.08 ? `<em class="l">▼ ${Math.round(-c * 100)}%</em>` : "<em>steady</em>";
   const cap = (s) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/^Glp 1$/, "GLP-1");
