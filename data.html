@@ -57,6 +57,7 @@ textarea{width:100%;min-height:150px;font-size:19px;line-height:1.5;margin-top:1
 <script src="/assets/yt-more.js"></script>
 <script src="/assets/yt-why.js"></script>
 <script src="/assets/yt-channel.js"></script>
+<script src="/assets/yt-voice.js"></script>
 <script>
 const SB = "https://oihefcsonqjeicelezln.supabase.co", PUB = "sb_publishable_vxaKCnn-2XlvV7MmoV3wqg_dxgdqtz2";
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -188,19 +189,20 @@ const scriptView = () => `<h2>Scripts</h2><p class="sub">${X.scripts.length} fro
 
 /* ---------- page ---------- */
 function render() {
-  const tabs = [["mine", "My videos"], ["why", "What drives views"], ["works", "What works"], ["channel", "Channel check"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
-  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="${location.pathname.startsWith("/live") ? "/live/youtube" : "/stats"}">‹ Live stats</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "why" ? MTHWhy.page(M, innerWidth >= 1000 ? 760 : 360) : TAB === "channel" ? MTHChannel.view() : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
+  const tabs = [["mine", "My videos"], ["why", "What drives views"], ["works", "What works"], ["open", "Openings"], ["voice", "Viewers"], ["channel", "Channel check"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
+  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="${location.pathname.startsWith("/live") ? "/live/youtube" : "/stats"}">‹ Live stats</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "why" ? MTHWhy.page(M, innerWidth >= 1000 ? 760 : 360) : TAB === "open" ? MTHVoice.openings(ASK, () => { if (TAB === "open") render(); }) : TAB === "voice" ? MTHVoice.viewers(ASK, () => { if (TAB === "voice") render(); }) : TAB === "channel" ? MTHChannel.view() : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
   if (v && TAB === "mine") drawCurve(v);
   if (innerWidth < 1000) { const a = $("aside"), b = a.querySelector("[aria-pressed=true]"); a.scrollLeft = b.offsetLeft - 60; }   // keep the open tab in sight on the phone
 }
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-tab],[data-sort],[data-open],[data-back],[data-close],[data-more],[data-pick],[data-ch],[data-t]"); if (!el) return; const D = el.dataset;
-  if (D.tab) { TAB = D.tab; OPEN = null; render(); scrollTo(0, 0); } else if (D.sort) { SORT = D.sort; render(); } else if (D.open) { e.preventDefault(); OPEN = D.open; TAB = "mine"; render(); scrollTo(0, 0); } else if (D.back) { OPEN = null; render(); } else if (D.ch) { MTHChannel.pick(D.ch); const k = $(".chips").scrollLeft; render(); $(".chips").scrollLeft = k; }
+  const el = e.target.closest("[data-tab],[data-sort],[data-open],[data-back],[data-close],[data-more],[data-pick],[data-ch],[data-vo],[data-vs],[data-vk],[data-t]"); if (!el) return; const D = el.dataset;
+  if (D.vo || D.vs || D.vk) { const y = scrollY; MTHVoice.click(D, () => { render(); scrollTo(0, y); }); }
+  else if (D.tab) { TAB = D.tab; OPEN = null; render(); scrollTo(0, 0); } else if (D.sort) { SORT = D.sort; render(); } else if (D.open) { e.preventDefault(); OPEN = D.open; TAB = "mine"; render(); scrollTo(0, 0); } else if (D.back) { OPEN = null; render(); } else if (D.ch) { MTHChannel.pick(D.ch); const k = $(".chips").scrollLeft; render(); $(".chips").scrollLeft = k; }
   else if (D.close) { CLOSE = D.close === "1"; render(); } else if (D.more) { G.n += 60; $("#list").innerHTML = bigGrid(); } else if (D.pick) { PICK = +D.pick; $("#res").innerHTML = checkRes(); } else if (D.t) follow(M.find((m) => m.id === OPEN), +D.t, el.tagName === "BUTTON");
 });
 document.addEventListener("change", (e) => { const k = e.target.dataset?.g; if (!k) return; G[k] = k === "w" ? +e.target.value : e.target.value; G.n = 60; $("#list").innerHTML = bigGrid(); });
 let wait; document.addEventListener("input", (e) => { clearTimeout(wait); wait = setTimeout(() => { if (e.target.id === "q") { G.q = e.target.value; G.n = 60; $("#list").innerHTML = bigGrid(); } if (e.target.id === "titles") { TITLES = e.target.value; $("#res").innerHTML = checkRes(); } }, 250); });
-document.addEventListener("submit", (e) => { if (e.target.id !== "ask") return; e.preventDefault(); MTHChannel.add($("#chq").value, ASK, async () => big(await ASK("mth-lab", "feed_creators")), () => { if (TAB === "channel") render(); }); });
+document.addEventListener("submit", (e) => { if (e.target.id !== "ask") return; e.preventDefault(); MTHChannel.add($("#chq").value, ASK, async () => { try { await caches.delete("mth-data"); } catch (e) {} big(await ASK("mth-lab", "feed_creators")); }, () => { if (TAB === "channel") render(); }); });
 let ASK = null, lastW = innerWidth; addEventListener("resize", () => { if (OPEN && innerWidth !== lastW) { lastW = innerWidth; drawCurve(M.find((m) => m.id === OPEN)); } });
 
 const m = location.hash.match(/k=([A-Za-z0-9-]+)/); if (m) { try { localStorage.setItem("mthCommandKey", m[1]); } catch (e) {} history.replaceState(null, "", location.pathname); }
@@ -211,7 +213,9 @@ async function start() {
   const gate = () => { $("#app").innerHTML = `<div class="msg"><b>Sign in to open the Data Center</b>Use your Mark Talks Health admin account. You only need to do this once on this device.<br><a class="cta" href="/login.html?next=data.html">Sign in</a></div>`; };
   if (!key && !h.Authorization) return gate();
   const ask = ASK = async (fn, action, more = {}) => { const r = await fetch(`${SB}/functions/v1/${fn}`, { method: "POST", headers: h, body: JSON.stringify({ action, ...more }) }); if (r.status === 403) throw new Error("gate"); if (!r.ok) throw new Error("bad"); return r.json(); };
-  try { const [s, l, c] = await Promise.all([ask("mth-yt-stats", "feed"), ask("mth-lab", "feed_mine"), ask("mth-lab", "feed_creators")]); own(s, l); big(c); render(); }
+  // the big creators' list only changes once an hour, so the browser keeps its copy that long (saves Supabase traffic)
+  const kept = async () => { try { const box = await caches.open("mth-data"), hit = await box.match("/creators"); if (hit && Date.now() - +hit.headers.get("x-at") < 36e5) return await hit.json(); const c = await ask("mth-lab", "feed_creators"); await box.put("/creators", new Response(JSON.stringify(c), { headers: { "x-at": String(Date.now()) } })); return c; } catch (e) { if (e.message === "gate" || e.message === "bad") throw e; return ask("mth-lab", "feed_creators"); } };
+  try { const [s, l, c] = await Promise.all([ask("mth-yt-stats", "feed"), ask("mth-lab", "feed_mine"), kept()]); own(s, l); big(c); render(); }
   catch (e) { if (e.message === "gate") return gate(); console.error(e); $("#app").innerHTML = `<div class="msg"><b>Couldn't load the numbers</b>Check your connection, then reload this page.</div>`; }
 }
 start();
