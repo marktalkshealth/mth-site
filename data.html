@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Dec 22 2026: Mark's Data Center, for the big monitor and (Mark asked, same day) his phone at /live/data. Private (admin sign-in, or a phone where MTH Live is set up). Data: mth-lab (his words, openers, thumbnails,
-     title changes, 15 big creators) and mth-yt-stats (his numbers). Nothing here can post, change or delete anything on YouTube. -->
+     title changes, 15 big creators), mth-yt-stats (his numbers) and mth-board (the Playbook: what we learned, with his notes). Nothing here can post, change or delete anything on YouTube. -->
 <style>
 :root{--bg:#1F1F1F;--card:#282828;--fill:#3A3A3A;--line:#404040;--ink:#F1F1F1;--dim:#AAAAAA;--accent:#3EA6FF;--good:#4CC38A;--low:#F2A65A;color-scheme:dark}
 *{box-sizing:border-box;margin:0}html,body{background:var(--bg);color:var(--ink);font:17px/1.45 Roboto,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -58,6 +58,7 @@ textarea{width:100%;min-height:150px;font-size:19px;line-height:1.5;margin-top:1
 <script src="/assets/yt-why.js"></script>
 <script src="/assets/yt-channel.js"></script>
 <script src="/assets/yt-voice.js"></script>
+<script src="/assets/yt-board.js"></script>
 <script>
 const SB = "https://oihefcsonqjeicelezln.supabase.co", PUB = "sb_publishable_vxaKCnn-2XlvV7MmoV3wqg_dxgdqtz2";
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -66,7 +67,7 @@ const mmss = (s) => s >= 3600 ? Math.floor(s / 3600) + ":" + String(Math.floor(s
 const mid = (a) => { a = a.filter((x) => x != null).sort((x, y) => x - y); const h = a.length >> 1; return !a.length ? null : a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
 const day = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }), pic = (id, q = "mqdefault") => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${q}.jpg`, yt = (id) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
 const NAME = { "heart-disease": "Heart", main: "Mark Talks Health", diabetes: "Diabetes", "gut-health": "Gut Health", "weight-loss": "Weight Loss", cancer: "Cancer" };
-let M = [], C = null, X = {}, TAB = "mine", SORT = "views", OPEN = null, CLOSE = true, G = { c: "", t: "", w: 1095, s: "times", q: "", n: 60 }, TITLES = "", PICK = 0;
+let M = [], C = null, X = {}, TAB = innerWidth >= 1000 ? "board" : "mine", SORT = "views", OPEN = null, CLOSE = true, G = { c: "", t: "", w: 1095, s: "times", q: "", n: 60 }, TITLES = "", PICK = 0;
 
 /* ---------- numbers ---------- */
 function own(stats, lab) {
@@ -189,8 +190,8 @@ const scriptView = () => `<h2>Scripts</h2><p class="sub">${X.scripts.length} fro
 
 /* ---------- page ---------- */
 function render() {
-  const tabs = [["mine", "My videos"], ["why", "What drives views"], ["works", "What works"], ["open", "Openings"], ["voice", "Viewers"], ["channel", "Channel check"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
-  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="${location.pathname.startsWith("/live") ? "/live/youtube" : "/stats"}">‹ Live stats</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "why" ? MTHWhy.page(M, innerWidth >= 1000 ? 760 : 360) : TAB === "open" ? MTHVoice.openings(ASK, () => { if (TAB === "open") render(); }) : TAB === "voice" ? MTHVoice.viewers(ASK, () => { if (TAB === "voice") render(); }) : TAB === "channel" ? MTHChannel.view() : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
+  const tabs = [["board", "Playbook"], ["mine", "My videos"], ["why", "What drives views"], ["works", "What works"], ["open", "Openings"], ["voice", "Viewers"], ["channel", "Channel check"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
+  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="${location.pathname.startsWith("/live") ? "/live/youtube" : "/stats"}">‹ Live stats</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "board" ? MTHBoard.view(ASK, () => { if (TAB === "board") render(); }) : TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "why" ? MTHWhy.page(M, innerWidth >= 1000 ? 760 : 360) : TAB === "open" ? MTHVoice.openings(ASK, () => { if (TAB === "open") render(); }) : TAB === "voice" ? MTHVoice.viewers(ASK, () => { if (TAB === "voice") render(); }) : TAB === "channel" ? MTHChannel.view() : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
   if (v && TAB === "mine") drawCurve(v);
   if (innerWidth < 1000) { const a = $("aside"), b = a.querySelector("[aria-pressed=true]"); a.scrollLeft = b.offsetLeft - 60; }   // keep the open tab in sight on the phone
 }
