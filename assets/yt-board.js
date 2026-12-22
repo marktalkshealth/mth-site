@@ -22,10 +22,10 @@ window.MTHBoard = (() => {
   document.head.append(css);
 
   // each chart opens the item it belongs to. mine = Mark's own bar
-  const COUNT = "Claude's count: 3,026 videos, 14 creators", AG = "From Antigravity's creator study";
+  const COUNT = "Claude's count: 4,158 videos, 22 creators", AG = "From Antigravity's creator study";
   const CHARTS = [
     { id: "scary-tease", t: "Scary plus a tease shows up twice as often in hits", bars: [["", "Something scary, then what's coming"], ["Hits", 37, "11 of 30", 1], ["Flops", 17, "5 of 30"], ["", "Holding the answer a full minute"], ["Hits", 63, "19 of 30", 1], ["Flops", 53, "16 of 30"]], src: "Claude's read of 60 openings" },
-    { id: "arteries", t: "What turns into a hit more often than normal", norm: [["Arteries, heart", 34, 27, 1], ["Names a supplement", 34, 27, 1], ["Warning signs", 33, 30, 1], ["Very short title", 20, 24], ["Food and drink", 20, 26]], src: `The white line is normal for the same creators. ${COUNT}` },
+    { id: "arteries", t: "What turns into a hit more often than normal", norm: [["Arteries, heart", 35, 26, 1], ["Names a supplement", 34, 27, 1], ["Warning signs", 31, 29, 1], ["Very short title", 19, 23], ["Food and drink", 21, 27]], src: `The white line is normal for the same creators. ${COUNT}` },
     { id: "flow", t: "Dr. Kim's sentences lead into each other. Yours don't yet", bars: [["Dr. Kim", 69, "59 to 78%"], ["Norwitz", 32, "32%"], ["Rice", 17, "17%"], ["You", 3.5, "1 to 6%", 1]], src: AG },
     { id: "pace", t: "Ben changes the picture a lot. Dr. Kim hardly does", bars: [["Ben", 70, "11 to 17"], ["You", 15, "about 3", 1], ["Dr. Kim", 5.5, "about 1"]], src: `Picture changes every 10 seconds. ${AG}` },
     { id: "fewer", t: "Dr. Kim's biggest video covers 4 things. Yours covers 10", bars: [["Dr. Kim", 28, "4"], ["You", 70, "10", 1]], src: `Things covered in one video. ${AG}` },
