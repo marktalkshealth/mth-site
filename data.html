@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F1F1F">
+<title>MTH Data Center</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/live/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Dec 22 2026: Mark's Data Center, for the big monitor. Private (admin sign-in). Data: mth-lab (his words, openers, thumbnails,
+     title changes, 15 big creators) and mth-yt-stats (his numbers). Nothing here can post, change or delete anything on YouTube. -->
+<style>
+:root{--bg:#1F1F1F;--card:#282828;--fill:#3A3A3A;--line:#404040;--ink:#F1F1F1;--dim:#AAAAAA;--accent:#3EA6FF;--good:#4CC38A;--low:#F2A65A;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{background:var(--bg);color:var(--ink);font:17px/1.45 Roboto,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--line);padding:24px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+aside h1{font-size:22px;font-weight:700;letter-spacing:-.02em;padding:0 14px 18px}
+aside button,aside a{padding:12px 14px;border-radius:10px;font-weight:500;color:#D0D0D0;font-size:17px}aside button[aria-pressed=true]{background:var(--fill);color:var(--ink)}
+aside .foot{margin-top:auto;font-size:13.5px;color:var(--dim);padding:0 14px}
+main{padding:28px 32px 48px;min-width:0}h2{font-size:30px;font-weight:700;letter-spacing:-.02em}h3{font-size:20px;font-weight:600}.sub{color:var(--dim);font-size:16px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.cols{display:grid;gap:22px;margin-top:22px}.two{grid-template-columns:1fr 1fr}.note{color:var(--dim);font-size:14.5px;margin-top:14px}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--dim);font-size:14.5px;text-align:left;padding:10px 12px;white-space:nowrap}th button{font-weight:500}th button[aria-pressed=true]{color:var(--ink)}th button[aria-pressed=true]:after{content:" ▾"}
+td{border-top:1px solid var(--line);padding:12px;vertical-align:middle}td.n{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}tr.go{cursor:pointer}tr.go:hover td{background:#303030}
+.tt{display:flex;gap:16px;align-items:center;min-width:360px}.tt img,.th img{width:168px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--fill);flex:none;display:block}.tt b{font-weight:500;font-size:17.5px;line-height:1.3;display:block}.tt button{display:block}.tt span{font-size:14px;color:var(--dim)}
+.ar{width:17px;height:17px;vertical-align:-2px;margin-left:5px}.g{color:var(--good)}.l{color:var(--low)}
+.pill{display:inline-block;background:var(--fill);border-radius:7px;padding:4px 10px;font-size:14.5px;white-space:nowrap}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}select,input,textarea{background:#181818;border:1px solid #555;border-radius:10px;padding:11px 14px;min-height:46px}input{min-width:300px}
+.chip{height:42px;padding:0 16px;border-radius:21px;border:1px solid #555;font-weight:500;font-size:15.5px}.chip[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.br{display:grid;grid-template-columns:minmax(170px,250px) 1fr 62px 116px;gap:14px;align-items:center;padding:7px 0;font-size:16px}.br .trk{position:relative;height:18px;background:#1F1F1F;border-radius:4px}.br .trk i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:0 4px 4px 0}.br .trk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#F1F1F1}.br b{font-weight:600;font-size:18px;text-align:right}.br small{color:var(--dim);font-size:13.5px}.br.faint{opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px 20px;margin-top:24px}.v .im{position:relative}.v img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--fill);display:block}.v .d{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.82);border-radius:5px;padding:1px 6px;font-size:13px}.v b{display:block;font-weight:500;font-size:17px;line-height:1.32;margin-top:10px}.v span{color:var(--dim);font-size:14.5px}.v em{font-style:normal;font-weight:600;font-size:16px}.v:hover b{color:var(--accent)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}.big div{border-left:1px solid var(--line);padding-left:16px}.big b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em}.big span{font-size:14.5px;color:var(--dim)}
+.words{max-height:640px;overflow:auto;margin-top:14px;font-size:18px;line-height:1.62;color:#C4C4C4;padding-right:10px}.words span{cursor:pointer;border-radius:4px;padding:1px 0}.words span:hover{color:var(--ink)}.words .now{background:#1D4E79;color:#fff}.words .leak{box-shadow:inset 0 -2px 0 var(--low)}
+.leakrow{display:grid;grid-template-columns:70px 78px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);width:100%;font-size:16.5px}.leakrow b{font-weight:600}.leakrow:hover{background:#303030}
+.say{list-style:none;padding:0;display:grid;gap:14px;margin-top:14px;font-size:19px;color:#C8C8C8}.say b{color:var(--ink);font-weight:600}
+svg text{fill:var(--dim);font:400 14px Roboto,sans-serif}.back{color:var(--accent);font-weight:500;margin-bottom:14px;display:inline-block;min-height:32px}
+.msg{padding:120px 20px;text-align:center;color:var(--dim);grid-column:1/-1}.msg b{display:block;color:var(--ink);font-size:26px;margin-bottom:8px}.cta{display:inline-block;background:var(--ink);color:#111;font-weight:600;border-radius:24px;padding:13px 26px;margin-top:22px}
+.row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);width:100%}.row[aria-pressed=true]{color:var(--accent)}.row b{margin-left:auto;white-space:nowrap}
+textarea{width:100%;min-height:150px;font-size:19px;line-height:1.5;margin-top:14px;resize:vertical}
+@media(max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}aside h1{width:100%;padding-bottom:4px}aside .foot{margin:0}main{padding:18px 14px}.two{grid-template-columns:1fr}.scroll{overflow-x:auto}input{min-width:0;width:100%}.br{grid-template-columns:1fr 60px}.br .trk{grid-row:2;grid-column:1/-1}.br small{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="msg"><b>Opening the Data Center</b>Loading your videos and 15 big creators.</div></div>
+<script src="/assets/vendor/supabase-2.118.0.js"></script>
+<script>
+const SB = "https://oihefcsonqjeicelezln.supabase.co", PUB = "sb_publishable_vxaKCnn-2XlvV7MmoV3wqg_dxgdqtz2";
+const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const n0 = (n) => Math.round(n).toLocaleString("en-US"), sh = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e4 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + "K" : n0(n);
+const mmss = (s) => s >= 3600 ? Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(Math.round(s % 60)).padStart(2, "0") : Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const mid = (a) => { a = a.filter((x) => x != null).sort((x, y) => x - y); const h = a.length >> 1; return !a.length ? null : a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
+const day = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }), pic = (id, q = "mqdefault") => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${q}.jpg`, yt = (id) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+const NAME = { "heart-disease": "Heart", main: "Mark Talks Health", diabetes: "Diabetes", "gut-health": "Gut Health", "weight-loss": "Weight Loss", cancer: "Cancer" };
+let M = [], C = null, X = {}, TAB = "mine", SORT = "views", OPEN = null, CLOSE = true, G = { c: "", t: "", w: 1095, s: "times", q: "", n: 60 }, TITLES = "", PICK = 0;
+
+/* ---------- numbers ---------- */
+function own(stats, lab) {
+  const by = new Map(lab.videos.map((v) => [v.id, v]));
+  M = stats.channels.filter((c) => c.title).flatMap((c) => c.videos.map((v) => ({ ...(by.get(v.id) || {}), ...v, slug: c.slug })));
+  X = { changes: lab.changes, scripts: lab.scripts };
+}
+function big(r) {
+  C = { ...r, v: r.videos.map(([id, c, title, at, dur, views, t, tags, times]) => ({ id, c, title, at, ms: Date.parse(at), dur, views, topic: r.topics[t], tags: tags.map((i) => r.tagList[i]), times })) };
+  // fair sample: each creator's 500 newest videos, 3 years at most, at least 2 weeks old. Hits and flops alike.
+  const now = Date.now(); C.fair = C.creators.flatMap((_, i) => C.v.filter((v) => v.c === i).sort((a, b) => b.ms - a.ms).slice(0, 500)).filter((v) => v.times != null && now - v.ms < 1095 * 864e5 && now - v.ms > 14 * 864e5);
+}
+const HIT = 2, sample = () => C.fair.filter((v) => !CLOSE || C.creators[v.c].close);
+function rate(rows, all) { const n = rows.length, p = n ? rows.filter((v) => v.times >= HIT).length / n : 0, b = all.filter((v) => v.times >= HIT).length / all.length, who = new Set(rows.map((v) => v.c)).size, se = Math.sqrt(b * (1 - b) / Math.max(1, n)); return { n, p, b, who, sure: n >= 40 && who >= 5 && Math.abs(p - b) > 2 * se }; }
+const LEN = [[180, 480, "3 to 8 minutes"], [480, 720, "8 to 12 minutes"], [720, 960, "12 to 16 minutes"], [960, 1320, "16 to 22 minutes"], [1320, 1e9, "Over 22 minutes"]];
+
+function usual(k) { return mid(M.filter((v) => v.views >= 100).map((v) => v[k])); }
+function arrow(k, x) { const u = usual(k); if (u == null || x == null) return ""; const q = x / u, up = q >= 1.08; return up || q <= .92 ? `<svg class="ar ${up ? "g" : "l"}" viewBox="0 0 24 24" role="img" aria-label="${up ? "above" : "below"} your usual"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="${up ? "M12 17V7.5M7.5 12L12 7.5 16.5 12" : "M12 7v9.5M7.5 12L12 16.5 16.5 12"}" fill="none" stroke="#1F1F1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""; }
+
+/* ---------- my videos ---------- */
+const COLS = [["views", "Views", (v) => sh(v.views)], ["g48", "Last 2 days", (v) => v.g48 == null ? "–" : "+" + sh(v.g48)], ["at30", "Stay past 0:30", (v) => v.at30 == null ? "–" : Math.round(v.at30) + "%" + arrow("at30", v.at30)], ["avg", "Average watch", (v) => v.avg == null ? "–" : mmss(v.avg) + arrow("avg", v.avg)], ["pct", "Watched", (v) => v.pct == null ? "–" : Math.round(v.pct) + "%" + arrow("pct", v.pct)], ["ctr", "Click rate", (v) => v.ctr == null ? "–" : (+v.ctr).toFixed(1) + "%" + arrow("ctr", v.ctr)]];
+function mineView() {
+  const L = [...M].sort((a, b) => (b[SORT] ?? -1) - (a[SORT] ?? -1));
+  return `<h2>My videos</h2><p class="sub">Every video, with its opener, its thumbnail and its numbers. Click one to see what you were saying when people left.</p>
+  <div class="card scroll" style="margin-top:22px;padding:10px 14px"><table><tr><th>Video</th>${COLS.map(([k, t]) => `<th><button data-sort="${k}" aria-pressed="${k === SORT}">${t}</button></th>`).join("")}<th>Opener</th><th>Thumbnail</th></tr>${L.map((v) => `<tr class="go" data-open="${esc(v.id)}"><td><div class="tt"><img src="${pic(v.id)}" alt=""><div><button data-open="${esc(v.id)}"><b>${esc(v.title)}</b></button><span>${esc(NAME[v.slug])} · ${mmss(v.dur)} · ${day(v.at)}</span></div></div></td>${COLS.map(([, , f]) => `<td class="n">${f(v)}</td>`).join("")}<td><span class="pill">${esc(v.opener_type || "not labelled")}</span></td><td><span class="pill">${esc(v.thumb_type || "not labelled")}</span></td></tr>`).join("")}</table></div>
+  <p class="note">Arrows compare with your own usual. Green is better, orange is worse.</p>
+  <div class="cols two"><div class="card"><h3>Clicks against watching</h3><p class="sub">Top right is where you want to be: people click it and keep watching.</p>${mapChart()}</div><div class="card"><h3>Your openers and thumbnails</h3><p class="sub">Middle result for each kind. You only have ${M.length} videos, so treat this as a hint until there are about 20.</p>${groups()}</div></div>
+  ${X.changes.length ? `<div class="card" style="margin-top:22px"><h3>Title and thumbnail changes</h3><p class="sub">Logged by itself from Dec 22, so you can see what a swap did.</p><table>${X.changes.slice(0, 20).map((c) => { const v = M.find((m) => m.id === c.video_id); return `<tr><td>${day(c.at)}</td><td>${esc(v?.title || c.video_id)}</td><td>${c.field === "title" ? `Title was “${esc(c.was)}”` : "New thumbnail"}</td><td>${n0(c.views)} views then, ${v ? n0(v.views) : "–"} now</td></tr>`; }).join("")}</table></div>` : ""}`;
+}
+function mapChart() {
+  const P = M.filter((v) => v.ctr != null && v.pct != null); if (P.length < 3) return `<p class="note">Needs click rates for at least 3 videos.</p>`;
+  const W = 760, H = 460, x0 = Math.floor(Math.min(...P.map((v) => v.ctr)) - .5), x1 = Math.ceil(Math.max(...P.map((v) => v.ctr)) + .5), y0 = Math.max(0, Math.floor(Math.min(...P.map((v) => v.pct)) / 10) * 10 - 10), y1 = Math.ceil(Math.max(...P.map((v) => v.pct)) / 10) * 10 + 10, sx = (c) => 60 + (c - x0) / (x1 - x0) * (W - 90), sy = (p) => H - 46 - (p - y0) / (y1 - y0) * (H - 70);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="margin-top:14px" role="img" aria-label="Click rate against percent watched for your videos">`;
+  for (let p = y0; p <= y1; p += 20) s += `<line x1="60" x2="${W - 30}" y1="${sy(p)}" y2="${sy(p)}" stroke="#3A3A3A"/><text x="50" y="${sy(p) + 5}" text-anchor="end">${p}%</text>`;
+  for (let c = x0; c <= x1; c++) s += `<text x="${sx(c)}" y="${H - 20}" text-anchor="middle">${c}%</text>`;
+  P.sort((a, b) => a.views - b.views).forEach((v) => { s += `<a href="#" data-open="${esc(v.id)}"><title>${esc(v.title)}: ${(+v.ctr).toFixed(1)}% click rate, ${Math.round(v.pct)}% watched, ${sh(v.views)} views</title><image href="${pic(v.id)}" x="${sx(v.ctr) - 48}" y="${sy(v.pct) - 27}" width="96" height="54"/><rect x="${sx(v.ctr) - 48}" y="${sy(v.pct) - 27}" width="96" height="54" fill="none" stroke="#F1F1F1" stroke-width="1.5" rx="3"/></a>`; });
+  return s + `<text x="${W / 2}" y="${H - 2}" text-anchor="middle">click rate</text><text x="8" y="16">watched</text></svg>`;
+}
+function groups() {
+  const g = (k, val, f, label) => { const m = new Map(); for (const v of M) if (v[k] && v[val] != null) m.set(v[k], [...(m.get(v[k]) || []), v[val]]); const R = [...m].map(([n, a]) => [n, mid(a), a.length]).sort((a, b) => b[1] - a[1]), mx = Math.max(...R.map((r) => r[1])); return `<h3 style="font-size:17px;margin:20px 0 6px">${label}</h3>` + R.map(([n, x, c]) => `<div class="br"><span>${esc(n)}</span><span class="trk"><i style="width:${x / mx * 100}%"></i></span><b>${f(x)}</b><small>${c} video${c > 1 ? "s" : ""}</small></div>`).join(""); };
+  return g("opener_type", "at30", (x) => Math.round(x) + "%", "Openers: still there at 30 seconds") + g("thumb_type", "ctr", (x) => x.toFixed(1) + "%", "Thumbnails: click rate");
+}
+
+/* ---------- one video ---------- */
+function leaks(v) {   // the steepest drops after the first 30 seconds, each compared with that video's own normal drift
+  if (!v.curve || !v.cues) return []; const c = v.curve, step = v.dur / 100, from = Math.ceil(35 / step), d = []; for (let i = Math.max(1, from); i < 97; i++) d.push([i, c[i - 1] - c[i]]);
+  const out = []; for (const [i, x] of d.sort((a, b) => b[1] - a[1])) { if (out.length >= 5 || x < .8) break; if (out.every((o) => Math.abs(o.i - i) > 2)) out.push({ i, x, t: i * step }); }
+  return out.map((o) => ({ ...o, say: v.cues.filter((q) => q[0] >= o.t - 7 && q[0] <= o.t + 4).map((q) => q[1]).join(" ") }));
+}
+function oneView(v) {
+  const L = leaks(v), hot = new Set(L.flatMap((o) => (v.cues || []).map((q, i) => q[0] >= o.t - 7 && q[0] <= o.t + 4 ? i : -1)));
+  return `<button class="back" data-back="1">‹ All videos</button><div class="cols two" style="margin-top:0"><div><div class="card"><img src="${pic(v.id, "hqdefault")}" alt="" style="width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block"><h2 style="font-size:26px;margin-top:18px">${esc(v.title)}</h2><p class="sub">${esc(NAME[v.slug])} · ${mmss(v.dur)} · ${day(v.at)} · <a href="${yt(v.id)}" target="_blank" rel="noopener" style="color:var(--accent)">Watch it</a></p>
+  <div class="big">${COLS.map(([, t, f]) => `<div><b>${f(v)}</b><span>${t}</span></div>`).join("")}</div>
+  <p style="margin-top:20px"><span class="pill">Opener: ${esc(v.opener_type || "not labelled")}</span> <span class="pill">Thumbnail: ${esc(v.thumb_type || "not labelled")}</span> <span class="pill">Topic: ${esc(v.topic || "")}</span></p>${v.thumb_note ? `<p class="note">${esc(v.thumb_note)}. Words on it: ${esc(v.thumb_words || "none")}.</p>` : ""}</div>
+  <div class="card" style="margin-top:22px"><h3>Where people leave</h3>${v.curve ? `<p class="sub" id="at">Move along the line. The words on the right follow it.</p><div id="curve" style="margin-top:12px;cursor:crosshair"></div>` : `<p class="sub">YouTube hasn't released this one yet. New videos take about 2 days and need some views.</p>`}</div>
+  ${L.length ? `<div class="card" style="margin-top:22px"><h3>Biggest drops after the opening</h3><p class="sub">The words around each drop. They often leave because of what came just before.</p><div style="margin-top:10px">${L.map((o) => `<button class="leakrow" data-t="${o.t}"><b>${mmss(o.t)}</b><span class="l">−${o.x.toFixed(1)}%</span><span>${esc(o.say)}</span></button>`).join("")}</div></div>` : ""}</div>
+  <div class="card"><h3>What you said</h3><p class="sub">${v.words ? n0(v.words) + " words, " + Math.round(v.words / (v.dur / 60)) + " a minute." : ""} ${L.length ? "Orange lines are where the biggest drops are." : ""}</p><div class="words" id="words">${(v.cues || []).map((q, i) => `<span data-t="${q[0]}" class="${hot.has(i) ? "leak" : ""}">${esc(q[1])}</span>`).join(" ") || "No captions yet."}</div></div></div>`;
+}
+function drawCurve(v) {
+  const el = $("#curve"); if (!el || !v.curve) return; const W = Math.max(300, el.clientWidth), H = 300, c = v.curve, X = (i) => 50 + (i + 1) / 100 * (W - 60), Y = (p) => H - 30 - Math.min(110, p) / 110 * (H - 46);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Percent still watching through the video">`; for (const p of [0, 25, 50, 75, 100]) s += `<line x1="50" x2="${W - 10}" y1="${Y(p)}" y2="${Y(p)}" stroke="#3A3A3A"/><text x="42" y="${Y(p) + 5}" text-anchor="end">${p}%</text>`;
+  for (let i = 0; i <= 4; i++) s += `<text x="${50 + i / 4 * (W - 60)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${mmss(v.dur * i / 4)}</text>`;
+  s += `<path d="M${c.map((p, i) => X(i).toFixed(1) + " " + Y(p).toFixed(1)).join("L")}" fill="none" stroke="#3EA6FF" stroke-width="2.5"/>`; for (const o of leaks(v)) s += `<circle cx="${X(o.i)}" cy="${Y(c[o.i])}" r="6" fill="#F2A65A" stroke="#282828" stroke-width="2"/>`;
+  el.innerHTML = s + `<line id="pin" y1="8" y2="${H - 30}" stroke="#F1F1F1" opacity="0"/></svg>`;
+  el.onpointermove = (e) => { const f = Math.max(0, Math.min(1, (e.clientX - el.getBoundingClientRect().left - 50) / (W - 60))); follow(v, f * v.dur); }; el.onclick = el.onpointermove;
+}
+function follow(v, t, scroll = true) {
+  const i = Math.max(0, Math.min(99, Math.round(t / v.dur * 100) - 1)), p = $("#pin"); if (p) { const W = $("#curve").clientWidth, x = 50 + t / v.dur * (W - 60); p.setAttribute("x1", x); p.setAttribute("x2", x); p.setAttribute("opacity", 1); }
+  if ($("#at") && v.curve) $("#at").innerHTML = `<b style="color:var(--ink);font-size:20px">${mmss(t)}</b> &nbsp;${Math.round(v.curve[i])}% still watching`;
+  const box = $("#words"), S = [...box.querySelectorAll("span")]; let k = 0; while (k + 1 < S.length && +S[k + 1].dataset.t <= t) k++; box.querySelector(".now")?.classList.remove("now"); if (S[k]) { S[k].classList.add("now"); if (scroll) box.scrollTop = S[k].offsetTop - box.offsetTop - box.clientHeight / 2; }
+}
+
+/* ---------- what works ---------- */
+function bar(name, r, max, mineN) { return `<div class="br ${r.sure ? "" : "faint"}"><span>${esc(name)}</span><span class="trk"><i style="width:${r.p / max * 100}%"></i><u style="left:${r.b / max * 100}%"></u></span><b>${Math.round(r.p * 100)}%</b><small>${n0(r.n)} videos${mineN != null ? `<br>yours: ${mineN} of ${M.length}` : ""}</small></div>`; }
+const closeChip = () => `<div class="tools"><button class="chip" data-close="1" aria-pressed="${CLOSE}">Creators like me</button><button class="chip" data-close="0" aria-pressed="${!CLOSE}">All 15</button></div>`;
+function worksView() {
+  const S = sample(), base = rate(S, S).b, T = C.tagList.map((t) => [t, rate(S.filter((v) => v.tags.includes(t)), S)]).filter(([, r]) => r.n >= 15).sort((a, b) => b[1].p - a[1].p), P = C.topics.filter((t) => t !== "Other").map((t) => [t, rate(S.filter((v) => v.topic === t), S)]).filter(([, r]) => r.n >= 15).sort((a, b) => b[1].p - a[1].p), Ln = LEN.map(([a, b, t]) => [t, rate(S.filter((v) => v.dur >= a && v.dur < b), S)]);
+  const pairs = []; for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const a = T[i][0], b = T[j][0], r = rate(S.filter((v) => v.tags.includes(a) && v.tags.includes(b)), S); if (r.n >= 15 && r.who >= 4) pairs.push([a + " + " + b, r]); } pairs.sort((a, b) => b[1].p - a[1].p);
+  const max = Math.max(.5, ...T.map((t) => t[1].p), ...pairs.slice(0, 8).map((t) => t[1].p)), good = T.filter(([, r]) => r.sure && r.p > base), poor = T.filter(([, r]) => r.sure && r.p < base).reverse(), gt = P.filter(([, r]) => r.sure && r.p > base), bl = [...Ln].sort((a, b) => b[1].p - a[1].p)[0];
+  const nm = (a) => a.map(([t]) => `<b>${esc(t)}</b>`).join(", "), my = (t) => M.filter((v) => (v.tags || []).includes(t)).length;
+  return `<h2>What works</h2><p class="sub">From ${n0(S.length)} long videos by ${new Set(S.map((v) => v.c)).size} creators over the last 3 years, hits and flops both. A hit means at least double that creator's own usual views, so a huge channel doesn't get a head start.</p>${closeChip()}
+  <div class="card" style="margin-top:22px"><h3>The short version</h3><ul class="say"><li>Normal odds: about <b>${Math.round(base * 100)} in 100</b> videos become a hit.</li>${good.length ? `<li>Titles that beat those odds: ${nm(good.slice(0, 4))}.</li>` : ""}${poor.length ? `<li>Titles that do worse than normal: ${nm(poor.slice(0, 3))}.</li>` : ""}${gt.length ? `<li>Strongest topics: ${nm(gt.slice(0, 3))}.</li>` : ""}<li>Best length: <b>${bl[0]}</b>, ${Math.round(bl[1].p * 100)} in 100.</li></ul></div>
+  <div class="cols two"><div style="display:grid;gap:22px;align-content:start"><div class="card"><h3>What's in the title</h3><p class="sub">Chance of a hit. The white line is normal.</p><div style="margin-top:12px">${T.map(([t, r]) => bar(t, r, max, my(t))).join("")}</div></div>${pairs.length ? `<div class="card"><h3>Best pairs in one title</h3><p class="sub">Small groups, so these are ideas to test.</p><div style="margin-top:12px">${pairs.slice(0, 8).map(([t, r]) => bar(t, r, max)).join("")}</div></div>` : ""}</div>
+  <div style="display:grid;gap:22px;align-content:start"><div class="card"><h3>Topic</h3><div style="margin-top:12px">${P.map(([t, r]) => bar(t, r, max, M.filter((v) => v.topic === t).length)).join("")}</div></div><div class="card"><h3>Length</h3><div style="margin-top:12px">${Ln.map(([t, r]) => bar(t, r, max)).join("")}</div></div></div></div>
+  <p class="note">Faded rows aren't solid yet: too few videos, too few creators, or too close to normal. This shows what tends to go with hits. It can't prove the words caused them.</p>`;
+}
+
+/* ---------- big creators ---------- */
+function vid(v) { return `<a class="v" href="${yt(v.id)}" target="_blank" rel="noopener"><div class="im"><img src="${pic(v.id)}" alt="" loading="lazy"><i class="d" style="font-style:normal">${mmss(v.dur)}</i></div><b>${esc(v.title)}</b><span>${v.times != null ? `<em class="${v.times >= HIT ? "g" : ""}">${v.times >= 10 ? Math.round(v.times) : v.times.toFixed(1)}x usual</em> · ` : ""}${esc(C.creators[v.c].name)} · ${sh(v.views)} views · ${day(v.at)}</span></a>`; }
+function bigList() { const q = G.q.toLowerCase().split(/\s+/).filter(Boolean); return C.v.filter((v) => (G.c === "" ? !CLOSE || C.creators[v.c].close : v.c === +G.c) && (!G.t || v.topic === G.t) && Date.now() - v.ms < G.w * 864e5 && q.every((w) => v.title.toLowerCase().includes(w)) && (G.s !== "times" || v.times != null)).sort((a, b) => G.s === "at" ? b.ms - a.ms : b[G.s] - a[G.s]); }
+function bigView() {
+  const o = (v, t, on) => `<option value="${esc(v)}"${on ? " selected" : ""}>${esc(t)}</option>`;
+  return `<h2>Big creators</h2><p class="sub">${n0(C.v.length)} long videos from ${C.creators.length} channels, updated every night. “12x usual” means it got 12 times what that creator normally gets.</p>
+  <div class="tools"><input id="q" placeholder="Search titles, like: arteries morning" value="${esc(G.q)}" aria-label="Search titles"><select data-g="c" aria-label="Creator">${o("", CLOSE ? "Creators like me" : "All creators", G.c === "")}${C.creators.map((c, i) => [c.name, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([t, i]) => o(i, t, G.c === String(i))).join("")}</select><select data-g="t" aria-label="Topic">${o("", "Any topic", !G.t)}${[...C.topics].sort().map((t) => o(t, t, G.t === t)).join("")}</select><select data-g="w" aria-label="When">${[[90, "Last 3 months"], [365, "Last year"], [1095, "Last 3 years"], [99999, "All time"]].map(([d, t]) => o(d, t, G.w === d)).join("")}</select><select data-g="s" aria-label="Sort">${[["times", "Biggest surprise hits"], ["views", "Most views"], ["at", "Newest"]].map(([d, t]) => o(d, t, G.s === d)).join("")}</select></div><div id="list">${bigGrid()}</div>`;
+}
+function bigGrid() { const L = bigList(); return `<p class="note">${n0(L.length)} videos</p><div class="grid">${L.slice(0, G.n).map(vid).join("")}</div>${L.length > G.n ? `<p style="text-align:center"><button class="cta" data-more="1">Show more</button></p>` : ""}`; }
+
+/* ---------- title check ---------- */
+const STOP = new Set("the a an of to in for and or your you is are with this that it its on by from at be if my i we they how what why when do does can will not no than but so here heres dr doctor md explains".split(" ")), stem = (w) => w.replace(/(ies)$/, "y").replace(/(ing|ed|es|s)$/, ""), wordsOf = (t) => [...new Set(t.toLowerCase().replace(/[’']/g, "").split(/[^a-z0-9#]+/).filter((w) => w.length > 2 && !STOP.has(w)).map(stem))];
+let DF = null; function similar(t) { if (!DF) { DF = new Map(); C.v.forEach((v) => { v.w = wordsOf(v.title); v.w.forEach((w) => DF.set(w, (DF.get(w) || 0) + 1)); }); } const W = wordsOf(t), idf = (w) => Math.log(C.v.length / (1 + (DF.get(w) || 0))), tot = W.reduce((s, w) => s + idf(w), 0) || 1; return C.v.filter((v) => v.times != null).map((v) => ({ v, s: W.filter((w) => v.w.includes(w)).reduce((s, w) => s + idf(w), 0) / tot })).filter((x) => x.s >= .42).sort((a, b) => b.s - a.s || b.v.times - a.v.times).slice(0, 24).map((x) => x.v); }
+function checkView() { return `<h2>Title check</h2><p class="sub">Type a few titles, one on each line. It finds the closest videos the big creators already made and shows how they did.</p><textarea id="titles" aria-label="Titles, one per line" placeholder="Fastest Way To Lower Blood Pressure Naturally&#10;7 Signs Your Blood Pressure Is Too High">${esc(TITLES)}</textarea><div id="res">${checkRes()}</div>`; }
+function checkRes() {
+  const T = TITLES.split("\n").map((t) => t.trim()).filter(Boolean).slice(0, 12); if (!T.length) return ""; const S = sample(), R = T.map((t) => { const near = similar(t), tags = TAGS.filter(([, x]) => x.test(t)).map(([n]) => n); return { t, near, tags, mid: mid(near.map((v) => v.times)), hits: near.filter((v) => v.times >= HIT).length }; }); PICK = Math.min(PICK, R.length - 1); const r = R[PICK];
+  return `<div class="cols two"><div class="card"><h3>Your titles</h3><div style="margin-top:12px">${R.map((x, i) => `<button class="row" data-pick="${i}" aria-pressed="${i === PICK}"><span>${esc(x.t)}</span><b>${x.near.length < 4 ? "too few to compare" : `${x.hits} of ${x.near.length} were hits`}</b></button>`).join("")}</div><p class="note">Normal is about ${Math.round(rate(S, S).b * 100)} in 100. This compares ideas with what already happened. It can't promise views.</p></div><div class="card"><h3>What this title uses</h3><div style="margin-top:12px">${r.tags.length ? r.tags.map((t) => [t, rate(S.filter((v) => v.tags.includes(t)), S)]).filter(([, q]) => q.n).map(([t, q]) => bar(t, q, .6)).join("") : `<p class="sub">None of the patterns I track.</p>`}</div></div></div><h3 style="margin-top:28px">Closest videos to “${esc(r.t)}”</h3><div class="grid">${r.near.slice(0, 12).map(vid).join("") || `<p class="sub">Nothing close. Either it's new, or the words are too unusual.</p>`}</div>`;
+}
+/* the same title rules the server uses (mth-lab/tags.ts) */
+const TAGS = [["Starts with a number", /^\W*(top |the )?(#?\d+|two|three|four|five|six|seven|eight|nine|ten)\b/i], ["Warning signs", /\b(signs?|symptoms?)\b/i], ["#1 thing", /#\s?1\b|\bnumber one\b/i], ["Proof in brackets", /[([][^)\]]*(science|doctor|study|studies|research|proven|explain\w*|dr\.?|md|evidence)[^)\]]*[)\]]/i], ["Fast result", /\b(fast(est|er)?|quick(ly|est)?|instantly|immediately|overnight|rapid(ly)?)\b(?!ing)/i], ["Naturally / no pills", /\b(natural(ly)?|no pills?|without (pills?|drugs?|medication|surgery)|home remed\w*)\b/i], ["Set time (14 days, 5 minutes)", /\b\d+[\s-]*(seconds?|minutes?|mins?|hours?|days?|weeks?|months?)\b/i], ["Every day / every morning", /\b(every ?day|daily|every (morning|night)|each (day|morning|night)|morning|before bed)\b/i], ["What happens if", /\b(what happens|here'?s what happen\w*|happens (if|when))\b/i], ["Stop / never / avoid", /\b(stop|never|avoid|don'?t|worst|mistakes?|quit)\b/i], ["Danger words", /\b(danger\w*|deadly|kill\w*|toxic|poison\w*|destroy\w*|damag\w*|warning|silent(ly)?|hidden|risk|ruin\w*)\b/i], ["Secret / truth / lie", /\b(secret\w*|truth|lies?|lied|myths?|wrong|nobody|no one|they don'?t|exposed|scam|real reason)\b/i], ["Fix / heal / reverse", /\b(fix\w*|heal\w*|revers\w*|cure\w*|repair\w*|unclog\w*|lower\w*|shrink\w*|flush\w*|clean\w*|melt\w*|boost\w*)\b/i], ["Age called out (50, 60+)", /\b(over|after|past|age)\s+(age\s+)?(4|5|6|7|8)0\b|\bseniors?\b|\bolder adults?\b/i], ["New research", /\b(new (study|research|science|evidence)|study (finds|shows)|202[4-7])\b/i], ["Question", /\?/], ["How to", /^\W*how (to|i|you)\b/i], ["Foods", /\b(foods?|fruits?|meals?|eat(ing)?|drinks?|vegetables?)\b/i], ["One word in CAPITALS", /\b[A-Z]{4,}\b/]];
+
+/* ---------- scripts from the studios ---------- */
+const scriptView = () => `<h2>Scripts</h2><p class="sub">${X.scripts.length} from the studios on your PC.</p><div class="card" style="margin-top:22px"><table><tr><th>Title</th><th>Status</th><th>Words</th><th>Opening line</th></tr>${X.scripts.map((s) => `<tr><td><b style="font-weight:500">${esc(s.title)}</b></td><td><span class="pill">${esc(s.status)}</span></td><td>${s.words ? n0(s.words) : "–"}</td><td>${esc((s.opener || "").slice(0, 180))}</td></tr>`).join("")}</table></div>`;
+
+/* ---------- page ---------- */
+function render() {
+  const tabs = [["mine", "My videos"], ["works", "What works"], ["big", "Big creators"], ["check", "Title check"], ...(X.scripts?.length ? [["scripts", "Scripts"]] : [])], v = OPEN && M.find((m) => m.id === OPEN);
+  $("#app").innerHTML = `<aside><h1>Data Center</h1>${tabs.map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === TAB}">${t}</button>`).join("")}<a href="/stats">Live stats ›</a><div class="foot">Your numbers update every hour. The big creators update every night.</div></aside><main>${TAB === "mine" ? (v ? oneView(v) : mineView()) : TAB === "works" ? worksView() : TAB === "big" ? bigView() : TAB === "check" ? checkView() : scriptView()}</main>`;
+  if (v && TAB === "mine") drawCurve(v);
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-tab],[data-sort],[data-open],[data-back],[data-close],[data-more],[data-pick],[data-t]"); if (!el) return; const D = el.dataset;
+  if (D.tab) { TAB = D.tab; OPEN = null; render(); scrollTo(0, 0); } else if (D.sort) { SORT = D.sort; render(); } else if (D.open) { e.preventDefault(); OPEN = D.open; TAB = "mine"; render(); scrollTo(0, 0); } else if (D.back) { OPEN = null; render(); }
+  else if (D.close) { CLOSE = D.close === "1"; render(); } else if (D.more) { G.n += 60; $("#list").innerHTML = bigGrid(); } else if (D.pick) { PICK = +D.pick; $("#res").innerHTML = checkRes(); } else if (D.t) follow(M.find((m) => m.id === OPEN), +D.t, el.tagName === "BUTTON");
+});
+document.addEventListener("change", (e) => { const k = e.target.dataset?.g; if (!k) return; G[k] = k === "w" ? +e.target.value : e.target.value; G.n = 60; $("#list").innerHTML = bigGrid(); });
+let wait; document.addEventListener("input", (e) => { clearTimeout(wait); wait = setTimeout(() => { if (e.target.id === "q") { G.q = e.target.value; G.n = 60; $("#list").innerHTML = bigGrid(); } if (e.target.id === "titles") { TITLES = e.target.value; $("#res").innerHTML = checkRes(); } }, 250); });
+let lastW = innerWidth; addEventListener("resize", () => { if (OPEN && innerWidth !== lastW) { lastW = innerWidth; drawCurve(M.find((m) => m.id === OPEN)); } });
+
+const m = location.hash.match(/k=([A-Za-z0-9-]+)/); if (m) { try { localStorage.setItem("mthCommandKey", m[1]); } catch (e) {} history.replaceState(null, "", location.pathname); }
+const store = { getItem: (k) => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch (e) { return null; } }, setItem: (k, v) => { try { (localStorage.getItem("mth_remember") === "0" ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }, removeItem: (k) => { try { sessionStorage.removeItem(k); localStorage.removeItem(k); } catch (e) {} } };
+async function start() {
+  const h = { "content-type": "application/json" }; const key = store.getItem("mthCommandKey"); if (key) h["x-mth-command"] = key;
+  try { const { data } = await window.supabase.createClient(SB, PUB, { auth: { storage: store, storageKey: "mth-auth", persistSession: true, autoRefreshToken: true, flowType: "implicit" } }).auth.getSession(); if (data?.session) h.Authorization = "Bearer " + data.session.access_token; } catch (e) {}
+  const gate = () => { $("#app").innerHTML = `<div class="msg"><b>Sign in to open the Data Center</b>Use your Mark Talks Health admin account. You only need to do this once on this computer.<br><a class="cta" href="/login.html?next=data.html">Sign in</a></div>`; };
+  if (!key && !h.Authorization) return gate();
+  const ask = async (fn, action) => { const r = await fetch(`${SB}/functions/v1/${fn}`, { method: "POST", headers: h, body: JSON.stringify({ action }) }); if (r.status === 403) throw new Error("gate"); if (!r.ok) throw new Error("bad"); return r.json(); };
+  try { const [s, l, c] = await Promise.all([ask("mth-yt-stats", "feed"), ask("mth-lab", "feed_mine"), ask("mth-lab", "feed_creators")]); own(s, l); big(c); render(); }
+  catch (e) { if (e.message === "gate") return gate(); console.error(e); $("#app").innerHTML = `<div class="msg"><b>Couldn't load the numbers</b>Check your connection, then reload this page.</div>`; }
+}
+start();
+</script>
+</body>
+</html>
