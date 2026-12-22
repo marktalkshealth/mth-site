@@ -50,6 +50,8 @@ textarea{width:100%;min-height:150px;font-size:19px;line-height:1.5;margin-top:1
  .br{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:9px 0}.br .trk{grid-row:2;grid-column:1/-1;height:10px}.br small{grid-row:3;grid-column:1/-1}
  .big{grid-template-columns:repeat(3,1fr)}.big div{padding-left:10px}.big b{font-size:21px}.big span{font-size:12.5px}.words{max-height:46vh;font-size:16.5px}.leakrow{grid-template-columns:48px 54px 1fr;gap:8px;font-size:15px}.grid{grid-template-columns:minmax(0,1fr);gap:22px}.say{font-size:16.5px}.leakrow,.row{min-height:46px}textarea{font-size:16px}#curve{touch-action:pan-y}.msg{padding:80px 16px}
 }
+/* Dec 22 2026: Mark wants it tight like YouTube Studio: smaller writing, less padding, more on the screen */
+@media(min-width:1000px){.app{zoom:.84;min-height:calc(100vh / .84)}aside{height:calc(100vh / .84);padding:18px 10px}aside button,aside a{padding:10px 12px}main{padding:18px 22px 32px}.card{padding:18px 20px}.cols{gap:14px;margin-top:14px}.hm .g1,.hm .g2{gap:14px!important;margin-top:14px!important}.hm .pl{padding:16px 20px 12px!important}.hm .mets button{padding:13px 12px 12px!important}.hm .hb{padding:7px 0!important}.hm .bk{padding:7px 0!important}.ls .rw{padding:7px 6px!important}.ls .rw img,.ls .rw .no{width:40px!important;height:40px!important}.ls .rw .act{min-height:36px!important}.bd .ln{padding:11px 12px 11px 8px!important}.bd .md{gap:14px!important}.bd .side{max-height:calc(100vh / .84 - 40px)!important;padding:22px 24px!important}.subs2{margin:-6px 0 18px}td{padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -144,7 +146,7 @@ function drawCurve(v) {
   for (let i = 0; i <= 4; i++) s += `<text x="${50 + i / 4 * (W - 60)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${mmss(v.dur * i / 4)}</text>`;
   s += `<path d="M${c.map((p, i) => X(i).toFixed(1) + " " + Y(p).toFixed(1)).join("L")}" fill="none" stroke="#3EA6FF" stroke-width="2.5"/>`; for (const o of leaks(v)) s += `<circle cx="${X(o.i)}" cy="${Y(c[o.i])}" r="6" fill="#F2A65A" stroke="#282828" stroke-width="2"/>`;
   el.innerHTML = s + `<line id="pin" y1="8" y2="${H - 30}" stroke="#F1F1F1" opacity="0"/></svg>`;
-  el.onpointermove = (e) => { const f = Math.max(0, Math.min(1, (e.clientX - el.getBoundingClientRect().left - 50) / (W - 60))); follow(v, f * v.dur); }; el.onclick = el.onpointermove;
+  el.onpointermove = (e) => { const f = Math.max(0, Math.min(1, ((e.clientX - el.getBoundingClientRect().left) * W / (el.getBoundingClientRect().width || W) - 50) / (W - 60))); follow(v, f * v.dur); }; el.onclick = el.onpointermove;
 }
 function follow(v, t, scroll = true) {
   const i = Math.max(0, Math.min(99, Math.round(t / v.dur * 100) - 1)), p = $("#pin"); if (p) { const W = $("#curve").clientWidth, x = 50 + t / v.dur * (W - 60); p.setAttribute("x1", x); p.setAttribute("x2", x); p.setAttribute("opacity", 1); }

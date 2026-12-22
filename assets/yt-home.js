@@ -37,7 +37,7 @@ window.MTHHome = (() => {
     if (g) { g.setAttribute("opacity", 1); const l = g.querySelector("line"), o = g.querySelector("circle"); l.setAttribute("x1", x); l.setAttribute("x2", x); o.setAttribute("cx", x); o.setAttribute("cy", c.Y(v)); } c.at = i;
   }
   const plot = (id, label, c) => { P[id] = c; return `<div class="plot" data-hp="${id}" tabindex="0" role="img" aria-label="${esc(label)}"></div>`; };
-  const at = (e) => { const el = e.target.closest?.("[data-hp]"); if (!el) return; const c = P[el.dataset.hp]; if (!c?.X) return; const x = e.clientX - el.getBoundingClientRect().left; show(el, Math.max(0, Math.min(c.n - 1, c.bars ? Math.floor(x / c.W * c.n) : Math.round(x / (c.W - c.R) * (c.n - 1))))); };
+  const at = (e) => { const el = e.target.closest?.("[data-hp]"); if (!el) return; const c = P[el.dataset.hp]; if (!c?.X) return; const box = el.getBoundingClientRect(), x = (e.clientX - box.left) * (el.clientWidth / (box.width || 1)); show(el, Math.max(0, Math.min(c.n - 1, c.bars ? Math.floor(x / c.W * c.n) : Math.round(x / (c.W - c.R) * (c.n - 1))))); };
   document.addEventListener("pointermove", at); document.addEventListener("pointerdown", at);
   document.addEventListener("pointerout", (e) => { const el = e.target.closest?.("[data-hp]"); if (el && !el.contains(e.relatedTarget)) show(el, null); });
   document.addEventListener("keydown", (e) => { const el = e.target.closest?.("[data-hp]"), k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!el || !k) return; e.preventDefault(); const c = P[el.dataset.hp]; show(el, Math.max(0, Math.min(c.n - 1, (c.at ?? c.n - 1) + k))); });
