@@ -48,14 +48,14 @@
   <p class="lead">Each protocol combines the same seven healing steps with a plan built around your body, your symptoms and your goal.</p>
   <div class="grid" id="grid"></div>
   <div class="card inc"><h2 class="t" style="font-size:30px;margin:0">Every protocol includes</h2>
-    <ul><li>Your personal healing app: intake, day-by-day plan and tracker</li><li>A 7-part video course, one part per healing step</li><li>The ebooks for every step, to keep</li><li>Refresher quizzes after each lesson</li><li>Works on your phone like an app, and on your computer</li><li>30-day money-back guarantee</li></ul></div>
+    <ul><li>Your personal healing app: intake, day-by-day plan and tracker</li><li>A 7-part video course, one part per healing step</li><li>The ebooks for every step, to keep</li><li>Refresher quizzes after each lesson</li><li>Works on your phone like an app, and on your computer</li></ul></div>
 </main>
 <script>
 MTH.ready.then(function(){
   var C=MTH.config, IMG=C.assets+"steps/";
   document.getElementById("grid").innerHTML=C.order.map(function(k){ var P=C.products[k], own=MTH.owns(k);
     return '<a class="card pc" href="'+(own?P.course:P.sales)+'"><div class="im" style="background-image:url(\''+(P.thumb||IMG+P.img+'.jpg')+'\')"></div><div class="tx"><div class="kick">'+(own?'You own this':'Protocol')+'</div><h3>'+MTH.esc(P.name)+'</h3><p>'+MTH.esc(P.line)+'</p>'+
-      '<div class="ft"><span class="pr">'+(own?'':'<s class="mx-was">'+P.was+'</s> <b>'+P.price+'</b>')+'</span><span class="b sm'+(own?' dark':'')+'">'+(own?'Open':'Learn more')+'</span></div></div></a>'; }).join("");
+      '<div class="ft"><span class="pr">'+(own?'':MTH.waiting(k)?'Opening soon':'<s class="mx-was">'+P.was+'</s> <b>'+P.price+'</b>')+'</span><span class="b sm'+(own?' dark':'')+'">'+(own?'Open':'Learn more')+'</span></div></div></a>'; }).join("");
 });
 </script>
 </body>

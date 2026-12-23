@@ -24,6 +24,7 @@
       glp1: { name:"GLP-1 Weight Loss Protocol", short:"GLP-1", price:"$97", was:"$147", sales:"glp1.html",   course:"course.html?p=glp1",  app:"app.html?p=glp1",  img:"4-cardio",  thumb:"/media/site/courses/glp1.jpg", line:"Lose fat while protecting muscle. A customized roadmap for using GLP-1s intelligently." }
     },
     order:["total","gut","sugar","glp1"],
+    waitlist:true,                       /* Dec 23 2026: courses are being refilmed, so every buy button is a waitlist. false = sell again */
     stripeKey:"",                        /* Stripe publishable key (pk_live_…): turns on the pop-up checkout. Empty = full-page Stripe checkout */
     testMode:false,                      /* shows the "test checkout" ribbon; set false when Stripe is live */
     assets:"/media/site/"   /* photos already hosted with the old site */
@@ -215,6 +216,8 @@
     if(!r.ok&&!j.error) j.error="http_"+r.status;
     return j;
   };
+  /* true = this course can't be bought right now, show the waitlist (people who own it are never affected) */
+  M.waiting=function(k){ return !!(CONFIG.waitlist&&CONFIG.products[k]&&!(M.user&&M.owns(k))); };
   M.buy=async function(product,btn){
     product=product||"gut";
     await M.ready;
@@ -222,6 +225,7 @@
     if(inl&&!(M.user&&M.owns(product))){ M.showCheckout(product); return; }
     /* no sign-in needed to buy: Stripe asks for the email and the account is made after payment */
     if(M.user&&M.owns(product)){ location.href=CONFIG.products[product].course; return; }
+    if(M.waiting(product)){ location.href=CONFIG.products[product].sales+"#checkout"; return; }
     var old=btn&&btn.innerHTML; if(btn){ btn.disabled=true; btn.innerHTML="Opening secure checkout…"; }
     M.track("checkout",product);
     try{
@@ -292,7 +296,7 @@
     var cur=M.product(), P=CONFIG.products[cur], inn=!!M.user, any=M.ownsAny(), ownCur=M.owns(cur);
     var initial=inn?M.esc((M.user.email||"?").charAt(0).toUpperCase()):"";
     var links=[[any?"course.html":"protocols.html","Courses"],["/cookbooks/","Cookbooks"],["app.html","Apps"],["community.html","Hub"],["/blog/","Blog"]];
-    var cta=ownCur?'<a class="b sm" href="'+P.app+'">Open app</a>':any?'<a class="b sm" href="app.html">Open app</a>':'<a class="b sm wide" href="'+P.sales+'#checkout">Start · '+(P.was?'<s class="mx-was">'+P.was+'</s> ':'')+P.price+'</a>';
+    var cta=ownCur?'<a class="b sm" href="'+P.app+'">Open app</a>':any?'<a class="b sm" href="app.html">Open app</a>':CONFIG.waitlist?'<a class="b sm wide" href="'+P.sales+'#checkout">Join the waitlist</a>':'<a class="b sm wide" href="'+P.sales+'#checkout">Start · '+(P.was?'<s class="mx-was">'+P.was+'</s> ':'')+P.price+'</a>';
     var h=document.createElement("header"); h.className="mx-h";
     h.innerHTML='<div class="in"><a class="mx-word" href="index.html">Mark Talks <em>Health</em></a>'+
       '<nav class="mx-nav" aria-label="Main">'+links.map(function(l){ return '<a href="'+l[0]+'"'+((M.page===l[0]||(l[0]==="/blog/"&&/^\/blog\//.test(location.pathname)))?' class="on" aria-current="page"':'')+'>'+l[1]+'</a>'; }).join("")+'</nav>'+
@@ -310,7 +314,7 @@
     sl.push(inn?["account.html","My account",M.esc(M.user.email)]:[M.loginUrl(),"Sign in","Access your courses"]);
     sh.innerHTML='<div class="top"><a class="mx-word" href="index.html">Mark Talks <em>Health</em></a><button class="mx-burger" type="button" aria-label="Close menu" style="display:grid">'+ICON.close+'</button></div>'+
       '<nav>'+sl.map(function(l){ return '<a href="'+l[0]+'">'+l[1]+(l[2]?'<small>'+l[2]+'</small>':'')+'</a>'; }).join("")+'</nav>'+
-      '<div class="bot">'+(ownCur?'<a class="b full" href="'+P.app+'">Open my app</a>':'<a class="b full" href="'+P.sales+'#checkout">Start the '+P.name+' · '+(P.was?'<s class="mx-was">'+P.was+'</s> ':'')+P.price+'</a>')+
+      '<div class="bot">'+(ownCur?'<a class="b full" href="'+P.app+'">Open my app</a>':CONFIG.waitlist?'<a class="b full" href="'+P.sales+'#checkout">Join the waitlist</a>':'<a class="b full" href="'+P.sales+'#checkout">Start the '+P.name+' · '+(P.was?'<s class="mx-was">'+P.was+'</s> ':'')+P.price+'</a>')+
         (inn?'<button class="b full ghost" type="button" data-out>Sign out</button>':'<a class="b full ghost" href="'+M.loginUrl()+'">Sign in</a>')+'</div>';
     document.body.insertBefore(h,document.body.firstChild);
     document.body.appendChild(sh);
@@ -454,8 +458,35 @@
      <div class="mx-co" data-co="gut"></div>  (one per page; a [data-pick] row of buttons switches the course) */
   var CO={ box:null, cur:null, live:null, n:0 };
   var INCL=["Personalized healing software","7-part video course + interactive ebook","High-protein recipes and meal planner","Fasting clock, tracker and dashboard","Healing Hub community and live Q&amp;A"];
+  /* waitlist form in the checkout's place; saves to the same list as the quiz and guide waitlists */
+  function waitForm(k,slot){
+    slot.innerHTML='<form class="mx-co-own" novalidate><h3>Join the waitlist</h3><p>Leave your email and I\u2019ll tell you when the '+M.esc(CONFIG.products[k].name)+' opens.</p>'+
+      '<input class="inp" name="email" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" style="width:100%;box-sizing:border-box;min-height:50px;padding:0 16px;font-size:16px;margin:0 0 10px" value="'+M.esc(M.user&&M.user.email||"")+'"><button class="b full" type="submit">Join the waitlist</button><p data-err role="alert" style="margin:10px 0 0"></p></form>';
+    slot.querySelector("form").addEventListener("submit",async function(ev){
+      ev.preventDefault(); var f=this, b=f.querySelector("button"), er=f.querySelector("[data-err]"), em=f.querySelector("input").value.trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ er.textContent="Please check your email address."; return; }
+      er.textContent=""; b.disabled=true; b.textContent="Adding you\u2026";
+      try{ var r=await sb.rpc("mth_waitlist",{ p_email:em, p_product:k, p_anon:M.anon }); if(r.error||r.data!=="ok") throw r.error||new Error(r.data);
+        slot.innerHTML='<div class="mx-co-own"><h3>You\u2019re on the list</h3><p style="margin:0">I\u2019ll email you when it opens.</p></div>';
+      }catch(e){ b.disabled=false; b.textContent="Join the waitlist"; er.textContent="That didn\u2019t work. Please try again."; }
+    });
+  }
+  /* sales pages and home: take out prices, guarantees and "start today" while the courses are on a waitlist */
+  function waitWords(box){
+    var co=box.querySelector(".mx-co"); if(!co||!M.waiting(co.getAttribute("data-co"))||M.qs("edit")==="1") return;
+    var all=function(s){ return [].slice.call(box.querySelectorAll(s)); };
+    var put=function(s,h){ all(s).forEach(function(e){ e.innerHTML=h; }); }, cut=function(s){ all(s).forEach(function(e){ e.remove(); }); };
+    put(".g2-buy","Join the waitlist"); put(".offer .amt",'<b style="font-size:26px">Opening soon</b>'); put(".offer .price .top .k","Being refilmed");
+    put(".offer h2","What you\u2019ll get <em>when it opens</em>"); put(".offer .rv>.lead","I\u2019m refilming the lessons right now. Join the waitlist and you\u2019ll hear first.");
+    put("#g2Sticky small","Opening soon"); cut(".offer .pays"); cut(".offer .guar"); cut("#checkout .ticks"); cut("#checkout .trust");
+    all(".hero .ticks span").forEach(function(e){ if(/guarantee/i.test(e.textContent)) e.remove(); });
+    put("#checkout h2","Be the first to know <em>when it opens</em>"); put("#checkout .lead","I\u2019m refilming the lessons right now. Leave your email and you\u2019ll hear from me first.");
+    all(".pcard .pr2").forEach(function(e){ if(e.textContent.trim()) e.textContent="Opening soon"; });
+  }
   function coSummary(k){
     var P=CONFIG.products[k];
+    if(M.waiting(k)) return '<div class="mx-co-sum"><div class="mx-co-im" style="background-image:url(\''+P.thumb+'\')"></div><div><div class="mx-co-k">Opening soon</div><h3>'+M.esc(P.name)+'</h3></div>'+
+      '<ul>'+INCL.map(function(t){ return '<li>'+t+'</li>'; }).join("")+'</ul></div>';
     return '<div class="mx-co-sum"><div class="mx-co-im" style="background-image:url(\''+P.thumb+'\')"></div><div><div class="mx-co-k">One-time payment</div><h3>'+M.esc(P.name)+'</h3>'+
       '<div class="mx-co-pr">'+(P.was?'<s class="mx-was">'+P.was+'</s>':'')+'<b>'+P.price+'</b><small>Lifetime access</small></div></div>'+
       '<ul>'+INCL.map(function(t){ return '<li>'+t+'</li>'; }).join("")+'</ul>'+
@@ -468,6 +499,7 @@
     var slot=box.querySelector(".mx-co-form"); box.querySelector(".mx-co-left").innerHTML=coSummary(k);
     if(CO.live){ try{ CO.live.destroy(); }catch(e){} CO.live=null; }
     if(M.user&&M.owns(k)){ slot.innerHTML='<div class="mx-co-own"><h3>You own this protocol</h3><p>Everything is unlocked on your account.</p><a class="b full" href="'+CONFIG.products[k].course+'">Open my course</a></div>'; return; }
+    if(M.waiting(k)){ waitForm(k,slot); return; }
     if(!CONFIG.stripeKey){ slot.innerHTML='<div class="mx-co-own"><button class="b full" type="button" data-co-go>Continue to secure payment · '+(CONFIG.products[k].was?'<s class="mx-was">'+CONFIG.products[k].was+'</s> ':'')+CONFIG.products[k].price+'</button></div>';
       slot.querySelector("[data-co-go]").onclick=function(){ coRedirect(k,this); }; return; }
     slot.innerHTML='<div class="mx-wait">Loading secure checkout…</div><div class="mx-co-mount"></div>';
@@ -543,6 +575,7 @@
     try{ parts(box); }catch(e){}
     try{ checkouts(box); }catch(e){ console.warn("[mth] checkout",e); }
     try{ M.applyWords(box); }catch(e){ console.warn("[mth] words",e); }
+    try{ waitWords(box); }catch(e){ console.warn("[mth] waitlist",e); }
     return box;
   };
 
