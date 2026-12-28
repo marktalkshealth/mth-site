@@ -75,7 +75,7 @@ def lessons():
     for i, (t, b) in enumerate(L):
         nxt = f'<button class="btn" type="button" data-go="{i+1}">Next: {L[i+1][0]}</button>' if i < n-1 else '<button class="btn" type="button" id="toQuiz">Take the 60 second quiz</button>'
         back = f'<button class="back" type="button" data-go="{i-1}">&larr; Back</button>' if i else ''
-        out.append(f'<div class="les" data-l="{i}"{" hidden" if i else ""}><div class="lbar"><i style="width:{(i+1)/n*100:.0f}%"></i></div><p class="n">Lesson {i+1} of {n}</p><h2>{t}</h2>{b}<div class="lnav">{nxt}{back}</div></div>')
+        out.append(f'<div class="les" data-l="{i}"{" hidden" if i else ""}><div class="lbar"><i style="width:{(i+1)/n*100:.0f}%"></i></div><p class="n">Part {i+1} of {n}</p><h2>{t}</h2>{b}<div class="lnav">{nxt}{back}</div></div>')
     return "".join(out) 
 JS = '''  [].forEach.call(document.querySelectorAll("[data-go]"),function(b){ b.addEventListener("click",function(){ var k=b.getAttribute("data-go");
     [].forEach.call(document.querySelectorAll(".les"),function(x){ x.hidden=x.getAttribute("data-l")!==k; }); $("guide").scrollIntoView({block:"start"}); }); });

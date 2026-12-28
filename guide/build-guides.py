@@ -405,12 +405,13 @@ def book_card(b):
 # Dec 28 2026: Mark asked for a much simpler, bigger page (most viewers are 65+, on a phone). No top bar, no small label, no photo line,
 # no tiny guide picture, no 3-step strip. Just the title, one line and the email box. The quiz shows once the email is in, and the
 # cookbook + waitlist show in the quiz result. To move another topic to this look, add it to SIMPLE and give it a line.
-SIMPLE = {"heart": "See what really protects your heart. Plus a 60 second quiz."}
+SIMPLE = {"heart": "Protect Yourself From Heart Disease"}   # slug: the one big title
 SIMPLE_CSS = """
 /* simple look: bigger and calmer */
+input[type=email].bad{border-color:#c0392b;background:#fdf0ee}
 body{font-size:20px;line-height:1.5}
 .hero{padding:64px 0 56px}.hgrid{display:block;max-width:680px;margin:0 auto}
-h1{font-size:76px;line-height:1;margin:0 0 18px;text-align:center}
+h1{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:72px;line-height:1.05;margin:0 0 32px;text-align:center;text-wrap:balance}
 .sub{font-size:25px;line-height:1.4;color:var(--ink);margin:0 auto 30px;text-align:center;max-width:600px}
 .hero .card{max-width:none}.card{padding:32px 30px}
 h2{font-size:40px;line-height:1.08;margin:0 0 14px}
@@ -432,8 +433,8 @@ footer{font-size:15px;color:var(--muted);padding-top:14px}footer a{color:var(--m
 #qBox h2{font-size:32px!important;margin:26px 0 16px!important}
 .mini{display:block;text-align:center;padding:24px 20px}.mini img{width:170px;margin:0 auto 16px;display:block}.mini b{font-size:32px}.mini span{font-size:20px;color:var(--ink);margin:6px 0 16px}
 .mini a{display:block;background:var(--terra);color:#fff;border-radius:999px;padding:20px;font-size:22px}.cta .btn{background:var(--ink)}
-@media(max-width:860px){.hero{padding:34px 0 24px}h1{font-size:54px}.sub{font-size:23px;margin-bottom:24px}.card{padding:26px 20px}h2{font-size:36px}.qt{font-size:26px}}
-@media(max-width:350px){h1{font-size:46px}}
+@media(max-width:860px){.hero{padding:34px 0 24px}h1{font-size:50px;margin-bottom:26px}.sub{font-size:23px;margin-bottom:24px}.card{padding:26px 20px}h2{font-size:36px}.qt{font-size:26px}}
+@media(max-width:350px){h1{font-size:42px}}
 """
 
 def simplify(t, line):
@@ -442,7 +443,8 @@ def simplify(t, line):
         i = t.index(a); j = t.index(b, i) + len(b); t = t[:i] + new + t[j:]
     cut('<header class="top">', '</header>\n')
     cut('    <div class="kick">Free guide ·', '</div>\n')
-    cut('<p class="sub">', '</p>', '<p class="sub">' + html.escape(line) + '</p>')
+    cut('    <h1>', '</h1>\n', '    <h1>' + html.escape(line) + '</h1>\n')
+    cut('    <p class="sub">', '</p>\n')
     cut('    <ul class="ticks">', '</ul>\n')
     cut('    <div class="by">', '</div></div>\n')
     cut('  <div class="shot">', '</span></div></div>\n')
@@ -453,7 +455,12 @@ def simplify(t, line):
         assert t.count(a) == 1, a
         t = t.replace(a, b)
     sub("</style>", SIMPLE_CSS + "</style>")
-    sub("Pop your email in and the guide opens right here. I'll email you a copy too.", "It opens right here. I'll email you a copy too.")
+    cut('        <h2>Where should I send it?</h2>', '</p>\n')
+    cut('        <p class="fine">Free. No spam.', '</p>\n')
+    assert t.count("Send me the free guide") == 2; t = t.replace("Send me the free guide", "Get your free guide")
+    # empty or mistyped email: the box turns red, no extra line of text
+    sub('$("emErr").style.display="block"; return; }', '$("em").classList.add("bad"); $("em").focus(); return; }\n    $("em").classList.remove("bad");')
+    sub("family=Inter:wght@400;500;600;700&display=swap", "family=Inter:wght@400;500;600;700;800&display=swap")
     sub('<div class="card locked" id="quiz">', '<div class="card locked" id="quiz" hidden>')
     sub('$("quiz").classList.remove("locked");', '$("quiz").classList.remove("locked"); $("quiz").hidden=false;')
     sub('<button class="btn ghost" type="button" id="qStart">', '<button class="btn" type="button" id="qStart">')
@@ -560,13 +567,6 @@ def mini(live):
         nonlocal h
         i = h.index(a); j = h.index(b, i) + len(b); h = h[:i] + new + h[j:]
     sub("</style>", M.CSS + "</style>")
-    sub("<h1>What Really Drives Heart Disease</h1>", "<h1>Protect Your Arteries</h1>")
-    cut('<p class="sub">', '</p>', '<p class="sub">Get your free heart guide.</p>')
-    sub(">Send me the free guide</button>", ">Send me the guide</button>")
-    sub('b.textContent="Send me the free guide"', 'b.textContent="Send me the guide"')
-    cut('        <h2>Where should I send it?</h2>', '</p>\n')   # Dec 28: first page is only title, 1 line, email, button
-    sub('Free. No spam. Unsubscribe anytime.', 'No spam. Unsubscribe anytime.')
-    sub('Read the guide now', 'Start lesson 1')
     cut('    <div id="doneBox">', 'Download the PDF</a>\n    </div>\n', '    <div id="doneBox">' + M.lessons() + '</div>\n')
     sub('$("quiz").hidden=false;', '')
     sub('  var A=[], i=0;\n', M.JS + '  var A=[], i=0;\n')
