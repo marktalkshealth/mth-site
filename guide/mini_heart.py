@@ -51,7 +51,7 @@ def day(i, d):
     return (f'<details{" open" if i==0 else ""}><summary>Day {i+1}</summary><img src="{R}{d[1]}.webp" alt="{d[0]}" loading="lazy" width="600" height="450"><div class="dd">'
             f'<p><b>Eat</b>{d[0]}</p><p><b>Move</b>{d[2]}</p><p><b>One small change</b>{d[3]}</p></div></details>')
 L = [
- ("How plaque really starts", f'''<img class="big" src="/media/guides/artery-plaque.jpg" alt="An artery narrowed by plaque" width="1000" height="667">
+ ("How plaque really starts", f'''<img class="big" src="/media/guides/heart-table.jpg" alt="A table of heart healthy food" width="900" height="600">
 <p>Most people picture a clogged pipe. That's not what happens.</p>
 <p>Plaque grows <b>inside the wall</b> of your artery. Cholesterol slips into the wall and goes bad. Your immune system rushes in to clean it up, and gets stuck there.</p>
 <p>After 20 or 30 years of that, the artery gets narrow and stiff.</p>

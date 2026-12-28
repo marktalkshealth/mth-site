@@ -8,7 +8,7 @@ ROOT = "file://" + os.getcwd(); C = "file:///tmp/hp/i/"; SITE = "https://marktal
 os.makedirs("/tmp/hp/i", exist_ok=True)   # plain JPEGs keep the PDF small enough to open fast on a phone
 def shrink(src, name, w): im = Image.open(src).convert("RGB"); im.thumbnail((w, w)); im.save(f"/tmp/hp/i/{name}.jpg", quality=84)
 for d in M.DAYS: shrink(f"media/cookbooks/heart/{d[1]}.webp", d[1], 1500 if d[1] == "r13" else 420)
-shrink("media/cookbooks/heart/cover.webp", "cover", 500); shrink("media/guides/artery-plaque.jpg", "artery", 1500)
+shrink("media/cookbooks/heart/cover.webp", "cover", 500); shrink("media/guides/heart-table.jpg", "top", 1500)
 its = lambda xs, n=False: "".join(f'<div class="it">{f"<i>{k+1}</i>" if n else ""}<div><b>{a}</b><span>{b}</span></div></div>' for k, (a, b) in enumerate(xs))
 foot = lambda n: f'<footer><span>Mark Talks Health &middot; marktalkshealth.com</span><span>This is not medical advice. &nbsp; {n}</span></footer>'
 def page(n, part, title, body): return f'<section><p class="n">{part}</p><h2>{title}</h2>{body}{foot(n)}</section>'
@@ -28,7 +28,7 @@ footer{{position:absolute;left:.65in;right:.65in;bottom:.35in;display:flex;justi
 a.btn{{display:block;text-align:center;background:#c0623f;color:#fff;font-weight:700;font-size:19px;text-decoration:none;border-radius:99px;padding:15px}}
 .bk{{display:flex;gap:22px;align-items:center;background:#fff;border-radius:16px;padding:18px 22px;margin-top:16px}}.bk img{{width:112px;border-radius:5px}}.bk h3{{margin:0 0 6px}}.bk .btn{{background:#2b2724;font-size:17px;padding:12px}}
 </style>
-<section><img class="hero" src="{C}artery.jpg"><h1>Protect Yourself From Heart Disease</h1><p class="n">Part 1 of 4</p><h2 style="font-size:32px;margin-bottom:10px">{M.L[0][0]}</h2>
+<section><img class="hero" src="{C}top.jpg"><h1>Protect Yourself From Heart Disease</h1><p class="n">Part 1 of 4</p><h2 style="font-size:32px;margin-bottom:10px">{M.L[0][0]}</h2>
 <p>Most people picture a clogged pipe. That's not what happens.</p><p>Plaque grows <b>inside the wall</b> of your artery. Cholesterol slips into the wall and goes bad. Your immune system rushes in to clean it up, and gets stuck there. After 20 or 30 years of that, the artery gets narrow and stiff.</p>
 <div class="box"><p><b>What speeds it up:</b> smoking, high blood pressure, high LDL cholesterol, high blood sugar and sitting all day.</p><p><b>The good news:</b> you can work on every one of those.</p></div>{foot(1)}</section>
 {page(2, "Part 2 of 4", M.L[1][0], f"""<p>Your legs are often one of the first places it shows. Take your socks off and look.</p>{its(M.SIGNS, True)}
