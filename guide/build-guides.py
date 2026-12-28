@@ -450,6 +450,7 @@ def simplify(t, line):
     cut('  <div class="shot">', '</span></div></div>\n')
     cut('<section class="steps">', '</section>\n')
     cut('<section class="next">', '</section>\n')
+    cut('<footer>For education only', 'medication.<br>', '<footer>This is not medical advice.<br>')
     def sub(a, b):
         nonlocal t
         assert t.count(a) == 1, a
