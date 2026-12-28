@@ -5,9 +5,9 @@
 import json, html
 
 G = {
- "heart": dict(brand="Mark's Heart Disease", title="What Really Drives Heart Disease",
-   sub="The one-page guide to the research the food industry buried, and what actually protects your heart.",
-   pdf="/guides/heart-disease.pdf", img="/guides/heart-disease.jpg", wait="total", course="The Total Body Healing System",
+ "heart": dict(brand="Mark's Heart Disease", title="Protect Yourself From Heart Disease",
+   sub="How plaque really starts, 5 signs you can check tonight, what to eat, and a 7 day starter plan.",
+   pdf="/guides/protect-yourself-from-heart-disease.pdf", img="/guides/protect-yourself-from-heart-disease.jpg", wait="total", course="The Total Body Healing System",
    area="heart health",
    q=[
     ("How often do you eat fried food, fast food or processed meat?", ["Rarely", "1 or 2 times a week", "3 to 5 times a week", "Most days"],
@@ -557,7 +557,7 @@ print("built free")
 # ---- Dec 28 2026: PREVIEW of the free heart mini course at /guide/heart-new (not linked, noindex). Nothing typed there is sent or saved.
 # When Mark approves it, set MINI_LIVE = True and it becomes guide/heart.html with the real email box.
 import mini_heart as M
-MINI_LIVE = False
+MINI_LIVE = True   # Dec 28 2026: Mark said go. The emailed PDF is made by guide/build_heart_pdf.py
 def mini(live):
     h = open("guide/heart.html").read()
     def sub(a, b):

@@ -17,3 +17,5 @@
 /live/youtube/  /stats      200
 /live/data      /data       200
 /live/data/     /data       200
+# Dec 28 2026: the heart guide preview became the real page
+/guide/heart-new  /guide/heart  301
