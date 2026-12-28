@@ -175,17 +175,15 @@ footer{font-size:15px;color:var(--muted);padding-top:14px}footer a{color:var(--m
 <section class="hero"><div class="in hgrid">
   <div>
     <h1>Protect Your Arteries</h1>
-    <p class="sub">A free mini course. 4 short lessons, a 60 second quiz and a 7 day plan.</p>
+    <p class="sub">Get your free heart guide.</p>
     <div class="card" id="get">
       <div id="formBox">
-        <h2>Where should I send it?</h2>
-        <p class="lead">It opens right here. I'll email you a copy too.</p>
         <form class="em" id="emForm" novalidate>
           <input type="email" id="em" placeholder="Your email address" autocomplete="email" inputmode="email" required>
-          <button class="btn" type="submit" id="emBtn">Start the free course</button>
+          <button class="btn" type="submit" id="emBtn">Send me the guide</button>
           <p class="err" id="emErr">Please enter a valid email address.</p>
         </form>
-        <p class="fine">Free. No spam. Unsubscribe anytime.</p>
+        <p class="fine">No spam. Unsubscribe anytime.</p>
       </div>
       <div id="sentBox" hidden>
         <div class="ok" style="margin:0 0 12px"><b>&#10003; You're in.</b> <span id="emShow" hidden></span>(Preview: no email was sent.)</div>
@@ -253,7 +251,7 @@ footer{font-size:15px;color:var(--muted);padding-top:14px}footer a{color:var(--m
     var r={};
     try{ await MTH.ready; r={ok:true}; /* preview: nothing is sent */ }catch(e){ r={error:"net"}; }
     if(r && r.ok){ unlock(em);  setTimeout(function(){ $("guide").scrollIntoView({behavior:"smooth",block:"start"}); },300); }
-    else { b.disabled=false; b.textContent="Start the free course"; $("emErr").textContent=r&&r.error==="bad_email"?"Please enter a valid email address.":"Something went wrong. Please try again."; $("emErr").style.display="block"; }
+    else { b.disabled=false; b.textContent="Send me the guide"; $("emErr").textContent=r&&r.error==="bad_email"?"Please enter a valid email address.":"Something went wrong. Please try again."; $("emErr").style.display="block"; }
   });
 
   async function joinWait(w,label){

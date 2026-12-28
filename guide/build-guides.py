@@ -561,10 +561,11 @@ def mini(live):
         i = h.index(a); j = h.index(b, i) + len(b); h = h[:i] + new + h[j:]
     sub("</style>", M.CSS + "</style>")
     sub("<h1>What Really Drives Heart Disease</h1>", "<h1>Protect Your Arteries</h1>")
-    cut('<p class="sub">', '</p>', '<p class="sub">A free mini course. 4 short lessons, a 60 second quiz and a 7 day plan.</p>')
-    sub(">Send me the free guide</button>", ">Start the free course</button>")
-    sub('b.textContent="Send me the free guide"', 'b.textContent="Start the free course"')
-    sub("Where should I send it?", "Where should I send it?")
+    cut('<p class="sub">', '</p>', '<p class="sub">Get your free heart guide.</p>')
+    sub(">Send me the free guide</button>", ">Send me the guide</button>")
+    sub('b.textContent="Send me the free guide"', 'b.textContent="Send me the guide"')
+    cut('        <h2>Where should I send it?</h2>', '</p>\n')   # Dec 28: first page is only title, 1 line, email, button
+    sub('Free. No spam. Unsubscribe anytime.', 'No spam. Unsubscribe anytime.')
     sub('Read the guide now', 'Start lesson 1')
     cut('    <div id="doneBox">', 'Download the PDF</a>\n    </div>\n', '    <div id="doneBox">' + M.lessons() + '</div>\n')
     sub('$("quiz").hidden=false;', '')
