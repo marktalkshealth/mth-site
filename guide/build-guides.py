@@ -545,3 +545,40 @@ FREE = f"""<!doctype html>
 """
 open("free.html", "w").write(FREE)
 print("built free")
+
+# ---- Dec 28 2026: PREVIEW of the free heart mini course at /guide/heart-new (not linked, noindex). Nothing typed there is sent or saved.
+# When Mark approves it, set MINI_LIVE = True and it becomes guide/heart.html with the real email box.
+import mini_heart as M
+MINI_LIVE = False
+def mini(live):
+    h = open("guide/heart.html").read()
+    def sub(a, b):
+        nonlocal h
+        assert h.count(a) == 1, a
+        h = h.replace(a, b)
+    def cut(a, b, new=""):
+        nonlocal h
+        i = h.index(a); j = h.index(b, i) + len(b); h = h[:i] + new + h[j:]
+    sub("</style>", M.CSS + "</style>")
+    sub("<h1>What Really Drives Heart Disease</h1>", "<h1>Protect Your Arteries</h1>")
+    cut('<p class="sub">', '</p>', '<p class="sub">A free mini course. 4 short lessons, a 60 second quiz and a 7 day plan.</p>')
+    sub(">Send me the free guide</button>", ">Start the free course</button>")
+    sub('b.textContent="Send me the free guide"', 'b.textContent="Start the free course"')
+    sub("Where should I send it?", "Where should I send it?")
+    sub('Read the guide now', 'Start lesson 1')
+    cut('    <div id="doneBox">', 'Download the PDF</a>\n    </div>\n', '    <div id="doneBox">' + M.lessons() + '</div>\n')
+    sub('$("quiz").hidden=false;', '')
+    sub('  var A=[], i=0;\n', M.JS + '  var A=[], i=0;\n')
+    sub("44 recipes" if "44 recipes" in h else "High-protein recipes, a photo for every one.", "All the recipes from your 7 day plan, plus 37 more. 44 in total, with a photo of every one.")
+    if not live:
+        sub('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">')
+        sub('var email=null; try{ email=localStorage.getItem(KEY); }catch(e){}', 'var email=null;   // preview: always starts fresh')
+        sub('email=em; try{ localStorage.setItem(KEY,em); }catch(e){}', 'email=em;')
+        sub('r=await MTH.fn("mth-guide",{ action:"send", guide:SLUG, email:em, anon:MTH.anon, utm:MTH.utm?MTH.utm():null });', 'r={ok:true}; /* preview: nothing is sent */')
+        sub('try{ MTH.track && MTH.track("guide_signup"); }catch(e){}', '')
+        sub('var res=await MTH.sb.rpc("mth_waitlist",{ p_email:email, p_product:WAIT, p_anon:MTH.anon }); if(res&&res.error) throw res.error;', '')
+        i = h.index('    try{ MTH.ready.then(function(){ return MTH.fn("mth-guide",{ action:"quiz"'); j = h.index("\n", i); h = h[:i] + h[j+1:]
+        sub('<b>&#10003; Sent.</b> It\'s on its way to <b id="emShow"></b>.', '<b>&#10003; You\'re in.</b> <span id="emShow" hidden></span>(Preview: no email was sent.)')
+    open("guide/heart.html" if live else "guide/heart-new.html", "w").write(h)
+    print("built mini", "LIVE" if live else "preview")
+mini(MINI_LIVE)
