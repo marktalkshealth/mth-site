@@ -402,10 +402,69 @@ def book_card(b):
             f'<h3>{html.escape(b["title"])}</h3></div></div><p>{html.escape(b["text"])}</p>'
             f'<a class="btn" href="{b["url"]}">{b["cta"]} &middot; <s style="opacity:.7;font-weight:500">{b["was"]}</s> {b["price"]}</a></div>')
 
+# Dec 28 2026: Mark asked for a much simpler, bigger page (most viewers are 65+, on a phone). No top bar, no small label, no photo line,
+# no tiny guide picture, no 3-step strip. Just the title, one line and the email box. The quiz shows once the email is in, and the
+# cookbook + waitlist show in the quiz result. To move another topic to this look, add it to SIMPLE and give it a line.
+SIMPLE = {"heart": "See what really protects your heart. Plus a 60 second quiz."}
+SIMPLE_CSS = """
+/* simple look: bigger and calmer */
+body{font-size:20px;line-height:1.5}
+.hero{padding:64px 0 56px}.hgrid{display:block;max-width:680px;margin:0 auto}
+h1{font-size:76px;line-height:1;margin:0 0 18px;text-align:center}
+.sub{font-size:25px;line-height:1.4;color:var(--ink);margin:0 auto 30px;text-align:center;max-width:600px}
+.hero .card{max-width:none}.card{padding:32px 30px}
+h2{font-size:40px;line-height:1.08;margin:0 0 14px}
+p.lead{font-size:21px;line-height:1.45;color:var(--ink);margin:0 0 20px}
+form.em{gap:14px}
+input[type=email]{font-size:22px;padding:20px;border-width:2px;border-color:#cdbda6}
+.btn{font-size:22px;padding:21px 20px}
+.fine{font-size:17px;color:var(--muted);margin-top:14px}
+.err{font-size:18px}.ok{font-size:20px;padding:16px 18px;overflow-wrap:anywhere}
+.wrap{padding-top:28px}.step{display:none}
+.prog{height:10px}.qn{font-size:18px;color:var(--muted)}.qt{font-size:28px;line-height:1.25}
+.opts{gap:12px}.opt{font-size:21px;padding:19px 18px;border-width:2px}.back{font-size:19px;padding:10px 0}
+.score b{font-size:96px}.score span{font-size:19px}.band{font-size:34px}
+.tips li{font-size:20px;padding-left:48px;margin-bottom:20px}.tips li:before{width:34px;height:34px;font-size:18px}
+.mini{grid-template-columns:96px 1fr;padding:18px}.mini img{width:96px}.mini b{font-size:27px}.mini span{font-size:18px}.mini a{font-size:20px}
+.kick{font-size:15px;letter-spacing:.1em}.cta{padding:26px 20px}.cta h3{font-size:32px;line-height:1.1}.cta p{font-size:19px;color:var(--ink)}
+footer{font-size:15px;color:var(--muted);padding-top:14px}footer a{color:var(--muted)}
+.score b{font-variant-numeric:lining-nums;margin-bottom:8px}.band{line-height:1.1;margin:10px 0 12px}
+#qBox h2{font-size:32px!important;margin:26px 0 16px!important}
+.mini{display:block;text-align:center;padding:24px 20px}.mini img{width:170px;margin:0 auto 16px;display:block}.mini b{font-size:32px}.mini span{font-size:20px;color:var(--ink);margin:6px 0 16px}
+.mini a{display:block;background:var(--terra);color:#fff;border-radius:999px;padding:20px;font-size:22px}.cta .btn{background:var(--ink)}
+@media(max-width:860px){.hero{padding:34px 0 24px}h1{font-size:54px}.sub{font-size:23px;margin-bottom:24px}.card{padding:26px 20px}h2{font-size:36px}.qt{font-size:26px}}
+@media(max-width:350px){h1{font-size:46px}}
+"""
+
+def simplify(t, line):
+    def cut(a, b, new=""):
+        nonlocal t
+        i = t.index(a); j = t.index(b, i) + len(b); t = t[:i] + new + t[j:]
+    cut('<header class="top">', '</header>\n')
+    cut('    <div class="kick">Free guide ·', '</div>\n')
+    cut('<p class="sub">', '</p>', '<p class="sub">' + html.escape(line) + '</p>')
+    cut('    <ul class="ticks">', '</ul>\n')
+    cut('    <div class="by">', '</div></div>\n')
+    cut('  <div class="shot">', '</span></div></div>\n')
+    cut('<section class="steps">', '</section>\n')
+    cut('<section class="next">', '</section>\n')
+    def sub(a, b):
+        nonlocal t
+        assert t.count(a) == 1, a
+        t = t.replace(a, b)
+    sub("</style>", SIMPLE_CSS + "</style>")
+    sub("Pop your email in and the guide opens right here. I'll email you a copy too.", "It opens right here. I'll email you a copy too.")
+    sub('<div class="card locked" id="quiz">', '<div class="card locked" id="quiz" hidden>')
+    sub('$("quiz").classList.remove("locked");', '$("quiz").classList.remove("locked"); $("quiz").hidden=false;')
+    sub('<button class="btn ghost" type="button" id="qStart">', '<button class="btn" type="button" id="qStart">')
+    sub('Tap the page to zoom in.', 'Tap the page to make it bigger.')
+    sub('  $("wBtn2").addEventListener("click", function(){ joinWait($("wBtn2"),"Join the course waitlist"); });\n', '')
+    return t
+
 for slug, g in G.items():
     qs = [dict(q=q, o=o, tip=t) for q, o, t in g["q"]]
     bk = book_for(slug, g)
-    h = TPL
+    h = simplify(TPL, SIMPLE[slug]) if slug in SIMPLE else TPL
     rep = {"__AREAJ__": json.dumps(g["area"]), "__TITLE__": html.escape(g["title"]), "__SUB__": html.escape(g["sub"]), "__SLUG__": slug, "__IMG__": g["img"],
            "__BRAND__": html.escape(g["brand"]), "__PDF__": g["pdf"], "__PAGE__": g["pdf"].replace(".pdf", "-page.jpg"), "__AREA__": html.escape(g["area"]), "__WAIT__": g["wait"],
            "__COURSE__": json.dumps(g["course"]), "__COURSEH__": html.escape(g["course"]), "__Q__": json.dumps(qs, ensure_ascii=False), "__BOOK__": book_card(bk),
