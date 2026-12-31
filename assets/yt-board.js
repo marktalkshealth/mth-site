@@ -1,4 +1,4 @@
-/* Dec 22 2026: the Playbook, first screen of the Data Center on Mark's PC. What Mark, Antigravity and Claude learned from the top creators,
+/* Dec 22 2026: the Playbook, first screen of the Data Center on Mark's PC. What Mark, Antigravity and Claude have learned,
    sorted by how well it holds up, with charts, and room for notes and new ideas as they test.
    Items and notes live in Supabase (mth_lab_board, mth_lab_board_notes) through the mth-board function, so Claude can update them while Mark looks at the screen.
    The chart numbers are typed in below (CHARTS); each one says where it came from. Uses data.html's helpers (esc, n0, sh, pic, yt, day, M). */
@@ -24,25 +24,8 @@ window.MTHBoard = (() => {
   document.head.append(css);
 
   // each chart opens the item it belongs to. mine = Mark's own bar
-  const COUNT = "Claude's count: 4,158 videos, 22 creators", AG = "From Antigravity's creator study";
   const CHARTS = [
-    { id: "scary-tease", t: "Scary plus a tease shows up twice as often in hits", bars: [["", "Something scary, then what's coming"], ["Hits", 37, "11 of 30", 1], ["Flops", 17, "5 of 30"], ["", "Holding the answer a full minute"], ["Hits", 63, "19 of 30", 1], ["Flops", 53, "16 of 30"]], src: "Claude's read of 60 openings" },
-    { id: "arteries", t: "What turns into a hit more often than normal", norm: [["Arteries, heart", 35, 26, 1], ["Names a supplement", 34, 27, 1], ["Warning signs", 31, 29, 1], ["Very short title", 19, 23], ["Food and drink", 21, 27]], src: `The white line is normal for the same creators. ${COUNT}` },
-    { id: "name-it", t: "What turns into a hit more often than normal", norm: [["Names a supplement", 34, 27, 1]], src: `The white line is normal for the same creators. ${COUNT}` },
-    { id: "signs", t: "Warning signs against normal", norm: [["Warning signs", 31, 29, 1]], src: `The white line is normal for the same creators. ${COUNT}` },
-    { id: "food", t: "Food against your best lane", norm: [["Food and drink", 21, 27], ["Arteries, heart", 35, 26, 1]], src: `The white line is normal for the same creators. ${COUNT}` },
-    { id: "short-title", t: "Very short titles against normal", norm: [["30 letters or less", 19, 23]], src: `The white line is normal for the same creators. ${COUNT}` },
-    { id: "title-fix", t: "What the title is trying to do", norm: [["Only the fix", 31, 28, 1], ["Only scary", 27, 28], ["Both together", 22, 28], ["Says “reverse”", 39, 29, 1]], src: "The white line is normal for the same creators. Claude's count: 4,785 titles" },
-    { id: "title-both", t: "What the title is trying to do", norm: [["Only the fix", 31, 28, 1], ["Only scary", 27, 28], ["Both together", 22, 28]], src: "The white line is normal for the same creators. Claude's count: 4,785 titles" },
-    { id: "thumb-scare", t: "What the picture is trying to do", bars: [["", "Shows the fix or the result"], ["Hits", 72, "36", 1], ["Flops", 50, "25"], ["", "Scary"], ["Hits", 44, "22", 1], ["Flops", 40, "20"]], src: "144 thumbnails, half hits and half flops" },
     { id: "person", t: "7 Warning Signs, before and after the swap", bars: [["Artery", 12, "about 180 views"], ["Man in pain", 41, "616, a few days later", 1]], src: "Your own channel" },
-    { id: "minute-secret", t: "Holding the answer a full minute", bars: [["Hits", 63, "19 of 30", 1], ["Flops", 53, "16 of 30"]], src: "Claude's read of 60 openings" },
-    { id: "blame", t: "Takes the blame off the viewer", bars: [["Hits", 23, "7 of 30", 1], ["Flops", 30, "9 of 30"]], src: "Claude's read of 60 openings" },
-    { id: "i-my", t: "How often they say I or my", bars: [["Top creators", 60, "5 to 30"], ["You", 3, "about 1", 1]], src: `Every 1,000 words. ${AG}` },
-    { id: "facebook-hold", t: "Ben's Facebook views when he held the answer", bars: [["Best two", 65, "650K each"], ["Two others", 4, "40K each"], ["Flop", 1, "5K"]], src: AG },
-    { id: "flow", t: "Dr. Kim's sentences lead into each other. Yours don't yet", bars: [["Dr. Kim", 69, "59 to 78%"], ["Norwitz", 32, "32%"], ["Rice", 17, "17%"], ["You", 3.5, "1 to 6%", 1]], src: AG },
-    { id: "pace", t: "Ben changes the picture a lot. Dr. Kim hardly does", bars: [["Ben", 70, "11 to 17"], ["You", 15, "about 3", 1], ["Dr. Kim", 5.5, "about 1"]], src: `Picture changes every 10 seconds. ${AG}` },
-    { id: "fewer", t: "Dr. Kim's biggest video covers 4 things. Yours covers 10", bars: [["Dr. Kim", 28, "4"], ["You", 70, "10", 1]], src: `Things covered in one video. ${AG}` },
     { id: "fb-minute", t: "On Facebook, kidney held people longer than cancer", bars: [["Kidney", 68, "34%", 1], ["Cancer", 40, "20%"]], src: "Still watching at 1 minute. Your Facebook numbers, two videos only" },
   ];
 
@@ -57,7 +40,7 @@ window.MTHBoard = (() => {
     const T = D.items.filter((i) => (i.test || i.testing) && i.status !== "out").sort((a, b) => b.testing - a.testing), on = T.filter((i) => i.testing).length;
     const wide = innerWidth >= 1000, L = D.items.filter((i) => TABS === "test" ? i.test || i.testing : i.status === TABS); if (TABS === "test") L.sort((a, b) => b.testing - a.testing); if (wide && !L.some((i) => i.id === ON)) ON = L[0]?.id || null;
     const line = (i) => { const n = notes(i.id).length; return `<button class="ln s-${i.status}" data-bd="open" data-id="${esc(i.id)}" aria-pressed="${wide && i.id === ON}"><i></i><span><b>${esc(TABS === "test" ? i.test || i.title : i.title)}</b><small>${esc(TABS === "test" && i.test ? i.title : i.area)}${i.testing ? " · <em>Testing now</em>" : ""}${n ? ` · <em>${n} note${n === 1 ? "" : "s"}</em>` : ""}</small></span></button>`; };
-    return `<div class="bd"><div class="top"><div><h2>Playbook</h2><p class="sub">What you, Antigravity and Claude learned from the top creators.</p></div>${D.canEdit ? `<form class="new" id="bdnew"><input id="bdidea" maxlength="300" placeholder="Got a new idea to test? Type it here" aria-label="New idea" autocomplete="off"><button class="go1">Add idea</button></form>` : ""}</div>
+    return `<div class="bd"><div class="top"><div><h2>Playbook</h2><p class="sub">What you, Antigravity and Claude have learned so far.</p></div>${D.canEdit ? `<form class="new" id="bdnew"><input id="bdidea" maxlength="300" placeholder="Got a new idea to test? Type it here" aria-label="New idea" autocomplete="off"><button class="go1">Add idea</button></form>` : ""}</div>
     ${MSG && !(ON && dlg.open) ? `<p class="l" role="alert" style="margin-top:14px">${esc(MSG)}</p>` : ""}
     <div class="mix">${ST.map(([k, t]) => { const c = D.items.filter((i) => i.status === k).length; return c ? `<i class="s-${k}" style="flex:${c}" title="${t}: ${c}"></i>` : ""; }).join("")}</div>
     <div class="tools" style="margin-top:16px">${[...ST.map(([k, t]) => [k, t, D.items.filter((i) => i.status === k).length]), ["test", "To test", T.length]].map(([k, t, c]) => `<button class="chip s-${k}" data-bd="tab" data-v="${k}" aria-pressed="${k === TABS}">${k === "test" ? "" : "<i></i>"}${t} <span style="opacity:.65">${c}</span></button>`).join("")}</div>
